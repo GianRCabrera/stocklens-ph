@@ -1,27 +1,27 @@
 {
   "BDO.PS": {
     "action": "hold",
-    "confidence": 12,
-    "asOf": "2026-11-27"
+    "confidence": 9,
+    "asOf": "2026-12-01"
   },
   "JFC.PS": {
-    "action": "buy",
+    "action": "hold",
     "confidence": 24,
-    "asOf": "2026-11-27"
+    "asOf": "2026-12-01"
   },
   "ALI.PS": {
-    "action": "hold",
-    "confidence": 1,
-    "asOf": "2026-11-27"
+    "action": "buy",
+    "confidence": 34,
+    "asOf": "2026-12-01"
   },
   "SMPH.PS": {
     "action": "buy",
     "confidence": 31,
-    "asOf": "2026-11-27"
+    "asOf": "2026-12-01"
   },
   "SM.PS": {
     "action": "hold",
     "confidence": 28,
-    "asOf": "2026-11-27"
+    "asOf": "2026-12-01"
   }
 }
