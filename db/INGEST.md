@@ -89,6 +89,21 @@ its disclosure search goes back only to early 2025, so history before that
 isn't available from EDGE. `dividends-refresh.yml` runs the ingest weekly so
 the table keeps accumulating from here on.
 
+### Data API lockdown (migration 008)
+
+Supabase's Data API (PostgREST, used with the project's public anon key)
+is not used by StockLens, but the project's default privileges gave `anon`
+and `authenticated` full read/write/delete on every public table. Migration
+008 revokes that, stops future tables inheriting it, and enables RLS on
+every table (no policies, so the API roles get nothing). The app and ingest
+connect as `postgres`, the table owner, so they're unaffected. Applied to
+production on 2026-12-06. Re-run it after adding tables if they were
+created by a role other than `postgres`:
+
+```bash
+psql "$DATABASE_URL" -f db/migrations/008_lockdown_data_api.sql
+```
+
 ### Longer price history
 
 `ingest:bars` fetches 400 days by default. For a one-off deeper backfill

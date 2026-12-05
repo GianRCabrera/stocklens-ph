@@ -26,5 +26,5 @@ CREATE INDEX IF NOT EXISTS market_dividends_symbol_ex_date_idx
   ON market_dividends (symbol, ex_date);
 
 -- Not for Supabase's Data API (anon/authenticated); the app reads over
--- DATABASE_URL only. See db/sql/lockdown-data-api.sql.
+-- DATABASE_URL only. See 008_lockdown_data_api.sql.
 REVOKE ALL ON TABLE market_dividends FROM anon, authenticated;
