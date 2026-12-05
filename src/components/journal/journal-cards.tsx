@@ -11,19 +11,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { OutcomeVsMarket, returnDirection } from "@/components/journal/outcome-detail";
 import { PriceChange } from "@/components/ui/price-change";
 import { SignalBadge } from "@/components/ui/signal-badge";
-import type { PriceDirection } from "@/lib/market/change-direction";
 import { formatPriceAmount } from "@/lib/market/format-quote";
 import { removeJournalEntryWithUndo } from "@/lib/journal/remove-with-undo";
 import { isCorrect } from "@/lib/signal/backtest";
 import { formatPct } from "@/lib/signal/format";
 import type { JournalEntry } from "@/lib/journal/types";
-
-function returnDirection(value: number | null): PriceDirection {
-  if (value == null || value === 0) return "flat";
-  return value > 0 ? "up" : "down";
-}
 
 function JournalCard({ entry }: { entry: JournalEntry }) {
   const resolved = entry.status === "resolved" && entry.actualReturnPct != null;
@@ -64,20 +59,23 @@ function JournalCard({ entry }: { entry: JournalEntry }) {
           </Badge>
         </div>
         {resolved && entry.actualPrice != null ? (
-          <div className="flex items-center justify-between">
+          <div className="flex items-start justify-between">
             <span className="text-muted-foreground">Outcome</span>
-            <span className="flex items-center gap-1.5 tabular-nums font-medium">
-              {formatPriceAmount(entry.actualPrice)}
-              <PriceChange
-                change={formatPct(entry.actualReturnPct)}
-                direction={returnDirection(entry.actualReturnPct)}
-                className="text-xs font-normal"
-              />
-              {correct ? (
-                <Check className="h-3.5 w-3.5 text-trend-up" aria-label="Correct" />
-              ) : (
-                <X className="h-3.5 w-3.5 text-trend-down" aria-label="Incorrect" />
-              )}
+            <span className="text-right">
+              <span className="flex items-center justify-end gap-1.5 tabular-nums font-medium">
+                {formatPriceAmount(entry.actualPrice)}
+                <PriceChange
+                  change={formatPct(entry.actualReturnPct)}
+                  direction={returnDirection(entry.actualReturnPct)}
+                  className="text-xs font-normal"
+                />
+                {correct ? (
+                  <Check className="h-3.5 w-3.5 text-trend-up" aria-label="Correct" />
+                ) : (
+                  <X className="h-3.5 w-3.5 text-trend-down" aria-label="Incorrect" />
+                )}
+              </span>
+              <OutcomeVsMarket entry={entry} />
             </span>
           </div>
         ) : null}

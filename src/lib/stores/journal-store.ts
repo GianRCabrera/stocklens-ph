@@ -4,8 +4,9 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 import { tickerToPath } from "@/lib/forecast";
-import { findResolutionPrice, type PricePoint } from "@/lib/journal/resolve";
+import { scoreJournalEntry, type PricePoint } from "@/lib/journal/resolve";
 import type { JournalEntry, NewJournalEntryInput } from "@/lib/journal/types";
+import { estimateRoundTripCostPct } from "@/lib/signal/realistic-backtest";
 
 type JournalState = {
   entries: JournalEntry[];
@@ -18,8 +19,46 @@ type JournalState = {
   resolveEntries: () => Promise<void>;
 };
 
-function today(): string {
-  return new Date().toISOString().slice(0, 10);
+/** Today's date in Manila (YYYY-MM-DD). The PSE trades on Manila time; a
+ * UTC date would stamp calls logged before 8am Manila as the previous day. */
+export function manilaToday(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Manila",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+/** v1 entries predate benchmark/cost scoring; give them the new fields as
+ * null so resolveEntries backfills them. */
+export function migrateJournalState(persisted: unknown, version: number): unknown {
+  if (version >= 2 || !persisted || typeof persisted !== "object") return persisted;
+  const state = persisted as { entries?: Partial<JournalEntry>[] };
+  return {
+    ...state,
+    entries: (state.entries ?? []).map((e) => ({
+      entryDate: null,
+      benchmarkReturnPct: null,
+      costPct: null,
+      ...e,
+    })),
+  };
+}
+
+async function fetchCloses(ticker: string): Promise<PricePoint[] | undefined> {
+  try {
+    const res = await fetch(`/api/stocks/${tickerToPath(ticker)}/indicators?range=1y`);
+    if (!res.ok) return undefined;
+    const body = (await res.json()) as { points?: PricePoint[] };
+    return body.points;
+  } catch {
+    return undefined;
+  }
+}
+
+function needsScoring(e: JournalEntry): boolean {
+  return e.status === "pending" || e.benchmarkReturnPct == null;
 }
 
 export const useJournalStore = create<JournalState>()(
@@ -30,11 +69,14 @@ export const useJournalStore = create<JournalState>()(
         const entry: JournalEntry = {
           ...input,
           id: crypto.randomUUID(),
-          loggedAt: today(),
+          loggedAt: manilaToday(),
           status: "pending",
           resolvedAt: null,
           actualPrice: null,
           actualReturnPct: null,
+          entryDate: null,
+          benchmarkReturnPct: null,
+          costPct: null,
         };
         set((state) => ({ entries: [entry, ...state.entries] }));
       },
@@ -45,52 +87,35 @@ export const useJournalStore = create<JournalState>()(
         set((state) => ({ entries: [entry, ...state.entries] }));
       },
       resolveEntries: async () => {
-        const pending = get().entries.filter((e) => e.status === "pending");
-        if (pending.length === 0) return;
+        const todo = get().entries.filter(needsScoring);
+        if (todo.length === 0) return;
 
-        const tickers = [...new Set(pending.map((e) => e.ticker))];
-        const pointsByTicker = new Map<string, PricePoint[]>();
-
-        await Promise.all(
-          tickers.map(async (ticker) => {
-            try {
-              const path = tickerToPath(ticker);
-              const res = await fetch(`/api/stocks/${path}/indicators?range=1y`);
-              if (!res.ok) return;
-              const body = (await res.json()) as { points?: PricePoint[] };
-              if (body.points) pointsByTicker.set(ticker, body.points);
-            } catch {
-              /* leave this ticker's entries pending */
-            }
-          }),
-        );
+        const tickers = [...new Set(todo.map((e) => e.ticker))];
+        // The PSEi rides along as the benchmark for every call.
+        const [indexPoints, ...tickerPoints] = await Promise.all([
+          fetchCloses("PSEI.PS"),
+          ...tickers.map((t) => fetchCloses(t)),
+        ]);
+        const pointsByTicker = new Map(tickers.map((t, i) => [t, tickerPoints[i]]));
 
         set((state) => ({
-          entries: state.entries.map((entry) => {
-            if (entry.status !== "pending") return entry;
-            const points = pointsByTicker.get(entry.ticker);
-            if (!points) return entry;
-
-            const resolution = findResolutionPrice(points, entry.loggedAt, entry.horizonDays);
-            if (!resolution) return entry;
-
-            const actualReturnPct =
-              ((resolution.actualPrice - entry.entryPrice) / entry.entryPrice) * 100;
-
-            return {
-              ...entry,
-              status: "resolved",
-              resolvedAt: resolution.resolvedAt,
-              actualPrice: resolution.actualPrice,
-              actualReturnPct,
-            };
-          }),
+          entries: state.entries.map((entry) =>
+            needsScoring(entry)
+              ? scoreJournalEntry(
+                  entry,
+                  pointsByTicker.get(entry.ticker),
+                  indexPoints,
+                  (price) => estimateRoundTripCostPct(price),
+                )
+              : entry,
+          ),
         }));
       },
     }),
     {
       name: "stocklens-journal",
-      version: 1,
+      version: 2,
+      migrate: migrateJournalState,
     },
   ),
 );

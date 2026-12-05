@@ -20,6 +20,9 @@ function entry(overrides: Partial<JournalEntry>): JournalEntry {
     resolvedAt: null,
     actualPrice: null,
     actualReturnPct: null,
+    entryDate: null,
+    benchmarkReturnPct: null,
+    costPct: null,
     ...overrides,
   };
 }

@@ -5,6 +5,7 @@ import { Check, Trash2, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { OutcomeVsMarket, returnDirection } from "@/components/journal/outcome-detail";
 import { PriceChange } from "@/components/ui/price-change";
 import { SignalBadge } from "@/components/ui/signal-badge";
 import {
@@ -15,17 +16,11 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import type { PriceDirection } from "@/lib/market/change-direction";
 import { formatPriceAmount } from "@/lib/market/format-quote";
 import { removeJournalEntryWithUndo } from "@/lib/journal/remove-with-undo";
 import { isCorrect } from "@/lib/signal/backtest";
 import { formatPct } from "@/lib/signal/format";
 import type { JournalEntry } from "@/lib/journal/types";
-
-function returnDirection(value: number | null): PriceDirection {
-  if (value == null || value === 0) return "flat";
-  return value > 0 ? "up" : "down";
-}
 
 function StatusBadge({ status }: { status: JournalEntry["status"] }) {
   return (
@@ -54,13 +49,16 @@ function OutcomeCell({ entry }: { entry: JournalEntry }) {
     return <span className="text-muted-foreground">—</span>;
   }
   return (
-    <span className="flex items-center gap-1.5 tabular-nums">
-      {formatPriceAmount(entry.actualPrice)}
-      <PriceChange
-        change={formatPct(entry.actualReturnPct)}
-        direction={returnDirection(entry.actualReturnPct)}
-        className="text-xs font-normal"
-      />
+    <span className="block">
+      <span className="flex items-center gap-1.5 tabular-nums">
+        {formatPriceAmount(entry.actualPrice)}
+        <PriceChange
+          change={formatPct(entry.actualReturnPct)}
+          direction={returnDirection(entry.actualReturnPct)}
+          className="text-xs font-normal"
+        />
+      </span>
+      <OutcomeVsMarket entry={entry} />
     </span>
   );
 }
