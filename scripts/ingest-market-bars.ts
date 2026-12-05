@@ -32,37 +32,52 @@ function parseConcurrency(): number {
   return Number.isFinite(n) && n >= 1 ? Math.min(n, 5) : 3;
 }
 
+/**
+ * Upserts all of a symbol's bars in a single multi-row statement.
+ *
+ * This used to be one INSERT per bar — ~250 bars x 284 symbols = ~70k
+ * sequential round trips from a GitHub runner to the Supabase pooler in
+ * ap-southeast-1, which is what kept market-live-refresh.yml hitting its
+ * 45-minute timeout around symbol ~160/284 every single run.
+ */
 async function upsertBars(
   bars: Awaited<ReturnType<typeof fetchYahooDailyBars>>,
 ): Promise<number> {
-  const pool = getIngestPool();
-  let written = 0;
+  if (bars.length === 0) return 0;
 
-  for (const bar of bars) {
-    await pool.query(
-      `INSERT INTO market_bars_daily
-         (symbol, trade_date, open, high, low, close, volume)
-       VALUES ($1, $2, $3, $4, $5, $6, $7)
-       ON CONFLICT (symbol, trade_date) DO UPDATE SET
-         open = EXCLUDED.open,
-         high = EXCLUDED.high,
-         low = EXCLUDED.low,
-         close = EXCLUDED.close,
-         volume = EXCLUDED.volume`,
-      [
-        bar.symbol,
-        bar.tradeDate,
-        bar.open,
-        bar.high,
-        bar.low,
-        bar.close,
-        bar.volume,
-      ],
-    );
-    written++;
-  }
+  // A multi-row ON CONFLICT DO UPDATE errors if the same key appears twice in
+  // one statement ("cannot affect row a second time"); the old per-row loop
+  // tolerated that, so dedupe here (last one wins, same as before).
+  const byKey = new Map<string, (typeof bars)[number]>();
+  for (const bar of bars) byKey.set(`${bar.symbol}|${bar.tradeDate}`, bar);
+  const rows = [...byKey.values()];
 
-  return written;
+  await getIngestPool().query(
+    `INSERT INTO market_bars_daily
+       (symbol, trade_date, open, high, low, close, volume)
+     SELECT symbol, trade_date, open, high, low, close, volume::bigint
+     FROM unnest(
+       $1::text[], $2::date[], $3::numeric[], $4::numeric[],
+       $5::numeric[], $6::numeric[], $7::numeric[]
+     ) AS t(symbol, trade_date, open, high, low, close, volume)
+     ON CONFLICT (symbol, trade_date) DO UPDATE SET
+       open = EXCLUDED.open,
+       high = EXCLUDED.high,
+       low = EXCLUDED.low,
+       close = EXCLUDED.close,
+       volume = EXCLUDED.volume`,
+    [
+      rows.map((b) => b.symbol),
+      rows.map((b) => b.tradeDate),
+      rows.map((b) => b.open),
+      rows.map((b) => b.high),
+      rows.map((b) => b.low),
+      rows.map((b) => b.close),
+      rows.map((b) => b.volume),
+    ],
+  );
+
+  return rows.length;
 }
 
 async function fetchBarsForSymbol(
