@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  HandCoins,
   LayoutDashboard,
   LineChart,
   ListChecks,
@@ -24,6 +25,7 @@ const navItems = [
   { href: "/watchlist", label: "Watchlist", icon: ListChecks },
   { href: "/journal", label: "Journal", icon: NotebookPen },
   { href: "/planner", label: "Planner", icon: PiggyBank },
+  { href: "/dividends", label: "Dividends", icon: HandCoins },
   { href: "/forecasts", label: "Forecasts", icon: TrendingUp },
   { href: "/settings", label: "Settings", icon: Settings },
 ] as const;

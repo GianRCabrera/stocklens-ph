@@ -14,6 +14,7 @@ const pages = [
   { path: "/watchlist", name: "watchlist" },
   { path: "/forecasts", name: "forecasts" },
   { path: "/planner", name: "planner" },
+  { path: "/dividends", name: "dividends" },
   { path: "/settings", name: "settings" },
   { path: "/terms", name: "terms" },
   { path: "/stock/bdo", name: "stock detail" },

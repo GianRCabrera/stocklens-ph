@@ -150,4 +150,21 @@ test.describe("smoke", () => {
         .or(page.getByText(/a month in BDO\.PS/)),
     ).toBeVisible({ timeout: 15_000 });
   });
+
+  test("dividends page renders its data state", async ({ page }) => {
+    await page.goto("/dividends");
+    await expect(page.getByRole("heading", { name: "Dividend Income" })).toBeVisible();
+    await expect(
+      page
+        .getByText(/needs the live database/)
+        .or(page.getByText("Who paid in the past 12 months")),
+    ).toBeVisible();
+  });
+
+  test("planner opens on the stock given in ?ticker=", async ({ page }) => {
+    await page.goto("/planner?ticker=tel");
+    await expect(page.getByRole("combobox").or(page.locator("#planner-ticker"))).toContainText(
+      "TEL.PS",
+    );
+  });
 });

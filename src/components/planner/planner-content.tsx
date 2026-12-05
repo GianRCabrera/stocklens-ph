@@ -88,8 +88,8 @@ function ComparisonRow({
   );
 }
 
-export function PlannerContent() {
-  const [ticker, setTicker] = useState(PLANNER_DEFAULT_TICKER);
+export function PlannerContent({ initialTicker }: { initialTicker?: string }) {
+  const [ticker, setTicker] = useState(initialTicker ?? PLANNER_DEFAULT_TICKER);
   const [monthlyInput, setMonthlyInput] = useState(String(PLANNER_DEFAULT_MONTHLY_PHP));
   const [years, setYears] = useState(3);
   const [reinvest, setReinvest] = useState(true);
