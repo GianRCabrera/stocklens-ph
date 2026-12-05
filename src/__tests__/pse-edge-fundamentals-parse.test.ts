@@ -4,6 +4,8 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  parseDividendEvents,
+  parseDividendRate,
   parseDividendPerShareTtm,
   parseFinancialTables,
   parseTableRows,
@@ -116,5 +118,85 @@ describe("parseDividendPerShareTtm", () => {
   // (preferred-share) rows that must be excluded by the COMMON filter.
   it("parses JFC's rate format (no 'per share' suffix) and excludes preferred-share rows", () => {
     expect(parseDividendPerShareTtm(jfcDividendsHtml, "2026-08-14")).toBeCloseTo(3.44, 5);
+  });
+});
+
+describe("parseDividendEvents", () => {
+  it("keeps every BDO dividend with its dates, across both rate formats", () => {
+    const events = parseDividendEvents(bdoDividendsHtml);
+    expect(events).toHaveLength(4);
+    expect(events.every((e) => e.securityType === "COMMON" && e.dividendType === "CASH")).toBe(
+      true,
+    );
+    expect(events.map((e) => e.amountPerShare)).toEqual([1.1, 1.1, 1.1, 1.1]);
+    expect(events[0]).toMatchObject({
+      exDate: "2026-06-08",
+      recordDate: "2026-06-09",
+      paymentDate: "2026-06-22",
+      rateText: "Php 1.10 per share",
+    });
+  });
+
+  it("labels preferred-share dividends by their own code so callers can skip them", () => {
+    const events = parseDividendEvents(jfcDividendsHtml);
+    expect(events).toHaveLength(6);
+    const common = events.filter((e) => e.securityType === "COMMON");
+    expect(common.map((e) => [e.exDate, e.amountPerShare])).toEqual([
+      ["2026-05-04", 1.33],
+      ["2025-11-27", 2.11],
+    ]);
+    expect(events.filter((e) => e.securityType === "JFCPB")).toHaveLength(4);
+  });
+
+  it("returns no events when the table is missing", () => {
+    expect(parseDividendEvents("<html><body>none</body></html>")).toEqual([]);
+  });
+
+  it("keeps stock dividends but without a peso amount", () => {
+    const html = `<table class="list"><tr><td>COMMON</td><td>Stock</td><td>20%</td>
+      <td>Jan 05, 2026</td><td>Jan 6, 2026</td><td>Feb 1, 2026</td><td>C1</td></tr></table>`;
+    expect(parseDividendEvents(html)).toEqual([
+      {
+        securityType: "COMMON",
+        dividendType: "STOCK",
+        amountPerShare: null,
+        rateText: "20%",
+        exDate: "2026-01-05",
+        recordDate: "2026-01-06",
+        paymentDate: "2026-02-01",
+      },
+    ]);
+  });
+});
+
+describe("parseDividendRate", () => {
+  it.each([
+    ["Php 1.10 per share", 1.1],
+    ["Php1.10 per share", 1.1],
+    ["P46.00", 46],
+    ["COMMON AT P1.98 PER SHARE", 1.98],
+    ["Php/0.182", 0.182],
+    ["P0.133/Share", 0.133],
+    ["Twenty Five Centavos (P0.25)", 0.25],
+    ["Philippine Pesos: Four centavos (0.04)", 0.04],
+    ["0.63", 0.63],
+    ["PhP 1,250.50", 1250.5],
+    ["0.81 per share", 0.81],
+    ["0.1240/share", 0.124],
+  ])("%s → %s", (raw, expected) => {
+    expect(parseDividendRate(raw)).toBeCloseTo(expected, 6);
+  });
+
+  it.each([
+    "US Dollars 0.0228125 (US$0.0228125)",
+    "Thirty Centavos",
+    "$0.0114 per share (USD)",
+    "CAD 0.485",
+    "C$0.485",
+    "1 IWAVE, INC. SHARE FOR EVERY 8155.5 DFNN INC. (DFNN) SHARES",
+    "10% of par value",
+    "",
+  ])("%s → null", (raw) => {
+    expect(parseDividendRate(raw)).toBeNull();
   });
 });

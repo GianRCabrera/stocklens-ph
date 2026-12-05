@@ -57,13 +57,16 @@ export type Fundamentals = {
   asOf: Date;
 };
 
-export type BarRange = "7d" | "30d" | "90d" | "1y";
+/** "5y" is server-side only (cost-averaging planner) — deliberately not in
+ * historyRangeSchema, so the public history API stays capped at 1y. */
+export type BarRange = "7d" | "30d" | "90d" | "1y" | "5y";
 
 export const BAR_RANGE_DAYS: Record<BarRange, number> = {
   "7d": 7,
   "30d": 30,
   "90d": 90,
   "1y": 365,
+  "5y": 1826,
 };
 
 import type { PriceDirection } from "@/lib/market/change-direction";

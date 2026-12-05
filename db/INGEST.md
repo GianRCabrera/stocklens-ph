@@ -74,6 +74,33 @@ EDGE's Dividends and Rights page) is fetched concurrently with the
 quarterly cover-sheet chain during the same `ingest:fundamentals` run —
 no separate command.
 
+### Dividend event history (`market_dividends`)
+
+The cost-averaging planner needs each dividend with its ex-date, not just
+the TTM total. Apply the table:
+
+```bash
+psql "$DATABASE_URL" -f db/migrations/007_dividend_events.sql
+```
+
+Then `npm run ingest:dividends` (one request per company). PSE EDGE's
+Dividends and Rights page only lists about the **last year** of events and
+its disclosure search goes back only to early 2025, so history before that
+isn't available from EDGE. `dividends-refresh.yml` runs the ingest weekly so
+the table keeps accumulating from here on.
+
+### Longer price history
+
+`ingest:bars` fetches 400 days by default. For a one-off deeper backfill
+(the planner uses up to 5 years), pass `--range-days`:
+
+```bash
+npm run ingest:bars -- --range-days=1900
+```
+
+EDGE serves up to ~10 years in a single request per symbol; PSEi comes from
+Yahoo and is capped at 2 years regardless.
+
 ---
 
 ## Ingest commands

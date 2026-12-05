@@ -217,11 +217,30 @@ function isoDaysBefore(isoDate: string, days: number): string {
 /** The "per share" suffix is inconsistent across real filings — BDO's
  * common dividends have it ("Php 1.10 per share" / "Php1.10 per share"),
  * JFC's don't ("Php1.33" alone) — so it's optional here, not required. */
-function parseDividendRate(raw: string): number | null {
-  const match = raw.match(/Php\s*([\d,]+\.?\d*)(?:\s*per\s*share)?/i);
-  if (!match) return null;
-  const n = Number.parseFloat(match[1]!.replace(/,/g, ""));
-  return Number.isFinite(n) ? n : null;
+/** Peso cash amount per share from EDGE's free-text "Dividend Rate" cell,
+ * which companies fill in however they like: "Php 1.10 per share",
+ * "P46.00", "COMMON AT P1.98 PER SHARE", "Php/0.182", "Twenty Five Centavos
+ * (P0.25)", "Philippine Pesos: Four centavos (0.04)", or just "0.63".
+ * US-dollar rates and amounts written only in words return null. */
+export function parseDividendRate(raw: string): number | null {
+  const text = raw.trim();
+  if (/\$|US\s*Dollar|\bUSD\b|\bCAD\b/i.test(text)) return null;
+  const toNumber = (s: string) => {
+    const n = Number.parseFloat(s.replace(/,/g, ""));
+    return Number.isFinite(n) && n > 0 ? n : null;
+  };
+  // A peso marker followed by the amount. Single "P" is matched
+  // case-sensitively so words like "per" can't masquerade as one.
+  const marked = text.match(/(?:₱|\b[Pp][Hh][Pp]|\bP)\s*[/:]?\s*(\d[\d,]*(?:\.\d+)?|\.\d+)/);
+  if (marked) return toNumber(marked[1]!);
+  // The whole cell is a bare number, optionally "per share" / "/share".
+  const bare = text.match(/^(\d[\d,]*(?:\.\d+)?)\s*(?:(?:per|\/)\s*share)?$/i);
+  if (bare) return toNumber(bare[1]!);
+  // "Philippine Pesos: Four centavos (0.04)": a currency word and one
+  // number in parentheses.
+  const paren = text.match(/\((\d[\d,]*(?:\.\d+)?)\)/);
+  if (paren && /peso|centavo/i.test(text)) return toNumber(paren[1]!);
+  return null;
 }
 
 /** Sums COMMON/Cash dividend rates with an ex-dividend date in the
@@ -254,6 +273,65 @@ export function parseDividendPerShareTtm(html: string, asOfIso: string): number 
   }
 
   return any ? total : null;
+}
+
+export type DividendEvent = {
+  /** "COMMON", or a preferred share's own code (e.g. "JFCPB"). */
+  securityType: string;
+  /** "CASH", "STOCK", "PROPERTY", ... as EDGE labels it, upper-cased. */
+  dividendType: string;
+  /** Pesos per share — CASH rows only; null when the rate isn't a peso
+   * amount (stock dividends are percentages). */
+  amountPerShare: number | null;
+  rateText: string;
+  exDate: string;
+  recordDate: string | null;
+  paymentDate: string | null;
+};
+
+/** Every row of EDGE's Dividends and Rights table, kept with its dates —
+ * the event history behind parseDividendPerShareTtm's single TTM number.
+ * Rows without a parseable ex-date are skipped (nothing to anchor them to).
+ * Note EDGE only lists roughly the last year here; history accumulates by
+ * running the ingest regularly. */
+export function parseDividendEvents(html: string): DividendEvent[] {
+  const tableMatch = html.match(/<table class="list">([\s\S]*?)<\/table>/i);
+  if (!tableMatch) return [];
+
+  const events: DividendEvent[] = [];
+  for (const row of parseTableRows(tableMatch[1]!)) {
+    if (row.length < 6) continue;
+    const [securityRaw, typeRaw, rateRaw, exRaw, recordRaw, paymentRaw] = row;
+    const exDate = parseFilingDate(exRaw);
+    if (!exDate || !securityRaw || !typeRaw) continue;
+    const dividendType = typeRaw.trim().toUpperCase();
+    events.push({
+      securityType: securityRaw.trim().toUpperCase(),
+      dividendType,
+      amountPerShare: dividendType === "CASH" ? parseDividendRate(rateRaw ?? "") : null,
+      rateText: (rateRaw ?? "").trim(),
+      exDate,
+      recordDate: parseFilingDate(recordRaw),
+      paymentDate: parseFilingDate(paymentRaw),
+    });
+  }
+  return events;
+}
+
+export async function fetchDividendsPageHtml(
+  companyId: string,
+  delayMs: number,
+): Promise<string | null> {
+  const res = await fetch(DIVIDENDS_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+      "User-Agent": USER_AGENT,
+    },
+    body: new URLSearchParams({ cmpy_id: companyId }).toString(),
+  });
+  if (delayMs > 0) await sleep(delayMs);
+  return res.ok ? res.text() : null;
 }
 
 async function findLatestQuarterlyEdgeNo(companyId: string): Promise<string | null> {
@@ -316,18 +394,8 @@ async function fetchDividendPerShareTtm(
   companyId: string,
   delayMs: number,
 ): Promise<number | null> {
-  const res = await fetch(DIVIDENDS_URL, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-      "User-Agent": USER_AGENT,
-    },
-    body: new URLSearchParams({ cmpy_id: companyId }).toString(),
-  });
-  if (delayMs > 0) await sleep(delayMs);
-  if (!res.ok) return null;
-
-  const html = await res.text();
+  const html = await fetchDividendsPageHtml(companyId, delayMs);
+  if (!html) return null;
   return parseDividendPerShareTtm(html, dateOnlyToIso(new Date()));
 }
 

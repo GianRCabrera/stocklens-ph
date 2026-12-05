@@ -19,6 +19,7 @@
     "ingest:forecasts:lstm": "tsx scripts/ingest-market-forecasts.ts -- --lstm",
     "ingest:company-stats": "tsx scripts/ingest-company-stats.ts",
     "ingest:fundamentals": "tsx scripts/ingest-fundamentals.ts",
+    "ingest:dividends": "tsx scripts/ingest-dividends.ts",
     "backtest:signal": "tsx scripts/backtest-signal.ts",
     "backtest:signal:seeds": "tsx scripts/backtest-signal.ts -- --seeds",
     "check:signal-changes": "tsx scripts/check-signal-changes.ts",

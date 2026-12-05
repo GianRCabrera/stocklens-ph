@@ -1,7 +1,9 @@
 /**
  * Daily OHLCV ingest for all listed tickers → market_bars_daily
  * Run: npm run ingest:bars
- * Flags: --verbose, --probe=BDO, --concurrency=3
+ * Flags: --verbose, --probe=BDO, --concurrency=3,
+ *        --range-days=N (default 400; e.g. 1900 for a one-off ~5-year
+ *        backfill — EDGE serves up to ~10 years in a single request)
  */
 import "dotenv/config";
 import { closeIngestPool, getIngestPool } from "./lib/db-ingest";
@@ -16,7 +18,7 @@ import {
 } from "./market/pse-edge-bars";
 import { fetchYahooDailyBars } from "./market/yahoo-eod";
 
-const RANGE_DAYS = 400;
+const DEFAULT_RANGE_DAYS = 400;
 const DELAY_MS = 700;
 const MIN_EQUITY_SYMBOLS_WARN = 250;
 
@@ -24,6 +26,12 @@ function parseProbeSymbol(): string | null {
   const arg = process.argv.find((a) => a.startsWith("--probe="));
   if (!arg) return null;
   return arg.split("=")[1]?.trim().toUpperCase() ?? null;
+}
+
+function parseRangeDays(): number {
+  const arg = process.argv.find((a) => a.startsWith("--range-days="));
+  const n = arg ? Number(arg.split("=")[1]) : DEFAULT_RANGE_DAYS;
+  return Number.isInteger(n) && n >= 1 ? n : DEFAULT_RANGE_DAYS;
 }
 
 function parseConcurrency(): number {
@@ -84,12 +92,13 @@ async function fetchBarsForSymbol(
   symbol: string,
   companyIds: Map<string, string>,
   verbose: boolean,
+  rangeDays: number,
 ): Promise<{ bars: Awaited<ReturnType<typeof fetchYahooDailyBars>>; source: string }> {
   // Yahoo's .PS tickers only resolve for indices (PSEI) — equities 404 there
   // (see db/INGEST.md). Skip straight to EDGE for equities instead of burning
   // 3 retries x 2 hosts (~3.6s+) per symbol on a request that always fails.
   if (symbol === "PSEI") {
-    const bars = await fetchYahooDailyBars(symbol, RANGE_DAYS, DELAY_MS, {
+    const bars = await fetchYahooDailyBars(symbol, rangeDays, DELAY_MS, {
       verbose,
       maxAttempts: 3,
     });
@@ -117,7 +126,7 @@ async function fetchBarsForSymbol(
     symbol,
     companyId,
     securityId,
-    RANGE_DAYS,
+    rangeDays,
     80,
   );
 
@@ -156,6 +165,7 @@ async function main(): Promise<void> {
   const verbose = process.argv.includes("--verbose");
   const probe = parseProbeSymbol();
   const concurrency = parseConcurrency();
+  const rangeDays = parseRangeDays();
   const companyIds = loadCompanyIdBySymbol();
 
   const allSymbols = loadIngestSymbols();
@@ -168,7 +178,7 @@ async function main(): Promise<void> {
   }
 
   console.log(
-    `Fetching ${RANGE_DAYS}d bars for ${symbols.length} symbol(s) (delay ${DELAY_MS}ms, concurrency ${concurrency})...`,
+    `Fetching ${rangeDays}d bars for ${symbols.length} symbol(s) (delay ${DELAY_MS}ms, concurrency ${concurrency})...`,
   );
 
   const barsPerSymbol = new Map<string, number>();
@@ -176,7 +186,7 @@ async function main(): Promise<void> {
   let totalBars = 0;
 
   await mapPool(symbols, concurrency, async (symbol, i) => {
-    const { bars, source } = await fetchBarsForSymbol(symbol, companyIds, verbose);
+    const { bars, source } = await fetchBarsForSymbol(symbol, companyIds, verbose, rangeDays);
     const written = await upsertBars(bars);
     barsPerSymbol.set(symbol, written);
     sourcePerSymbol.set(symbol, source);
