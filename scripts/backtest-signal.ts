@@ -7,14 +7,34 @@
  * noise. This gives the same read at a scale worth trusting before tuning
  * any thresholds.
  *
+ * After the classic report it prints a "realistic trading" section for BUY
+ * calls: net of fees + minimum spread, filtered to stocks liquid enough to
+ * actually trade, compared against holding the PSEi over the same windows,
+ * split into two halves of the period, with a plain verdict. See
+ * src/lib/signal/realistic-backtest.ts. Judge signal changes by that
+ * section, not by "beat baseline".
+ *
  * Run: npm run backtest:signal
- * Flags: --verbose, --seeds, --probe=BDO, --concurrency=N
+ * Flags: --verbose, --seeds, --probe=BDO, --concurrency=N,
+ *        --min-value=10000000 (median daily ₱ traded for "liquid"),
+ *        --fees=0.69 (round-trip fees %, excluding spread)
  */
 import "dotenv/config";
 
 import { aggregateTrials, backtestConsensusSignal } from "../src/lib/signal/backtest";
 import { SIGNAL_HORIZON_DAYS } from "../src/lib/signal/consensus";
 import type { SignalBacktestTrial } from "../src/lib/signal/backtest";
+import {
+  PSE_ROUND_TRIP_FEES_PCT,
+  estimateRoundTripCostPct,
+  forwardReturnFrom,
+  indexCloses,
+  summarizeNet,
+  trailingMedianValue,
+  verdict,
+  type NetStats,
+  type RealisticTrade,
+} from "../src/lib/signal/realistic-backtest";
 import { ALL_STOCK_SEEDS } from "../src/lib/data/stock-seeds";
 import { closeIngestPool, getIngestPool } from "./lib/db-ingest";
 import { assertValidDatabaseUrl, loadMarketEnv } from "./lib/load-market-env";
@@ -37,6 +57,12 @@ function parseProbeSymbol(): string | null {
   const arg = process.argv.find((a) => a.startsWith("--probe="));
   if (!arg) return null;
   return arg.split("=")[1]?.trim().toUpperCase() ?? null;
+}
+
+function parseNumberFlag(name: string, fallback: number): number {
+  const arg = process.argv.find((a) => a.startsWith(`--${name}=`));
+  const n = arg ? Number(arg.split("=")[1]) : NaN;
+  return Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
 function parseConcurrency(): number {
@@ -133,6 +159,66 @@ function printReport(allTrials: SignalBacktestTrial[]): void {
   }
 }
 
+function pct(n: number | null, signed = true): string {
+  if (n == null) return "n/a";
+  return `${signed && n >= 0 ? "+" : ""}${n.toFixed(2)}%`;
+}
+
+function printNetRow(label: string, s: NetStats): void {
+  console.log(
+    `  ${label.padEnd(24)}${String(s.count).padStart(6)}` +
+      `${pct(s.grossAvgPct).padStart(10)}${pct(s.netAvgPct).padStart(10)}` +
+      `${pct(s.netMedianPct).padStart(10)}` +
+      `${(s.netWinRatePct != null ? `${s.netWinRatePct.toFixed(0)}%` : "n/a").padStart(8)}` +
+      `${pct(s.excessVsBenchmarkPct).padStart(10)}${pct(s.netAvgExTop5Pct).padStart(12)}`,
+  );
+}
+
+function printRealisticReport(
+  trades: RealisticTrade[],
+  minValuePhp: number,
+  feesPct: number,
+): void {
+  const liquid = trades.filter((t) => t.medianDailyValuePhp >= minValuePhp);
+  const dates = [...new Set(liquid.map((t) => t.date))].sort();
+  const mid = dates[Math.floor(dates.length / 2)] ?? "";
+  const firstHalf = liquid.filter((t) => t.date < mid);
+  const secondHalf = liquid.filter((t) => t.date >= mid);
+  const byConf = (lo: number, hi: number) =>
+    liquid.filter((t) => t.confidence >= lo && t.confidence < hi);
+
+  console.log(`\n=== Realistic BUY trading (${SIGNAL_HORIZON_DAYS}-day hold) ===`);
+  console.log(
+    `Costs: ${feesPct.toFixed(2)}% round-trip fees + 1 tick of spread (a lower bound).`,
+  );
+  console.log(
+    `Liquid = median daily value traded >= PHP ${(minValuePhp / 1e6).toFixed(1)}M over the prior 60 days (point-in-time).`,
+  );
+  console.log(`vs PSEi = net return minus holding the PSEi over the same windows.\n`);
+  console.log(
+    `  ${"".padEnd(24)}${"trades".padStart(6)}${"gross".padStart(10)}${"net avg".padStart(10)}` +
+      `${"net med".padStart(10)}${"win%".padStart(8)}${"vs PSEi".padStart(10)}${"ex-top-5%".padStart(12)}`,
+  );
+  printNetRow("All BUYs", summarizeNet(trades));
+  printNetRow("Liquid BUYs", summarizeNet(liquid));
+  if (dates.length) {
+    printNetRow(`  ${dates[0]}..${mid}`, summarizeNet(firstHalf));
+    printNetRow(`  ${mid}..${dates.at(-1)}`, summarizeNet(secondHalf));
+  }
+  console.log("  Liquid BUYs by confidence:");
+  printNetRow("  < 15%", summarizeNet(byConf(0, 15)));
+  printNetRow("  15-33%", summarizeNet(byConf(15, 34)));
+  printNetRow("  34% (fallback)", summarizeNet(byConf(34, 35)));
+  printNetRow("  >= 35%", summarizeNet(byConf(35, 101)));
+
+  console.log(
+    `\nVerdict: ${verdict(summarizeNet(liquid), summarizeNet(firstHalf), summarizeNet(secondHalf))}`,
+  );
+  console.log(
+    "Note: trials overlap (a signal every 3 days, held 7), so trade counts overstate how much independent evidence there is.",
+  );
+}
+
 async function main(): Promise<void> {
   loadMarketEnv();
   assertValidDatabaseUrl();
@@ -152,9 +238,14 @@ async function main(): Promise<void> {
     `Backtesting the consensus signal for ${symbols.length} symbol(s) at a ${SIGNAL_HORIZON_DAYS}-day horizon (concurrency ${concurrency})...`,
   );
 
+  const minValuePhp = parseNumberFlag("min-value", 10_000_000);
+  const feesPct = parseNumberFlag("fees", PSE_ROUND_TRIP_FEES_PCT);
+  const psei = indexCloses(await fetchBarsForSymbol("PSEI"));
+
   let processed = 0;
   let skipped = 0;
   const allTrials: SignalBacktestTrial[] = [];
+  const buyTrades: RealisticTrade[] = [];
 
   await mapPool(symbols, concurrency, async (symbol) => {
     const bars = await fetchBarsForSymbol(symbol);
@@ -172,6 +263,23 @@ async function main(): Promise<void> {
     }
 
     allTrials.push(...result.trials);
+    // The index itself isn't tradable stock; keep it out of the BUY trades.
+    if (symbol !== "PSEI") {
+      const indexByDate = new Map(bars.map((b, i) => [b.tradeDate, i]));
+      for (const t of result.trials) {
+        if (t.action !== "buy") continue;
+        const i = indexByDate.get(t.date);
+        if (i == null) continue;
+        buyTrades.push({
+          date: t.date,
+          confidence: t.confidence,
+          grossReturnPct: t.forwardReturnPct,
+          costPct: estimateRoundTripCostPct(bars[i]!.close, feesPct),
+          benchmarkReturnPct: forwardReturnFrom(psei, t.date, SIGNAL_HORIZON_DAYS),
+          medianDailyValuePhp: trailingMedianValue(bars, i),
+        });
+      }
+    }
     processed++;
     if (verbose) {
       console.log(
@@ -182,6 +290,7 @@ async function main(): Promise<void> {
 
   console.log(`Done. Processed ${processed}, skipped ${skipped} (insufficient bars).`);
   printReport(allTrials);
+  printRealisticReport(buyTrades, minValuePhp, feesPct);
 
   await closeIngestPool();
 }
