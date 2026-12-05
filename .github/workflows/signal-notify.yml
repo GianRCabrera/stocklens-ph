@@ -56,6 +56,7 @@ jobs:
             git push
           }
       - name: File issue for signal changes
+        id: new-issue
         if: steps.has-secrets.outputs.configured == 'true' && steps.check.outputs.has_changes == 'true'
         uses: JasonEtco/create-an-issue@v2
         env:
@@ -63,6 +64,22 @@ jobs:
           SUMMARY: ${{ steps.check.outputs.summary }}
         with:
           filename: .github/signal-change-issue.md
+      # A new issue per change is what triggers the email notification, so
+      # keep filing them — but close the older open ones so only the latest
+      # stays open instead of piling up (they reached 30+ unreviewed).
+      - name: Close superseded signal-change issues
+        if: steps.new-issue.outputs.number != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW: ${{ steps.new-issue.outputs.number }}
+        run: |
+          gh issue list --repo "$GITHUB_REPOSITORY" --label signal-change --state open \
+            --limit 200 --json number --jq '.[].number' |
+          while read -r n; do
+            [ "$n" = "$NEW" ] && continue
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY" --reason "not planned" \
+              --comment "Superseded by #$NEW (latest signal change)."
+          done
       - name: File issue on failure
         if: failure()
         uses: JasonEtco/create-an-issue@v2
