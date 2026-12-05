@@ -8,10 +8,13 @@ const signalClassName: Record<SignalAction, string> = {
   hold: "border-trend-mixed/45 bg-trend-mixed/20 text-trend-mixed hover:bg-trend-mixed/25",
 };
 
-const signalLabel: Record<SignalAction, string> = {
-  buy: "Buy",
-  hold: "Hold",
-  avoid: "Avoid",
+/** Deliberately not "Buy" / "Avoid": the realistic backtest (npm run
+ * backtest:signal) shows these 7-day calls lose money after costs, so the
+ * label describes what the models lean toward, not what to do. */
+export const SIGNAL_LABEL: Record<SignalAction, string> = {
+  buy: "Models lean up",
+  hold: "Neutral",
+  avoid: "Models lean down",
 };
 
 export function SignalBadge({
@@ -23,7 +26,7 @@ export function SignalBadge({
 }) {
   return (
     <Badge variant="outline" className={cn(signalClassName[action], className)}>
-      {signalLabel[action]}
+      {SIGNAL_LABEL[action]}
     </Badge>
   );
 }

@@ -1,6 +1,6 @@
 # StockLens PH
 
-Educational Philippine stock analytics dashboard: experimental AI forecasts, a backtested Buy/Hold/Avoid signal with entry/exit plans, real fundamentals scraped from PSE EDGE filings, and a prediction journal. Built with Next.js 16, React 19, Tailwind v4, and shadcn/ui.
+Educational Philippine stock analytics dashboard: experimental AI forecasts, a 7-day model-consensus signal shown with an honest after-costs reality check, real fundamentals scraped from PSE EDGE filings, and a prediction journal. Built with Next.js 16, React 19, Tailwind v4, and shadcn/ui.
 
 Live at [stocklens-ph.vercel.app](https://stocklens-ph.vercel.app) (password-gated — see [Access gate](#access-gate)).
 
@@ -183,7 +183,8 @@ python3 -m forecast.lstm --closes '[100,101,102,103]' --horizon 7
 
 ## Signal, backtest & journal
 
-- **Consensus signal** ([`src/lib/signal/`](src/lib/signal/)): Buy/Hold/Avoid per stock, combining the three baseline forecast models weighted by each model's own backtested directional accuracy — LSTM is excluded (it has no backtested accuracy to weight it by, consistent with it already being demoted from "recommended" elsewhere). Entry price, stop-loss, and target are derived separately from ATR and support/resistance, not mixed into the direction call.
+- **Consensus signal** ([`src/lib/signal/`](src/lib/signal/)): a per-stock 7-day lean (internally `buy`/`hold`/`avoid`, shown as **Models lean up / Neutral / Models lean down** — deliberately not "Buy"/"Avoid", since the realistic backtest below finds no edge after costs), combining the three baseline forecast models weighted by each model's own backtested directional accuracy — LSTM is excluded (it has no backtested accuracy to weight it by, consistent with it already being demoted from "recommended" elsewhere). Entry price, stop-loss, and target are derived separately from ATR and support/resistance, not mixed into the direction call.
+- **Reality check** (stock page, under the signal): the market-wide net-of-cost result from `data/signal-reality.json` — written weekly by [`signal-reality.yml`](.github/workflows/signal-reality.yml) via `npm run backtest:signal -- --write-summary` — plus that stock's own past-year lean-up calls after costs and vs the PSEi (db mode only, cached a day).
 - **Backtest**: `npm run backtest:signal` walks the consensus signal back through history at each historical point in time (no lookahead — model weights are recomputed from only the data available as of that day) across the full listed universe. Run it before trusting the signal, or after changing its thresholds. The Signal Backtest card on `/watchlist` runs the same logic scoped to your watchlist.
   - Its **Realistic BUY trading** section ([`src/lib/signal/realistic-backtest.ts`](src/lib/signal/realistic-backtest.ts)) is the one to judge changes by: BUY returns net of PSE fees (~0.69% round trip) plus one tick of spread, limited to stocks liquid enough to trade (`--min-value`, default ₱10M median daily value), compared against holding the PSEi over the same windows, split into two halves of the period, with a one-line verdict. "Beat baseline" in the classic report ignores all of that. As of Dec 2026 the verdict is **NO EDGE**: liquid BUYs averaged −1.22% net per 7-day trade, −1.03% vs the PSEi.
 - **Journal** (`/journal`): log a signal call from any stock page; entries auto-resolve against real closing prices once their horizon passes. Fully localStorage-based, like the watchlist.

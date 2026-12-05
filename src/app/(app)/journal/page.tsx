@@ -7,7 +7,7 @@ export default function JournalPage() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Prediction Journal</h1>
         <p className="mt-1 text-muted-foreground">
-          Track whether the Buy/Hold/Avoid signal actually worked on the calls you cared
+          Track whether the models&apos; 7-day leans actually worked on the calls you cared
           about.
         </p>
       </div>

@@ -11,7 +11,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { PriceDirectionIcon } from "@/components/ui/price-change";
-import { SignalBadge } from "@/components/ui/signal-badge";
+import { SignalRealityCheck } from "@/components/stock/signal-reality-check";
+import { SIGNAL_LABEL, SignalBadge } from "@/components/ui/signal-badge";
 import {
   Table,
   TableBody,
@@ -23,6 +24,8 @@ import {
 import { formatPriceAmount, parsePriceAmount } from "@/lib/market/format-quote";
 import type { PriceDirection } from "@/lib/market/change-direction";
 import { MODEL_LABELS } from "@/lib/signal/consensus";
+import type { StockSignalReality } from "@/lib/signal/reality-service";
+import type { SignalRealitySummary } from "@/lib/signal/reality-summary";
 import { useJournalStore } from "@/lib/stores/journal-store";
 import type { StockAnalysis } from "@/lib/types/stock-analysis";
 
@@ -41,7 +44,15 @@ function PlanStat({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function StockSignalCard({ analysis }: { analysis: StockAnalysis }) {
+export function StockSignalCard({
+  analysis,
+  realitySummary,
+  stockReality,
+}: {
+  analysis: StockAnalysis;
+  realitySummary: SignalRealitySummary;
+  stockReality: StockSignalReality | null;
+}) {
   const { signal, entryExitPlan } = analysis;
   const addEntry = useJournalStore((s) => s.addEntry);
   if (!signal) return null;
@@ -59,14 +70,16 @@ export function StockSignalCard({ analysis }: { analysis: StockAnalysis }) {
       target: entryExitPlan?.target ?? null,
       rationale: signal.rationale,
     });
-    toast.message(`Logged ${analysis.info.ticker} ${signal.action} call to your journal.`);
+    toast.message(
+      `Logged ${analysis.info.ticker} "${SIGNAL_LABEL[signal.action]}" call to your journal.`,
+    );
   };
 
   return (
     <Card>
       <CardHeader>
         <div className="flex items-center justify-between gap-2">
-          <CardTitle>Signal</CardTitle>
+          <CardTitle>What simple models think · {signal.horizonDays} days</CardTitle>
           <div className="flex items-center gap-2">
             <SignalBadge action={signal.action} />
             <Button
@@ -82,12 +95,16 @@ export function StockSignalCard({ analysis }: { analysis: StockAnalysis }) {
         </div>
         <CardDescription>
           {signal.dataSufficient
-            ? `Consensus over the next ${signal.horizonDays} trading days · ${signal.confidence}% confidence`
+            ? `Where three simple price models lean over the next ${signal.horizonDays} trading days · ${signal.confidence}% confidence. Educational, not a recommendation.`
             : "Insufficient price history for a reliable signal"}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <p className="text-sm text-muted-foreground">{signal.rationale}</p>
+
+        {signal.dataSufficient ? (
+          <SignalRealityCheck summary={realitySummary} stock={stockReality} />
+        ) : null}
 
         {signal.votes.length > 0 && (
           <div className="overflow-x-auto">

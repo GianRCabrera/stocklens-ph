@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 
 import {
   PSE_ROUND_TRIP_FEES_PCT,
+  buildRealityReport,
+  buyTradesFromTrials,
   estimateRoundTripCostPct,
   forwardReturnFrom,
   indexCloses,
@@ -129,6 +131,61 @@ describe("forwardReturnFrom", () => {
   it("returns null past the end or for an unknown date", () => {
     expect(forwardReturnFrom(series, "2026-01-02", 2)).toBeNull();
     expect(forwardReturnFrom(series, "2026-02-01", 1)).toBeNull();
+  });
+});
+
+describe("buyTradesFromTrials", () => {
+  const bars = [
+    { tradeDate: "2026-01-02", close: 100, volume: 200_000 },
+    { tradeDate: "2026-01-01", close: 100, volume: 100_000 },
+    { tradeDate: "2026-01-03", close: 110, volume: 300_000 },
+  ];
+  const psei = indexCloses([
+    { tradeDate: "2026-01-01", close: 6000 },
+    { tradeDate: "2026-01-02", close: 6060 },
+    { tradeDate: "2026-01-03", close: 6120 },
+  ]);
+
+  it("keeps only BUY trials and prices costs, liquidity and benchmark per trade", () => {
+    const trades = buyTradesFromTrials(
+      bars,
+      [
+        { date: "2026-01-01", action: "buy", confidence: 20, forwardReturnPct: 10 },
+        { date: "2026-01-02", action: "hold", confidence: 5, forwardReturnPct: 1 },
+        { date: "2025-12-31", action: "buy", confidence: 20, forwardReturnPct: 3 },
+      ],
+      psei,
+      2,
+      0.7,
+    );
+    expect(trades).toHaveLength(1);
+    const [t] = trades;
+    expect(t!.grossReturnPct).toBe(10);
+    // ₱100 close → ₱0.10 tick = 0.1% spread on top of 0.7% fees.
+    expect(t!.costPct).toBeCloseTo(0.8);
+    expect(t!.benchmarkReturnPct).toBeCloseTo(2);
+    // Only the first (sorted) bar is known on the signal date.
+    expect(t!.medianDailyValuePhp).toBe(10_000_000);
+  });
+});
+
+describe("buildRealityReport", () => {
+  it("filters to liquid trades, splits halves and buckets by confidence", () => {
+    const trades = [
+      trade({ date: "2026-01-01", confidence: 10, grossReturnPct: 2 }),
+      trade({ date: "2026-01-02", confidence: 20, grossReturnPct: 2 }),
+      trade({ date: "2026-01-03", confidence: 34, grossReturnPct: 2 }),
+      trade({ date: "2026-01-04", confidence: 50, grossReturnPct: 2 }),
+      trade({ date: "2026-01-05", grossReturnPct: 50, medianDailyValuePhp: 1_000 }),
+    ];
+    const r = buildRealityReport(trades, 10_000_000);
+    expect(r.all.count).toBe(5);
+    expect(r.liquid.count).toBe(4);
+    expect(r.firstHalf.count + r.secondHalf.count).toBe(4);
+    expect(r.firstHalf.from).toBe("2026-01-01");
+    expect(r.secondHalf.to).toBe("2026-01-04");
+    expect(r.byConfidence.map((b) => b.count)).toEqual([1, 1, 1, 1]);
+    expect(r.verdict).toMatch(/^INCONCLUSIVE/);
   });
 });
 

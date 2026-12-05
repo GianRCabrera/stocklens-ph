@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-05T19:45:23.109Z",
+  "horizonDays": 7,
+  "feesPct": 0.69,
+  "minValuePhp": 10000000,
+  "all": {
+    "count": 7691,
+    "grossAvgPct": 0.9092295724363454,
+    "netAvgPct": -0.4692371690314865,
+    "netMedianPct": -0.9798550724637598,
+    "netWinRatePct": 37.654401248212196,
+    "excessVsBenchmarkPct": -0.27074256099203664,
+    "netAvgExTop5Pct": -1.7081582746062658
+  },
+  "liquid": {
+    "count": 1675,
+    "grossAvgPct": -0.33880207891403225,
+    "netAvgPct": -1.218909225451533,
+    "netMedianPct": -1.1910020040080251,
+    "netWinRatePct": 36.83582089552239,
+    "excessVsBenchmarkPct": -1.0306165265835263,
+    "netAvgExTop5Pct": -2.0353730327537667
+  },
+  "firstHalf": {
+    "count": 851,
+    "grossAvgPct": -0.4124344547281139,
+    "netAvgPct": -1.2973538862676175,
+    "netMedianPct": -1.2517977528089808,
+    "netWinRatePct": 37.36780258519389,
+    "excessVsBenchmarkPct": -0.9594003776454335,
+    "netAvgExTop5Pct": -2.135350088284197,
+    "from": "2025-08-06",
+    "to": "2026-03-29"
+  },
+  "secondHalf": {
+    "count": 824,
+    "grossAvgPct": -0.2627569917565286,
+    "netAvgPct": -1.1378941691960902,
+    "netMedianPct": -1.1344641984088306,
+    "netWinRatePct": 36.286407766990294,
+    "excessVsBenchmarkPct": -1.1054427107212483,
+    "netAvgExTop5Pct": -1.9320761771674313,
+    "from": "2026-03-29",
+    "to": "2026-11-24"
+  },
+  "byConfidence": [
+    {
+      "label": "< 15%",
+      "count": 742,
+      "grossAvgPct": -0.670199690310311,
+      "netAvgPct": -1.5369929216950384,
+      "netMedianPct": -1.401575593092178,
+      "netWinRatePct": 34.63611859838275,
+      "excessVsBenchmarkPct": -1.2754299401945857,
+      "netAvgExTop5Pct": -2.379289498619127
+    },
+    {
+      "label": "15-33%",
+      "count": 410,
+      "grossAvgPct": -0.11377274263930501,
+      "netAvgPct": -0.9894904527722661,
+      "netMedianPct": -1.0168113465481898,
+      "netWinRatePct": 38.292682926829265,
+      "excessVsBenchmarkPct": -0.7558454199212927,
+      "netAvgExTop5Pct": -1.7073324790186135
+    },
+    {
+      "label": "34% (fallback)",
+      "count": 475,
+      "grossAvgPct": -0.05805485799533811,
+      "netAvgPct": -0.9628783717728409,
+      "netMedianPct": -1.0433568904593602,
+      "netWinRatePct": 39.36842105263158,
+      "excessVsBenchmarkPct": -0.9261623106154271,
+      "netAvgExTop5Pct": -1.8105892128610772
+    },
+    {
+      "label": ">= 35%",
+      "count": 48,
+      "grossAvgPct": 0.0836993762322409,
+      "netAvgPct": -0.7951227605181773,
+      "netMedianPct": -1.8967680381633887,
+      "netWinRatePct": 33.333333333333336,
+      "excessVsBenchmarkPct": -0.4899354977756596,
+      "netAvgExTop5Pct": -1.3043058077446865
+    }
+  ],
+  "verdict": "NO EDGE: after costs, liquid BUYs did not beat holding the PSEi (or the typical trade lost money)."
+}

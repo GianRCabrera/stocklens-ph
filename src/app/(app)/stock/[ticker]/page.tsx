@@ -10,6 +10,8 @@ import { StockSignalCard } from "@/components/stock/stock-signal-card";
 import { pathToTicker } from "@/lib/forecast";
 import { isAnalyzedTicker, getPseCompanyByTicker } from "@/lib/pse/universe";
 import { getStockAnalysis } from "@/lib/services/stock-service";
+import { getSignalReality } from "@/lib/signal/reality-service";
+import { getSignalRealitySummary } from "@/lib/signal/reality-summary";
 
 type StockPageProps = {
   params: Promise<{ ticker: string }>;
@@ -35,6 +37,8 @@ export default async function StockPage({ params }: StockPageProps) {
   }
 
   const showNarrative = isAnalyzedTicker(ticker);
+  // A failed reality-check backtest shouldn't take the stock page down.
+  const stockReality = await getSignalReality(ticker).catch(() => null);
 
   return (
     <PageShell>
@@ -42,7 +46,11 @@ export default async function StockPage({ params }: StockPageProps) {
       <StockMetrics analysis={analysis} />
       <StockCompanyStats analysis={analysis} />
       <StockFundamentals analysis={analysis} />
-      <StockSignalCard analysis={analysis} />
+      <StockSignalCard
+        analysis={analysis}
+        realitySummary={getSignalRealitySummary()}
+        stockReality={stockReality}
+      />
       <StockDetailTabs analysis={analysis} showNarrative={showNarrative} />
     </PageShell>
   );

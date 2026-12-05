@@ -152,6 +152,83 @@ export function indexCloses(bars: { tradeDate: string; close: number }[]) {
   };
 }
 
+/** Turns a symbol's backtest trials into net-of-cost BUY trades: cost from
+ * the entry-day close, liquidity from the trailing window ending that day,
+ * and the PSEi's return over the same window. Shared by the batch script
+ * and the in-app reality check so both measure the same thing. */
+export function buyTradesFromTrials(
+  bars: { tradeDate: string; close: number; volume: number | null }[],
+  trials: { date: string; action: string; confidence: number; forwardReturnPct: number }[],
+  benchmark: ReturnType<typeof indexCloses>,
+  horizonDays: number,
+  feesPct: number = PSE_ROUND_TRIP_FEES_PCT,
+): RealisticTrade[] {
+  const sorted = [...bars].sort((a, b) => a.tradeDate.localeCompare(b.tradeDate));
+  const indexByDate = new Map(sorted.map((b, i) => [b.tradeDate, i]));
+  const trades: RealisticTrade[] = [];
+  for (const t of trials) {
+    if (t.action !== "buy") continue;
+    const i = indexByDate.get(t.date);
+    if (i == null) continue;
+    trades.push({
+      date: t.date,
+      confidence: t.confidence,
+      grossReturnPct: t.forwardReturnPct,
+      costPct: estimateRoundTripCostPct(Number(sorted[i]!.close), feesPct),
+      benchmarkReturnPct: forwardReturnFrom(benchmark, t.date, horizonDays),
+      medianDailyValuePhp: trailingMedianValue(sorted, i),
+    });
+  }
+  return trades;
+}
+
+export const DEFAULT_MIN_LIQUID_VALUE_PHP = 10_000_000;
+
+export const CONFIDENCE_BUCKETS = [
+  { label: "< 15%", lo: 0, hi: 15 },
+  { label: "15-33%", lo: 15, hi: 34 },
+  { label: "34% (fallback)", lo: 34, hi: 35 },
+  { label: ">= 35%", lo: 35, hi: 101 },
+] as const;
+
+export type RealityReport = {
+  all: NetStats;
+  liquid: NetStats;
+  firstHalf: NetStats & { from: string; to: string };
+  secondHalf: NetStats & { from: string; to: string };
+  byConfidence: (NetStats & { label: string })[];
+  verdict: string;
+};
+
+/** The full "realistic BUY trading" breakdown: all trades, liquid trades,
+ * liquid trades split into two halves of the period, liquid trades by
+ * confidence bucket, and the verdict. */
+export function buildRealityReport(
+  trades: RealisticTrade[],
+  minValuePhp: number = DEFAULT_MIN_LIQUID_VALUE_PHP,
+): RealityReport {
+  const liquid = trades.filter((t) => t.medianDailyValuePhp >= minValuePhp);
+  const dates = [...new Set(liquid.map((t) => t.date))].sort();
+  const mid = dates[Math.floor(dates.length / 2)] ?? "";
+  const first = liquid.filter((t) => t.date < mid);
+  const second = liquid.filter((t) => t.date >= mid);
+  const liquidStats = summarizeNet(liquid);
+  const firstStats = summarizeNet(first);
+  const secondStats = summarizeNet(second);
+
+  return {
+    all: summarizeNet(trades),
+    liquid: liquidStats,
+    firstHalf: { ...firstStats, from: dates[0] ?? "", to: mid },
+    secondHalf: { ...secondStats, from: mid, to: dates.at(-1) ?? "" },
+    byConfidence: CONFIDENCE_BUCKETS.map((b) => ({
+      label: b.label,
+      ...summarizeNet(liquid.filter((t) => t.confidence >= b.lo && t.confidence < b.hi)),
+    })),
+    verdict: verdict(liquidStats, firstStats, secondStats),
+  };
+}
+
 /** A plain-language verdict so the report can't be misread as "beat
  * baseline = profitable". Requires the liquid, net-of-cost result to beat
  * the index on average AND have a positive median, in both halves of the

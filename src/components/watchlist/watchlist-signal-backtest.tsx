@@ -12,6 +12,7 @@ import {
 import { SignalStatsTable } from "@/components/signal/signal-stats-table";
 import type { SignalActionStats } from "@/lib/signal/backtest";
 import { formatPct } from "@/lib/signal/format";
+import { PSE_ROUND_TRIP_FEES_PCT } from "@/lib/signal/realistic-backtest";
 import type { SignalAction } from "@/lib/signal/types";
 import { useWatchlistStore } from "@/lib/stores/watchlist-store";
 
@@ -57,7 +58,7 @@ export function WatchlistSignalBacktest() {
       <CardHeader>
         <CardTitle>Signal Backtest</CardTitle>
         <CardDescription className="mt-1">
-          Would the Buy/Hold/Avoid signal have actually worked on your watchlist? Walks
+          How would the models&apos; 7-day leans have played out on your watchlist? Walks
           back through a year of price history, regenerating each historical call from
           only the data available at the time (7-day horizon, fixed).
         </CardDescription>
@@ -78,10 +79,16 @@ export function WatchlistSignalBacktest() {
           <>
             <SignalStatsTable byAction={data.byAction} countLabel="Trials" />
             <p className="text-sm text-muted-foreground">
-              Across {data.trialCount} backtested calls, Buy signals averaged{" "}
-              {formatPct(data.byAction.buy.avgReturnPct)} over the following{" "}
+              Across {data.trialCount} backtested calls, &ldquo;models lean up&rdquo; calls
+              averaged {formatPct(data.byAction.buy.avgReturnPct)} over the following{" "}
               {data.horizonDays} trading days, versus {formatPct(data.baselineAvgReturnPct)}{" "}
               on an average day regardless of signal.
+            </p>
+            <p className="text-sm text-muted-foreground">
+              These are gross returns. Each real trade costs at least ~
+              {PSE_ROUND_TRIP_FEES_PCT.toFixed(2)}% in fees and taxes plus the bid-ask
+              spread, which is more than the typical gap above — see the reality check on
+              any stock page.
             </p>
             <p className="text-xs text-muted-foreground">
               Each historical call re-derives model weights using only data available up

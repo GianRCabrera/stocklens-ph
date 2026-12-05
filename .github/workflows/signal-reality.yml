@@ -1,0 +1,62 @@
+# Weekly market-wide "would the signal have made money?" check: runs the
+# realistic net-of-cost backtest over the full universe and commits
+# data/signal-reality.json, which the stock page's reality-check panel reads
+# (a static import, so it works in static and db deployments alike).
+#
+# Weekly is plenty: it's a year-long backtest, so one more week of bars
+# barely moves it. Sunday, after the week's bars are in and clear of the
+# weekday ingest schedules.
+
+name: Signal reality check
+
+on:
+  schedule:
+    - cron: "0 14 * * 0"
+  workflow_dispatch:
+
+jobs:
+  reality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - name: Check DATABASE_URL is configured
+        id: has-secrets
+        run: |
+          if [ -z "${{ secrets.DATABASE_URL }}" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::DATABASE_URL not set — skipping signal reality check"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+      - run: npm run backtest:signal -- --write-summary
+        if: steps.has-secrets.outputs.configured == 'true'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      - name: Commit summary
+        if: steps.has-secrets.outputs.configured == 'true'
+        run: |
+          git diff --quiet data/signal-reality.json && echo "No changes" && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/signal-reality.json
+          git commit -m "chore: refresh signal reality check"
+          git pull --rebase
+          git push
+      - name: File issue on failure
+        if: failure() || cancelled()
+        uses: JasonEtco/create-an-issue@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          filename: .github/ingest-failure-issue.md
+          search_existing: open
+          update_existing: true

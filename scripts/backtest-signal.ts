@@ -17,24 +17,29 @@
  * Run: npm run backtest:signal
  * Flags: --verbose, --seeds, --probe=BDO, --concurrency=N,
  *        --min-value=10000000 (median daily ₱ traded for "liquid"),
- *        --fees=0.69 (round-trip fees %, excluding spread)
+ *        --fees=0.69 (round-trip fees %, excluding spread),
+ *        --write-summary (write data/signal-reality.json for the app's
+ *        reality-check panel; full universe only)
  */
 import "dotenv/config";
+import { writeFileSync } from "node:fs";
 
 import { aggregateTrials, backtestConsensusSignal } from "../src/lib/signal/backtest";
 import { SIGNAL_HORIZON_DAYS } from "../src/lib/signal/consensus";
 import type { SignalBacktestTrial } from "../src/lib/signal/backtest";
 import {
+  DEFAULT_MIN_LIQUID_VALUE_PHP,
   PSE_ROUND_TRIP_FEES_PCT,
-  estimateRoundTripCostPct,
-  forwardReturnFrom,
+  buildRealityReport,
+  buyTradesFromTrials,
   indexCloses,
-  summarizeNet,
-  trailingMedianValue,
-  verdict,
   type NetStats,
   type RealisticTrade,
+  type RealityReport,
 } from "../src/lib/signal/realistic-backtest";
+import type { SignalRealitySummary } from "../src/lib/signal/reality-summary";
+
+const SUMMARY_PATH = "data/signal-reality.json";
 import { ALL_STOCK_SEEDS } from "../src/lib/data/stock-seeds";
 import { closeIngestPool, getIngestPool } from "./lib/db-ingest";
 import { assertValidDatabaseUrl, loadMarketEnv } from "./lib/load-market-env";
@@ -175,18 +180,10 @@ function printNetRow(label: string, s: NetStats): void {
 }
 
 function printRealisticReport(
-  trades: RealisticTrade[],
+  report: RealityReport,
   minValuePhp: number,
   feesPct: number,
 ): void {
-  const liquid = trades.filter((t) => t.medianDailyValuePhp >= minValuePhp);
-  const dates = [...new Set(liquid.map((t) => t.date))].sort();
-  const mid = dates[Math.floor(dates.length / 2)] ?? "";
-  const firstHalf = liquid.filter((t) => t.date < mid);
-  const secondHalf = liquid.filter((t) => t.date >= mid);
-  const byConf = (lo: number, hi: number) =>
-    liquid.filter((t) => t.confidence >= lo && t.confidence < hi);
-
   console.log(`\n=== Realistic BUY trading (${SIGNAL_HORIZON_DAYS}-day hold) ===`);
   console.log(
     `Costs: ${feesPct.toFixed(2)}% round-trip fees + 1 tick of spread (a lower bound).`,
@@ -199,21 +196,16 @@ function printRealisticReport(
     `  ${"".padEnd(24)}${"trades".padStart(6)}${"gross".padStart(10)}${"net avg".padStart(10)}` +
       `${"net med".padStart(10)}${"win%".padStart(8)}${"vs PSEi".padStart(10)}${"ex-top-5%".padStart(12)}`,
   );
-  printNetRow("All BUYs", summarizeNet(trades));
-  printNetRow("Liquid BUYs", summarizeNet(liquid));
-  if (dates.length) {
-    printNetRow(`  ${dates[0]}..${mid}`, summarizeNet(firstHalf));
-    printNetRow(`  ${mid}..${dates.at(-1)}`, summarizeNet(secondHalf));
+  printNetRow("All BUYs", report.all);
+  printNetRow("Liquid BUYs", report.liquid);
+  if (report.firstHalf.from) {
+    printNetRow(`  ${report.firstHalf.from}..${report.firstHalf.to}`, report.firstHalf);
+    printNetRow(`  ${report.secondHalf.from}..${report.secondHalf.to}`, report.secondHalf);
   }
   console.log("  Liquid BUYs by confidence:");
-  printNetRow("  < 15%", summarizeNet(byConf(0, 15)));
-  printNetRow("  15-33%", summarizeNet(byConf(15, 34)));
-  printNetRow("  34% (fallback)", summarizeNet(byConf(34, 35)));
-  printNetRow("  >= 35%", summarizeNet(byConf(35, 101)));
+  for (const bucket of report.byConfidence) printNetRow(`  ${bucket.label}`, bucket);
 
-  console.log(
-    `\nVerdict: ${verdict(summarizeNet(liquid), summarizeNet(firstHalf), summarizeNet(secondHalf))}`,
-  );
+  console.log(`\nVerdict: ${report.verdict}`);
   console.log(
     "Note: trials overlap (a signal every 3 days, held 7), so trade counts overstate how much independent evidence there is.",
   );
@@ -238,7 +230,7 @@ async function main(): Promise<void> {
     `Backtesting the consensus signal for ${symbols.length} symbol(s) at a ${SIGNAL_HORIZON_DAYS}-day horizon (concurrency ${concurrency})...`,
   );
 
-  const minValuePhp = parseNumberFlag("min-value", 10_000_000);
+  const minValuePhp = parseNumberFlag("min-value", DEFAULT_MIN_LIQUID_VALUE_PHP);
   const feesPct = parseNumberFlag("fees", PSE_ROUND_TRIP_FEES_PCT);
   const psei = indexCloses(await fetchBarsForSymbol("PSEI"));
 
@@ -265,20 +257,9 @@ async function main(): Promise<void> {
     allTrials.push(...result.trials);
     // The index itself isn't tradable stock; keep it out of the BUY trades.
     if (symbol !== "PSEI") {
-      const indexByDate = new Map(bars.map((b, i) => [b.tradeDate, i]));
-      for (const t of result.trials) {
-        if (t.action !== "buy") continue;
-        const i = indexByDate.get(t.date);
-        if (i == null) continue;
-        buyTrades.push({
-          date: t.date,
-          confidence: t.confidence,
-          grossReturnPct: t.forwardReturnPct,
-          costPct: estimateRoundTripCostPct(bars[i]!.close, feesPct),
-          benchmarkReturnPct: forwardReturnFrom(psei, t.date, SIGNAL_HORIZON_DAYS),
-          medianDailyValuePhp: trailingMedianValue(bars, i),
-        });
-      }
+      buyTrades.push(
+        ...buyTradesFromTrials(bars, result.trials, psei, SIGNAL_HORIZON_DAYS, feesPct),
+      );
     }
     processed++;
     if (verbose) {
@@ -290,7 +271,23 @@ async function main(): Promise<void> {
 
   console.log(`Done. Processed ${processed}, skipped ${skipped} (insufficient bars).`);
   printReport(allTrials);
-  printRealisticReport(buyTrades, minValuePhp, feesPct);
+  const report = buildRealityReport(buyTrades, minValuePhp);
+  printRealisticReport(report, minValuePhp, feesPct);
+
+  if (process.argv.includes("--write-summary")) {
+    if (probe || seedsOnly) {
+      throw new Error("--write-summary needs the full universe; drop --probe/--seeds.");
+    }
+    const summary: SignalRealitySummary = {
+      generatedAt: new Date().toISOString(),
+      horizonDays: SIGNAL_HORIZON_DAYS,
+      feesPct,
+      minValuePhp,
+      ...report,
+    };
+    writeFileSync(SUMMARY_PATH, `${JSON.stringify(summary, null, 2)}\n`);
+    console.log(`\nWrote ${SUMMARY_PATH}`);
+  }
 
   await closeIngestPool();
 }
