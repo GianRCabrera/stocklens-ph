@@ -167,4 +167,35 @@ test.describe("smoke", () => {
       "TEL.PS",
     );
   });
+
+  test("portfolio adds and removes a buy", async ({ page }) => {
+    await page.goto("/portfolio");
+    await expect(page.getByRole("heading", { name: "Portfolio", exact: true })).toBeVisible();
+    await expect(page.getByText(/No holdings yet/)).toBeVisible();
+
+    await page.locator("#portfolio-ticker").click();
+    await page.getByPlaceholder("Filter by ticker or company...").fill("BDO Unibank");
+    await page.getByRole("option", { name: /BDO\.PS/ }).first().click();
+    await page.getByLabel("Bought on").fill("2026-01-05");
+    await page.getByLabel("Shares").fill("100");
+    await page.getByLabel("Price per share (₱)").fill("120");
+    await page.getByRole("button", { name: "Add buy" }).click();
+
+    // ₱12,000 + 0.25% commission (₱30) + VAT + PSE/SCCP fees = ₱12,035.40.
+    await expect(page.getByText("₱12,035", { exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "BDO" }).first()).toBeVisible();
+
+    await page.getByRole("button", { name: /Remove BDO buy/ }).click();
+    await expect(page.getByText(/No holdings yet/)).toBeVisible();
+  });
+
+  test("mobile More menu reaches pages outside the bottom bar", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/dashboard");
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    await nav.getByRole("button", { name: "More" }).click();
+    await page.getByRole("dialog").getByRole("link", { name: "Dividends" }).click();
+    await expect(page).toHaveURL(/\/dividends$/);
+    await expect(page.getByRole("heading", { name: "Dividend Income" })).toBeVisible();
+  });
 });

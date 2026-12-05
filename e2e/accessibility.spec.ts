@@ -12,6 +12,7 @@ const pages = [
   { path: "/dashboard", name: "dashboard" },
   { path: "/stocks", name: "stocks directory" },
   { path: "/watchlist", name: "watchlist" },
+  { path: "/portfolio", name: "portfolio" },
   { path: "/forecasts", name: "forecasts" },
   { path: "/planner", name: "planner" },
   { path: "/dividends", name: "dividends" },
