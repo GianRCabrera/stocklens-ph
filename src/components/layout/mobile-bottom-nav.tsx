@@ -7,8 +7,8 @@ import {
   LineChart,
   ListChecks,
   NotebookPen,
+  PiggyBank,
   Settings,
-  TrendingUp,
 } from "lucide-react";
 
 import { isNavItemActive } from "@/lib/navigation";
@@ -19,7 +19,7 @@ const tabs = [
   { href: "/stocks", label: "Stocks", icon: LineChart },
   { href: "/watchlist", label: "Watchlist", icon: ListChecks },
   { href: "/journal", label: "Journal", icon: NotebookPen },
-  { href: "/forecasts", label: "Forecasts", icon: TrendingUp },
+  { href: "/planner", label: "Planner", icon: PiggyBank },
   { href: "/settings", label: "Settings", icon: Settings },
 ] as const;
 

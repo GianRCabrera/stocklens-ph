@@ -13,6 +13,7 @@ const pages = [
   { path: "/stocks", name: "stocks directory" },
   { path: "/watchlist", name: "watchlist" },
   { path: "/forecasts", name: "forecasts" },
+  { path: "/planner", name: "planner" },
   { path: "/settings", name: "settings" },
   { path: "/terms", name: "terms" },
   { path: "/stock/bdo", name: "stock detail" },

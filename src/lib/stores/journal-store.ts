@@ -3,6 +3,7 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
+import { manilaToday } from "@/lib/dates/manila";
 import { tickerToPath } from "@/lib/forecast";
 import { scoreJournalEntry, type PricePoint } from "@/lib/journal/resolve";
 import type { JournalEntry, NewJournalEntryInput } from "@/lib/journal/types";
@@ -18,17 +19,6 @@ type JournalState = {
   restoreEntry: (entry: JournalEntry) => void;
   resolveEntries: () => Promise<void>;
 };
-
-/** Today's date in Manila (YYYY-MM-DD). The PSE trades on Manila time; a
- * UTC date would stamp calls logged before 8am Manila as the previous day. */
-export function manilaToday(now: Date = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Manila",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(now);
-}
 
 /** v1 entries predate benchmark/cost scoring; give them the new fields as
  * null so resolveEntries backfills them. */

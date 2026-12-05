@@ -13,7 +13,8 @@ import {
   stockVsBenchmarkPct,
 } from "@/lib/journal/stats";
 import type { JournalEntry } from "@/lib/journal/types";
-import { manilaToday, migrateJournalState } from "@/lib/stores/journal-store";
+import { manilaToday } from "@/lib/dates/manila";
+import { migrateJournalState } from "@/lib/stores/journal-store";
 
 function entry(overrides: Partial<JournalEntry> = {}): JournalEntry {
   return {

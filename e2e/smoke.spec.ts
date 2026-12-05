@@ -130,4 +130,24 @@ test.describe("smoke", () => {
       page.getByText(/model currently has the strongest average directional accuracy/),
     ).toBeVisible();
   });
+
+  // CI runs in static mode, which has no multi-year price history, so the
+  // planner renders its form plus the "needs live data" state.
+  test("planner page renders the form and its data state", async ({ page }) => {
+    await page.goto("/planner");
+    await expect(
+      page.getByRole("heading", { name: "Cost-Averaging Planner" }),
+    ).toBeVisible();
+    await expect(page.getByLabel("Every month (₱)")).toHaveValue("5000");
+    await expect(page.getByRole("button", { name: "3 years ago" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await expect(page.getByRole("switch", { name: "Reinvest dividends" })).toBeVisible();
+    await expect(
+      page
+        .getByText(/needs years of live price history/)
+        .or(page.getByText(/a month in BDO\.PS/)),
+    ).toBeVisible({ timeout: 15_000 });
+  });
 });

@@ -8,6 +8,7 @@ import {
   ListChecks,
   LogOut,
   NotebookPen,
+  PiggyBank,
   Settings,
   TrendingUp,
 } from "lucide-react";
@@ -22,6 +23,7 @@ const navItems = [
   { href: "/stocks", label: "Stocks", icon: LineChart },
   { href: "/watchlist", label: "Watchlist", icon: ListChecks },
   { href: "/journal", label: "Journal", icon: NotebookPen },
+  { href: "/planner", label: "Planner", icon: PiggyBank },
   { href: "/forecasts", label: "Forecasts", icon: TrendingUp },
   { href: "/settings", label: "Settings", icon: Settings },
 ] as const;

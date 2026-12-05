@@ -74,7 +74,8 @@ Keep ~2GB free disk space; corrupted `.next` caches can cause 500 errors.
 | `/stocks` | Browse full PSE equity directory (search, sector, subsector) |
 | `/watchlist` | Persistent watchlist (localStorage), Portfolio Model Fit + Signal Backtest |
 | `/journal` | Prediction journal — log signal calls, auto-resolves against real outcomes |
-| `/forecasts` | Forecast summary and model comparison |
+| `/planner` | Cost-averaging planner — a fixed peso amount every month, after PSE fees, board lots and dividends (db mode) |
+| `/forecasts` | Forecast summary and model comparison (top bar on mobile) |
 | `/settings` | Preferences (localStorage), logout |
 | `/terms` | Terms & conditions |
 | `/stock/[ticker]` | Stock analysis: signal + entry/exit, company stats, fundamentals, forecasts (e.g. `bdo`, `sm`, `mbt`, `jfc`, `psei`) |
@@ -188,6 +189,7 @@ python3 -m forecast.lstm --closes '[100,101,102,103]' --horizon 7
 - **Backtest**: `npm run backtest:signal` walks the consensus signal back through history at each historical point in time (no lookahead — model weights are recomputed from only the data available as of that day) across the full listed universe. Run it before trusting the signal, or after changing its thresholds. The Signal Backtest card on `/watchlist` runs the same logic scoped to your watchlist.
   - Its **Realistic BUY trading** section ([`src/lib/signal/realistic-backtest.ts`](src/lib/signal/realistic-backtest.ts)) is the one to judge changes by: BUY returns net of PSE fees (~0.69% round trip) plus one tick of spread, limited to stocks liquid enough to trade (`--min-value`, default ₱10M median daily value), compared against holding the PSEi over the same windows, split into two halves of the period, with a one-line verdict. "Beat baseline" in the classic report ignores all of that. As of Dec 2026 the verdict is **NO EDGE**: liquid BUYs averaged −1.22% net per 7-day trade, −1.03% vs the PSEi.
 - **Journal** (`/journal`): log a signal call from any stock page; entries auto-resolve against real closing prices once their horizon passes. Fully localStorage-based, like the watchlist.
+- **Cost-averaging planner** (`/planner`, [`src/lib/planner/`](src/lib/planner/)): simulates investing a fixed peso amount on the first trading day of each month — whole board lots only, leftover cash carried over, real PSE fees (₱20 minimum commission + VAT, PSE/SCCP fees, 0.1% sales tax on exit), cash dividends net of 10% withholding (reinvested or kept). Compared against the same total invested on day one and the same plan in FMETF (the PSEi-tracking ETF). Uses ~5 years of bars (backfilled with `npm run ingest:bars -- --range-days=1900`). PSE EDGE only lists about a year of dividends, so the page labels returns before that date as understated.
 - **Dashboard digest**: the "What's New" card on `/dashboard` surfaces watchlist signal changes and newly-resolved journal entries since your last visit — but only when you open the app.
 - **Signal-change notifications** (proactive, outside the app): the in-app watchlist lives only in browser localStorage, so a scheduled job has no way to read it. `data/notify-watchlist.json` is a separate, manually-maintained ticker list; `.github/workflows/signal-notify.yml` checks it daily (`npm run check:signal-changes`) against the last-known signal (`data/notify-signal-state.json`, committed back each run) and files a GitHub issue when one changes. Keep the two ticker lists in sync yourself — there's no automatic link between them.
 
@@ -216,6 +218,7 @@ Both are manual/occasional ingests, not scheduled crons — this data moves slow
 | `npm run ingest:forecasts:lstm` | Optional LSTM forecasts via Python |
 | `npm run ingest:company-stats` | Market cap, free float, etc. → Postgres (manual/occasional) |
 | `npm run ingest:fundamentals` | P/E-relevant fundamentals → Postgres (manual/occasional) |
+| `npm run ingest:dividends` | Dividend history (ex-date, amount) from PSE EDGE → `market_dividends`, weekly via `dividends-refresh.yml` |
 | `npm run backtest:signal` | Full-universe point-in-time consensus-signal backtest report |
 | `npm run ingest:quotes:snapshot` | Quotes ingest + write snapshot file |
 | `npm run setup:market-data` | Same as snapshot ingest (static/Vercel refresh) |
