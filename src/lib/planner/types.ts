@@ -1,3 +1,4 @@
+import type { MixResult } from "@/lib/planner/mix-simulate";
 import type { PlanResult } from "@/lib/planner/simulate";
 
 export type PlannerResponse =
@@ -18,5 +19,17 @@ export type PlannerResponse =
       benchmark: { ticker: string; plan: PlanResult } | null;
       /** Earliest dividend ex-date held for any stock; dividends before this
        * aren't in the data, so returns before it are understated. */
+      dividendDataFrom: string | null;
+    };
+
+export type PlannerMixResponse =
+  | { available: false; reason: "static" }
+  | { available: true; split: null; reason: string }
+  | {
+      available: true;
+      split: MixResult;
+      laggard: MixResult;
+      /** The same monthly amount, all in FMETF, over the same dates. */
+      benchmark: { ticker: string; plan: PlanResult } | null;
       dividendDataFrom: string | null;
     };

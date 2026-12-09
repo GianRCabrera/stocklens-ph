@@ -8,3 +8,13 @@ export const PLANNER_MIN_MONTHLY_PHP = 1_000;
 export const PLANNER_MAX_MONTHLY_PHP = 10_000_000;
 /** How far back price history goes (BAR_RANGE_DAYS["5y"]). */
 export const PLANNER_MAX_YEARS = 5;
+
+/** A mix needs at least two stocks; five keeps the form and the fee
+ * comparison readable. */
+export const PLANNER_MIX_MIN = 2;
+export const PLANNER_MIX_MAX = 5;
+export const PLANNER_DEFAULT_MIX = [
+  { ticker: "FMETF.PS", weight: 50 },
+  { ticker: "BDO.PS", weight: 25 },
+  { ticker: "AREIT.PS", weight: 25 },
+];

@@ -56,12 +56,12 @@ export const TickerCombobox = forwardRef<HTMLButtonElement, TickerComboboxProps>
           )}
         >
           {selected ? (
-            <span>
+            <span className="min-w-0 truncate">
               <span className="font-medium">{selected.ticker}</span>
               <span className="ml-2 text-muted-foreground">{selected.name}</span>
             </span>
           ) : (
-            <span className="text-muted-foreground">{placeholder}</span>
+            <span className="min-w-0 truncate text-muted-foreground">{placeholder}</span>
           )}
           <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
         </PopoverTrigger>

@@ -223,4 +223,23 @@ test.describe("smoke", () => {
     await expect(page).toHaveURL(/\/dividends$/);
     await expect(page.getByRole("heading", { name: "Dividend Income" })).toBeVisible();
   });
+
+  test("planner mix tab checks weights and renders its data state", async ({ page }) => {
+    await page.goto("/planner?mode=mix");
+    await expect(page.getByRole("tab", { name: "A mix" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByText("Total 100%")).toBeVisible();
+    await expect(
+      page
+        .getByText(/needs years of live price history/)
+        .or(page.getByText("Two ways to buy the same mix")),
+    ).toBeVisible({ timeout: 15_000 });
+
+    await page.getByLabel("Share of stock 1, percent").fill("40");
+    await expect(page.getByText("Shares add up to 90%, not 100%.")).toBeVisible();
+
+    await page.getByRole("button", { name: "Add a stock" }).click();
+    await expect(page.getByText("Pick a stock for every row.")).toBeVisible();
+    await page.getByRole("button", { name: "Remove stock 4" }).click();
+    await expect(page.getByText("Shares add up to 90%, not 100%.")).toBeVisible();
+  });
 });
