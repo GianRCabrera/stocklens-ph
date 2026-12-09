@@ -15,6 +15,8 @@ type PortfolioState = {
   transactions: Transaction[];
   /** Refuses a sell that isn't covered by earlier buys. */
   addTransaction: (t: TransactionInput) => StoreResult;
+  /** Adds several at once (broker CSV import); all or nothing. */
+  addTransactions: (ts: TransactionInput[]) => StoreResult;
   /** Refuses removing a buy that a later sell depends on. */
   removeTransaction: (id: string) => StoreResult;
   /** Replaces everything — used by import, after the caller confirms. */
@@ -38,12 +40,13 @@ export const usePortfolioStore = create<PortfolioState>()(
   persist(
     (set, get) => ({
       transactions: [],
-      addTransaction: (t) => {
+      addTransaction: (t) => get().addTransactions([t]),
+      addTransactions: (ts) => {
         const current = get().transactions;
-        if (current.length >= PORTFOLIO_MAX_TRANSACTIONS) {
+        if (current.length + ts.length > PORTFOLIO_MAX_TRANSACTIONS) {
           return { ok: false, error: `A portfolio can hold up to ${PORTFOLIO_MAX_TRANSACTIONS} trades.` };
         }
-        const next = [...current, withId(t)];
+        const next = [...current, ...ts.map(withId)];
         const problem = checkTransactions(next);
         if (problem) return { ok: false, error: problem };
         set({ transactions: next });

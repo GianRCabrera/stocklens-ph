@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Trash2, Upload } from "lucide-react";
 
+import { CsvImportCard } from "@/components/portfolio/csv-import-card";
 import { TickerCombobox } from "@/components/shared/ticker-combobox";
 import { Button } from "@/components/ui/button";
 import {
@@ -514,8 +515,9 @@ export function PortfolioContent() {
 
       {transactions.length === 0 ? (
         <div className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-          No holdings yet. Add your first buy above to see its value after costs, the
-          dividends it has earned, and how it compares with simply buying the index.
+          No holdings yet. Add your first buy above, or import your broker&apos;s CSV below, to
+          see its value after costs, the dividends it has earned, and how it compares with simply
+          buying the index.
         </div>
       ) : (
         <>
@@ -629,6 +631,7 @@ export function PortfolioContent() {
 
       {/* Outside the branches so importing into an empty portfolio keeps
           its "Loaded N trades" message. */}
+      <CsvImportCard today={today} />
       <BackupCard today={today} />
     </div>
   );

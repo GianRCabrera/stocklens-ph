@@ -214,6 +214,40 @@ test.describe("smoke", () => {
     await expect(page.getByText("Sold", { exact: true })).toBeVisible();
   });
 
+  test("portfolio imports a broker CSV after checking its columns", async ({ page }) => {
+    await page.goto("/portfolio");
+    const csv = [
+      "Trade History",
+      "Trans Date,Action,Stock Code,Qty,Gross Amount",
+      "01/05/2026,BUY,BDO,100,12000",
+      "02/10/2026,Cash Dividend,BDO,,100",
+      "03/02/2026,SELL,BDO,40,5200",
+    ].join("\n");
+    await page.getByLabel("Broker CSV file to import").setInputFiles({
+      name: "trades.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(csv),
+    });
+    // No price column: the total amount stands in, and the user is told so.
+    await expect(page.getByLabel("Price per share", { exact: true })).toHaveValue("");
+    await expect(page.getByLabel("Total amount")).toHaveValue("4");
+    await expect(page.getByText(/2 new trades · 1 not trades \(skipped\)/)).toBeVisible();
+    await expect(page.getByRole("cell", { name: "₱130.00" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Add 2 trades" }).click();
+    await expect(page.getByText("Added 2 trades from trades.csv.")).toBeVisible();
+    await expect(page.getByText("Sold", { exact: true })).toBeVisible();
+
+    // The same file again adds nothing.
+    await page.getByLabel("Broker CSV file to import").setInputFiles({
+      name: "trades.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from(csv),
+    });
+    await expect(page.getByText(/0 new trades · 2 already in your portfolio/)).toBeVisible();
+    await expect(page.getByRole("button", { name: "Add 0 trades" })).toBeDisabled();
+  });
+
   test("mobile More menu reaches pages outside the bottom bar", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/dashboard");
