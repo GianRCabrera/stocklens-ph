@@ -217,30 +217,110 @@ function isoDaysBefore(isoDate: string, days: number): string {
 /** The "per share" suffix is inconsistent across real filings — BDO's
  * common dividends have it ("Php 1.10 per share" / "Php1.10 per share"),
  * JFC's don't ("Php1.33" alone) — so it's optional here, not required. */
-/** Peso cash amount per share from EDGE's free-text "Dividend Rate" cell,
+export type DividendCurrency = "PHP" | "USD" | "CAD";
+
+export type DividendAmount = { currency: DividendCurrency; amount: number };
+
+const WORD_UNITS: Record<string, number> = {
+  zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7,
+  eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13,
+  fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18,
+  nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60,
+  seventy: 70, eighty: 80, ninety: 90,
+};
+
+/** "Sixty Centavos", "One Peso and Twenty-Five Centavos", "Two Pesos" →
+ * pesos. Only text made entirely of number words and peso/centavo units
+ * counts; any other word means it isn't an amount written in words. */
+export function parseWordAmount(raw: string): number | null {
+  const words = raw
+    .toLowerCase()
+    .replace(/\bper\s+share\b|\bonly\b|\bphilippine\b/g, " ")
+    .split(/[\s-]+/)
+    .filter(Boolean);
+  let current = 0;
+  let pending = false;
+  let pesos = 0;
+  let centavos = 0;
+  let sawUnit = false;
+  for (const w of words) {
+    if (w === "and") continue;
+    if (w in WORD_UNITS) {
+      current += WORD_UNITS[w]!;
+      pending = true;
+    } else if (w === "hundred" && pending) {
+      current *= 100;
+    } else if ((w === "peso" || w === "pesos") && pending) {
+      pesos = current;
+      current = 0;
+      pending = false;
+      sawUnit = true;
+    } else if ((w === "centavo" || w === "centavos") && pending) {
+      centavos = current;
+      current = 0;
+      pending = false;
+      sawUnit = true;
+    } else {
+      return null;
+    }
+  }
+  if (!sawUnit || pending) return null;
+  const total = pesos + centavos / 100;
+  return total > 0 ? Math.round(total * 10000) / 10000 : null;
+}
+
+function positiveNumber(s: string): number | null {
+  const n = Number.parseFloat(s.replace(/,/g, ""));
+  return Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/** The cash amount per share in EDGE's free-text "Dividend Rate" cell,
  * which companies fill in however they like: "Php 1.10 per share",
  * "P46.00", "COMMON AT P1.98 PER SHARE", "Php/0.182", "Twenty Five Centavos
- * (P0.25)", "Philippine Pesos: Four centavos (0.04)", or just "0.63".
- * US-dollar rates and amounts written only in words return null. */
-export function parseDividendRate(raw: string): number | null {
+ * (P0.25)", "Philippine Pesos: Four centavos (0.04)", "Thirty Centavos",
+ * "0.63", "CAD 0.485" or "$0.0114 per share (USD)". A few
+ * PSE listings (Manulife, Sun Life, a US-dollar filer) declare in CAD or
+ * USD; the ingest converts those to pesos. Null when the cell isn't a
+ * per-share cash amount (stock dividend ratios, percentages, blanks). */
+export function parseDividendAmount(raw: string): DividendAmount | null {
   const text = raw.trim();
-  if (/\$|US\s*Dollar|\bUSD\b|\bCAD\b/i.test(text)) return null;
-  const toNumber = (s: string) => {
-    const n = Number.parseFloat(s.replace(/,/g, ""));
-    return Number.isFinite(n) && n > 0 ? n : null;
-  };
+  if (!text) return null;
+
+  const foreign: DividendCurrency | null = /\bCAD\b|C\$|Canadian/i.test(text)
+    ? "CAD"
+    : /\$|US\s*Dollar|\bUSD\b/i.test(text)
+      ? "USD"
+      : null;
+  if (foreign) {
+    const m = text.match(
+      /(?:\$|\bUSD\b|\bCAD\b|Dollars?)\s*:?\s*(\d[\d,]*(?:\.\d+)?|\.\d+)/i,
+    );
+    const amount = m ? positiveNumber(m[1]!) : null;
+    return amount == null ? null : { currency: foreign, amount };
+  }
+
+  const php = (amount: number | null): DividendAmount | null =>
+    amount == null ? null : { currency: "PHP", amount };
   // A peso marker followed by the amount. Single "P" is matched
   // case-sensitively so words like "per" can't masquerade as one.
   const marked = text.match(/(?:₱|\b[Pp][Hh][Pp]|\bP)\s*[/:]?\s*(\d[\d,]*(?:\.\d+)?|\.\d+)/);
-  if (marked) return toNumber(marked[1]!);
+  if (marked) return php(positiveNumber(marked[1]!));
   // The whole cell is a bare number, optionally "per share" / "/share".
   const bare = text.match(/^(\d[\d,]*(?:\.\d+)?)\s*(?:(?:per|\/)\s*share)?$/i);
-  if (bare) return toNumber(bare[1]!);
+  if (bare) return php(positiveNumber(bare[1]!));
   // "Philippine Pesos: Four centavos (0.04)": a currency word and one
   // number in parentheses.
   const paren = text.match(/\((\d[\d,]*(?:\.\d+)?)\)/);
-  if (paren && /peso|centavo/i.test(text)) return toNumber(paren[1]!);
-  return null;
+  if (paren && /peso|centavo/i.test(text)) return php(positiveNumber(paren[1]!));
+  // "Thirty Centavos": the amount only in words.
+  return php(parseWordAmount(text));
+}
+
+/** Pesos per share, or null when the rate isn't a peso amount (foreign
+ * currency rates included: see parseDividendAmount). */
+export function parseDividendRate(raw: string): number | null {
+  const parsed = parseDividendAmount(raw);
+  return parsed?.currency === "PHP" ? parsed.amount : null;
 }
 
 /** Sums COMMON/Cash dividend rates with an ex-dividend date in the
@@ -283,6 +363,9 @@ export type DividendEvent = {
   /** Pesos per share — CASH rows only; null when the rate isn't a peso
    * amount (stock dividends are percentages). */
   amountPerShare: number | null;
+  /** A CASH rate declared in another currency, for the ingest to convert
+   * into amountPerShare; null for peso rates. */
+  foreignAmount: { currency: Exclude<DividendCurrency, "PHP">; amount: number } | null;
   rateText: string;
   exDate: string;
   recordDate: string | null;
@@ -305,10 +388,15 @@ export function parseDividendEvents(html: string): DividendEvent[] {
     const exDate = parseFilingDate(exRaw);
     if (!exDate || !securityRaw || !typeRaw) continue;
     const dividendType = typeRaw.trim().toUpperCase();
+    const amount = dividendType === "CASH" ? parseDividendAmount(rateRaw ?? "") : null;
     events.push({
       securityType: securityRaw.trim().toUpperCase(),
       dividendType,
-      amountPerShare: dividendType === "CASH" ? parseDividendRate(rateRaw ?? "") : null,
+      amountPerShare: amount?.currency === "PHP" ? amount.amount : null,
+      foreignAmount:
+        amount && amount.currency !== "PHP"
+          ? { currency: amount.currency, amount: amount.amount }
+          : null,
       rateText: (rateRaw ?? "").trim(),
       exDate,
       recordDate: parseFilingDate(recordRaw),

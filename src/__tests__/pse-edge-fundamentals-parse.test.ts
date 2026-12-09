@@ -4,6 +4,12 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import {
+  convertForeignAmounts,
+  crossViaUsd,
+  fxRateOnOrBefore,
+} from "../../scripts/market/fx";
+import {
+  parseDividendAmount,
   parseDividendEvents,
   parseDividendRate,
   parseDividendPerShareTtm,
@@ -160,12 +166,21 @@ describe("parseDividendEvents", () => {
         securityType: "COMMON",
         dividendType: "STOCK",
         amountPerShare: null,
+        foreignAmount: null,
         rateText: "20%",
         exDate: "2026-01-05",
         recordDate: "2026-01-06",
         paymentDate: "2026-02-01",
       },
     ]);
+  });
+
+  it("keeps a foreign-currency cash rate for the ingest to convert", () => {
+    const html = `<table class="list"><tr><td>COMMON</td><td>Cash</td><td>CAD 0.485</td>
+      <td>May 28, 2026</td><td>May 28, 2026</td><td>Jun 19, 2026</td><td>C1</td></tr></table>`;
+    const [event] = parseDividendEvents(html);
+    expect(event?.amountPerShare).toBeNull();
+    expect(event?.foreignAmount).toEqual({ currency: "CAD", amount: 0.485 });
   });
 });
 
@@ -183,20 +198,93 @@ describe("parseDividendRate", () => {
     ["PhP 1,250.50", 1250.5],
     ["0.81 per share", 0.81],
     ["0.1240/share", 0.124],
+    ["Thirty Centavos", 0.3],
+    ["Sixty Centavos", 0.6],
+    ["Twenty-Five Centavos per share", 0.25],
+    ["One Peso and Fifty Centavos", 1.5],
+    ["Two Pesos", 2],
   ])("%s → %s", (raw, expected) => {
     expect(parseDividendRate(raw)).toBeCloseTo(expected, 6);
   });
 
   it.each([
     "US Dollars 0.0228125 (US$0.0228125)",
-    "Thirty Centavos",
     "$0.0114 per share (USD)",
     "CAD 0.485",
     "C$0.485",
+    "Thirty",
+    "Centavos",
+    "Thirty Centavos for preferred holders",
     "1 IWAVE, INC. SHARE FOR EVERY 8155.5 DFNN INC. (DFNN) SHARES",
     "10% of par value",
     "",
   ])("%s → null", (raw) => {
     expect(parseDividendRate(raw)).toBeNull();
+  });
+});
+
+describe("parseDividendAmount", () => {
+  it.each([
+    ["US Dollars 0.0228125 (US$0.0228125)", "USD", 0.0228125],
+    ["$0.0114 per share (USD)", "USD", 0.0114],
+    ["USD 0.05", "USD", 0.05],
+    ["CAD 0.485", "CAD", 0.485],
+    ["C$0.44", "CAD", 0.44],
+    ["Php 1.10 per share", "PHP", 1.1],
+    ["Thirty Centavos", "PHP", 0.3],
+  ])("%s → %s %s", (raw, currency, amount) => {
+    const parsed = parseDividendAmount(raw);
+    expect(parsed?.currency).toBe(currency);
+    expect(parsed?.amount).toBeCloseTo(amount, 8);
+  });
+
+  it.each(["US$", "CAD", "20%", ""])("%s → null", (raw) => {
+    expect(parseDividendAmount(raw)).toBeNull();
+  });
+});
+
+describe("foreign dividend conversion", () => {
+  const usd = [
+    { date: "2026-05-18", rate: 57 },
+    { date: "2026-05-19", rate: 58 },
+    { date: "2026-05-21", rate: 59 },
+  ];
+
+  it("uses the rate on or before the date", () => {
+    expect(fxRateOnOrBefore(usd, "2026-05-17")).toBeNull();
+    expect(fxRateOnOrBefore(usd, "2026-05-19")).toBe(58);
+    expect(fxRateOnOrBefore(usd, "2026-05-20")).toBe(58);
+    expect(fxRateOnOrBefore(usd, "2027-01-01")).toBe(59);
+  });
+
+  it("derives CAD/PHP through USD on shared dates", () => {
+    expect(
+      crossViaUsd(usd, [
+        { date: "2026-05-18", rate: 1.425 },
+        { date: "2026-05-21", rate: 1.475 },
+      ]),
+    ).toEqual([
+      { date: "2026-05-18", rate: 40 },
+      { date: "2026-05-21", rate: 40 },
+    ]);
+  });
+
+  it("fills the peso amount and leaves others alone", () => {
+    const base = {
+      securityType: "COMMON",
+      dividendType: "CASH",
+      rateText: "",
+      recordDate: null,
+      paymentDate: null,
+    };
+    const out = convertForeignAmounts(
+      [
+        { ...base, exDate: "2026-05-20", amountPerShare: null, foreignAmount: { currency: "USD", amount: 0.0196 } },
+        { ...base, exDate: "2026-05-20", amountPerShare: null, foreignAmount: { currency: "CAD", amount: 0.96 } },
+        { ...base, exDate: "2026-05-20", amountPerShare: 1.1, foreignAmount: null },
+      ],
+      { USD: usd },
+    );
+    expect(out.map((e) => e.amountPerShare)).toEqual([1.1368, null, 1.1]);
   });
 });

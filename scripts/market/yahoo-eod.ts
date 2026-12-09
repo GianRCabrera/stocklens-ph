@@ -155,7 +155,9 @@ export async function fetchYahooDailyBars(
     maxAttempts?: number;
   },
 ): Promise<DailyBar[]> {
-  const yahooSymbol = symbol.includes(".") ? symbol : `${symbol}.PS`;
+  // "BDO" → "BDO.PS"; already-qualified symbols ("PSEI.PS", FX pairs
+  // like "USDPHP=X") pass through.
+  const yahooSymbol = /[.=]/.test(symbol) ? symbol : `${symbol}.PS`;
   const range = yahooRangeParam(rangeDays);
   const maxAttempts = options?.maxAttempts ?? 3;
   let lastDiagnostic: YahooFetchDiagnostic = {
@@ -240,7 +242,9 @@ export async function fetchYahooEodQuote(
   symbol: string,
   delayMs = 120,
 ): Promise<EodQuote | null> {
-  const yahooSymbol = symbol.includes(".") ? symbol : `${symbol}.PS`;
+  // "BDO" → "BDO.PS"; already-qualified symbols ("PSEI.PS", FX pairs
+  // like "USDPHP=X") pass through.
+  const yahooSymbol = /[.=]/.test(symbol) ? symbol : `${symbol}.PS`;
   const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSymbol)}?interval=1d&range=5d`;
 
   const res = await fetch(url, {

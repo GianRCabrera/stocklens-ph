@@ -89,6 +89,15 @@ its disclosure search goes back only to early 2025, so history before that
 isn't available from EDGE. `dividends-refresh.yml` runs the ingest weekly so
 the table keeps accumulating from here on.
 
+`amount_per_share` is always pesos; `rate_text` keeps EDGE's original cell.
+Rates written in words ("Thirty Centavos") are parsed. A few listings
+declare in another currency (Manulife and Sun Life in CAD, OceanaGold
+Philippines in USD): those are converted at Yahoo's close on or before the
+ex-date (USDPHP=X; CAD via USDPHP=X ÷ USDCAD=X, since Yahoo's CADPHP=X has
+no history). The broker converts on payment day and foreign issuers may
+withhold a different tax than the 10% the app assumes, so treat those
+peso figures as estimates.
+
 ### Data API lockdown (migration 008)
 
 Supabase's Data API (PostgREST, used with the project's public anon key)

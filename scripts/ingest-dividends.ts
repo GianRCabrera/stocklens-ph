@@ -7,12 +7,21 @@
  * events, so this is meant to run regularly (weekly, via
  * dividends-refresh.yml): each run upserts what's currently listed and the
  * table accumulates history over time. One request per company.
+ *
+ * Rates declared in USD or CAD are stored in pesos (Yahoo FX close on or
+ * before the ex-date, see market/fx.ts); rate_text keeps the original.
  */
 import "dotenv/config";
 
 import { closeIngestPool, getIngestPool } from "./lib/db-ingest";
 import { assertValidDatabaseUrl, loadMarketEnv } from "./lib/load-market-env";
 import { loadCompanyIdBySymbol, loadIngestSymbols } from "./lib/universe-symbols";
+import {
+  convertForeignAmounts,
+  fetchFxSeries,
+  type ForeignCurrency,
+  type FxSeries,
+} from "./market/fx";
 import {
   fetchDividendsPageHtml,
   parseDividendEvents,
@@ -32,6 +41,25 @@ function parseSymbolsFilter(argv: string[]): Set<string> | null {
       .map((s) => s.trim().toUpperCase())
       .filter(Boolean),
   );
+}
+
+// One fetch per currency per run, shared by every worker.
+const fxCache = new Map<ForeignCurrency, Promise<FxSeries>>();
+
+async function toPesos(events: DividendEvent[], verbose: boolean): Promise<DividendEvent[]> {
+  const needed = new Set(
+    events.filter((e) => e.amountPerShare == null && e.foreignAmount).map((e) => e.foreignAmount!.currency),
+  );
+  if (needed.size === 0) return events;
+  const fx: Partial<Record<ForeignCurrency, FxSeries>> = {};
+  for (const currency of needed) {
+    if (!fxCache.has(currency)) fxCache.set(currency, fetchFxSeries(currency));
+    fx[currency] = await fxCache.get(currency)!;
+    if (fx[currency]!.length === 0 && verbose) {
+      console.warn(`  no ${currency}/PHP rates from Yahoo; leaving those amounts empty`);
+    }
+  }
+  return convertForeignAmounts(events, fx);
 }
 
 async function upsertEvents(symbol: string, events: DividendEvent[]): Promise<number> {
@@ -98,7 +126,7 @@ async function main(): Promise<void> {
           failed++;
           continue;
         }
-        const n = await upsertEvents(symbol, parseDividendEvents(html));
+        const n = await upsertEvents(symbol, await toPesos(parseDividendEvents(html), verbose));
         written += n;
         if (n > 0) withEvents++;
         if (verbose) console.log(`  ${symbol}: ${n} event(s)`);
