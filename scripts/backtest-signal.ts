@@ -1,5 +1,5 @@
 /**
- * Point-in-time backtest of the consensus Buy/Hold/Avoid signal across the
+ * Point-in-time backtest of the consensus signal (internally buy/hold/avoid) across the
  * full symbol universe (not just a 4-6 stock watchlist) — the in-app
  * Signal Backtest card on /watchlist runs the same underlying function
  * (`backtestConsensusSignal`) but only over whatever's currently on your

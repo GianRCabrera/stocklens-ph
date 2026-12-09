@@ -1,5 +1,5 @@
 /**
- * Checks the consensus Buy/Hold/Avoid signal for a manually-maintained
+ * Checks the 7-day consensus signal (Models lean up / Neutral / Models lean down) for a manually-maintained
  * ticker list (data/notify-watchlist.json) against the last-known signal
  * per ticker (data/notify-signal-state.json), and reports which ones
  * changed. Meant to run on a schedule (.github/workflows/signal-notify.yml)
@@ -16,6 +16,7 @@ import "dotenv/config";
 import { readFileSync, writeFileSync } from "node:fs";
 
 import { computeTickerSignal, SIGNAL_HORIZON_DAYS } from "../src/lib/signal/consensus";
+import { SIGNAL_LABEL } from "../src/lib/signal/labels";
 import type { SignalAction } from "../src/lib/signal/types";
 import type { BaselineModel, ForecastModel } from "../src/lib/forecast/types";
 import type { MarketBar } from "../src/lib/market/types";
@@ -137,14 +138,14 @@ async function main(): Promise<void> {
     if (!prev) {
       console.log(`  ${ticker}: first check — ${signal.action} (${signal.confidence}%)`);
       changes.push(
-        `- **${ticker}**: first tracked signal — **${signal.action.toUpperCase()}** (${signal.confidence}% confidence)`,
+        `- **${ticker}**: first tracked signal — **${SIGNAL_LABEL[signal.action]}** (${signal.confidence}% confidence)`,
       );
     } else if (prev.action !== signal.action) {
       console.log(
         `  ${ticker}: CHANGED ${prev.action} -> ${signal.action} (${signal.confidence}%)`,
       );
       changes.push(
-        `- **${ticker}**: ${prev.action.toUpperCase()} → **${signal.action.toUpperCase()}** (${signal.confidence}% confidence, as of ${prev.asOf} → ${asOf})`,
+        `- **${ticker}**: ${SIGNAL_LABEL[prev.action]} → **${SIGNAL_LABEL[signal.action]}** (${signal.confidence}% confidence, as of ${prev.asOf} → ${asOf})`,
       );
     } else {
       console.log(`  ${ticker}: unchanged (${signal.action})`);

@@ -3,9 +3,12 @@ title: "Signal change detected"
 labels: signal-change
 ---
 
-The consensus Buy/Hold/Avoid signal changed for one or more tracked tickers:
+The 7-day model consensus changed for one or more tracked tickers:
 
 {{ env.SUMMARY }}
+
+This is not a trade signal: after costs, these 7-day leans haven't beaten
+holding the PSEi (see `data/signal-reality.json`). Worth a look, not an action.
 
 Ticker list: `data/notify-watchlist.json`. Edit it to match your real
 watchlist — this runs independently of the in-app watchlist (localStorage,
