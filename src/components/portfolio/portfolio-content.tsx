@@ -6,6 +6,7 @@ import { Download, Trash2, Upload } from "lucide-react";
 
 import { CostsCard } from "@/components/portfolio/costs-card";
 import { CsvImportCard } from "@/components/portfolio/csv-import-card";
+import { PortfolioHistoryChart } from "@/components/portfolio/portfolio-history-chart-lazy";
 import { DividendCalendarCard } from "@/components/portfolio/dividend-calendar-card";
 import { TickerCombobox } from "@/components/shared/ticker-combobox";
 import { Button } from "@/components/ui/button";
@@ -43,6 +44,7 @@ import {
 } from "@/lib/portfolio/compute";
 import { costBreakdown } from "@/lib/portfolio/costs";
 import { dividendCalendar } from "@/lib/portfolio/dividend-calendar";
+import { portfolioHistory } from "@/lib/portfolio/history";
 import type { PortfolioMarketResponse } from "@/lib/portfolio/types";
 import { parseBackup, toBackupJson, validateFields } from "@/lib/portfolio/validate";
 import { usePortfolioStore } from "@/lib/stores/portfolio-store";
@@ -496,6 +498,19 @@ export function PortfolioContent() {
     [live, today],
   );
   const result = useMemo(() => computePortfolio(transactions, market), [transactions, market]);
+  const history = useMemo(
+    () =>
+      live
+        ? portfolioHistory({
+            txns: transactions,
+            closes: live.history,
+            dividends: live.dividends,
+            benchmark: live.benchmark?.bars ?? null,
+            asOf: live.asOf,
+          })
+        : [],
+    [transactions, live],
+  );
   const costs = useMemo(() => costBreakdown(transactions, result), [transactions, result]);
   // Only with live dividend data: without it an empty calendar would
   // wrongly say nothing is coming.
@@ -544,6 +559,21 @@ export function PortfolioContent() {
 
           <div className={cn("space-y-6", loading && "opacity-60 transition-opacity")} aria-busy={loading}>
             <Summary result={result} market={live ? "live" : "none"} />
+
+            {history.length >= 3 ? (
+              <Card>
+                <CardHeader>
+                  <CardTitle>Over time</CardTitle>
+                  <CardDescription className="mt-1">
+                    What your stocks were worth each week, plus the dividends they&apos;d paid,
+                    against the money you had in. Before selling costs.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <PortfolioHistoryChart points={history} benchmarkLabel={live?.benchmark?.ticker ?? null} />
+                </CardContent>
+              </Card>
+            ) : null}
 
             {result.holdings.length > 0 ? (
               <Card>

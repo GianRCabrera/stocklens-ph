@@ -16,6 +16,7 @@ import {
   PORTFOLIO_MAX_TICKERS,
   type PortfolioMarketResponse,
 } from "@/lib/portfolio/types";
+import { weeklyBars } from "@/lib/portfolio/history";
 import { tickerSymbolSchema } from "@/lib/validation/ticker";
 
 const querySchema = z.object({
@@ -57,9 +58,10 @@ export async function GET(request: Request) {
   }
 
   const tickers = parsed.data.tickers.map(symbolToTicker);
-  const [quotes, dividendLists, benchmarkBars, dividendDataFrom] = await Promise.all([
+  const [quotes, dividendLists, historyBars, benchmarkBars, dividendDataFrom] = await Promise.all([
     getLatestQuotes(tickers),
     Promise.all(tickers.map((t) => getCashDividends(t))),
+    Promise.all(tickers.map((t) => getDailyBars(t, "5y"))),
     getDailyBars(PORTFOLIO_BENCHMARK_TICKER, "5y"),
     getDividendCoverageStart(),
   ]);
@@ -81,6 +83,13 @@ export async function GET(request: Request) {
         bars: benchmarkBars.map((b) => ({ tradeDate: b.tradeDate, close: b.close })),
       },
       dividendDataFrom,
+      // Weekly keeps the payload small; the chart is weekly anyway.
+      history: Object.fromEntries(
+        tickers.map((t, i) => [
+          t,
+          weeklyBars(historyBars[i]!).map((b) => ({ tradeDate: b.tradeDate, close: b.close })),
+        ]),
+      ),
     },
     { headers: rateLimitHeaders(limit) },
   );
