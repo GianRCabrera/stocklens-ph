@@ -3,61 +3,63 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-import { SUPPORTED_TICKERS } from "@/lib/constants/tickers";
-import type { Buy } from "@/lib/portfolio/compute";
+import { checkTransactions, type Transaction } from "@/lib/portfolio/compute";
+import {
+  PORTFOLIO_MAX_TRANSACTIONS,
+  type TransactionInput,
+} from "@/lib/portfolio/validate";
 
-export const PORTFOLIO_MAX_BUYS = 500;
-
-export type BuyInput = Omit<Buy, "id">;
-
-export type BuyValidation =
-  | { ok: true; buy: BuyInput }
-  | { ok: false; error: string };
-
-/** Checks a buy before it's stored: a listed ticker, a real date no later
- * than today, whole shares and a positive price. */
-export function validateBuy(
-  input: { ticker: string; date: string; shares: string; price: string },
-  today: string,
-): BuyValidation {
-  const ticker = input.ticker.toUpperCase();
-  if (!SUPPORTED_TICKERS.some((t) => t.ticker === ticker)) {
-    return { ok: false, error: "Pick a stock from the list." };
-  }
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date) || Number.isNaN(Date.parse(input.date))) {
-    return { ok: false, error: "Enter the date you bought." };
-  }
-  if (input.date > today) return { ok: false, error: "The date can't be in the future." };
-  if (input.date < "2000-01-01") return { ok: false, error: "That date is too far back." };
-  const shares = Number(input.shares);
-  if (!Number.isInteger(shares) || shares <= 0) {
-    return { ok: false, error: "Shares must be a whole number above zero." };
-  }
-  const price = Number(input.price);
-  if (!Number.isFinite(price) || price <= 0) {
-    return { ok: false, error: "Enter the price you paid per share." };
-  }
-  return { ok: true, buy: { ticker, date: input.date, shares, price } };
-}
+export type StoreResult = { ok: true } | { ok: false; error: string };
 
 type PortfolioState = {
-  buys: Buy[];
-  addBuy: (buy: BuyInput) => boolean;
-  removeBuy: (id: string) => void;
+  transactions: Transaction[];
+  /** Refuses a sell that isn't covered by earlier buys. */
+  addTransaction: (t: TransactionInput) => StoreResult;
+  /** Refuses removing a buy that a later sell depends on. */
+  removeTransaction: (id: string) => StoreResult;
+  /** Replaces everything — used by import, after the caller confirms. */
+  replaceAll: (ts: TransactionInput[]) => void;
 };
 
-/** Holdings live in this browser only, like the watchlist and journal. */
+const withId = (t: TransactionInput): Transaction => ({ ...t, id: crypto.randomUUID() });
+
+/** v1 stored only buys, as `buys`. */
+export function migratePortfolioState(persisted: unknown, version: number): unknown {
+  if (version >= 2 || !persisted || typeof persisted !== "object") return persisted;
+  const state = persisted as { buys?: Omit<Transaction, "side">[] };
+  return {
+    transactions: (state.buys ?? []).map((b) => ({ ...b, side: "buy" as const })),
+  };
+}
+
+/** Holdings live in this browser only, like the watchlist and journal;
+ * the Export/Import backup moves them between browsers. */
 export const usePortfolioStore = create<PortfolioState>()(
   persist(
     (set, get) => ({
-      buys: [],
-      addBuy: (buy) => {
-        if (get().buys.length >= PORTFOLIO_MAX_BUYS) return false;
-        set((state) => ({ buys: [...state.buys, { ...buy, id: crypto.randomUUID() }] }));
-        return true;
+      transactions: [],
+      addTransaction: (t) => {
+        const current = get().transactions;
+        if (current.length >= PORTFOLIO_MAX_TRANSACTIONS) {
+          return { ok: false, error: `A portfolio can hold up to ${PORTFOLIO_MAX_TRANSACTIONS} trades.` };
+        }
+        const next = [...current, withId(t)];
+        const problem = checkTransactions(next);
+        if (problem) return { ok: false, error: problem };
+        set({ transactions: next });
+        return { ok: true };
       },
-      removeBuy: (id) => set((state) => ({ buys: state.buys.filter((b) => b.id !== id) })),
+      removeTransaction: (id) => {
+        const next = get().transactions.filter((t) => t.id !== id);
+        const problem = checkTransactions(next);
+        if (problem) {
+          return { ok: false, error: `Remove the later sell first. ${problem}` };
+        }
+        set({ transactions: next });
+        return { ok: true };
+      },
+      replaceAll: (ts) => set({ transactions: ts.map(withId) }),
     }),
-    { name: "stocklens-portfolio", version: 1 },
+    { name: "stocklens-portfolio", version: 2, migrate: migratePortfolioState },
   ),
 );

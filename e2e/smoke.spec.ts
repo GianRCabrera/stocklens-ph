@@ -168,25 +168,50 @@ test.describe("smoke", () => {
     );
   });
 
-  test("portfolio adds and removes a buy", async ({ page }) => {
+  test("portfolio records buys and sells, guards removals, and backs up", async ({ page }) => {
     await page.goto("/portfolio");
     await expect(page.getByRole("heading", { name: "Portfolio", exact: true })).toBeVisible();
     await expect(page.getByText(/No holdings yet/)).toBeVisible();
 
-    await page.locator("#portfolio-ticker").click();
-    await page.getByPlaceholder("Filter by ticker or company...").fill("BDO Unibank");
-    await page.getByRole("option", { name: /BDO\.PS/ }).first().click();
-    await page.getByLabel("Bought on").fill("2026-01-05");
-    await page.getByLabel("Shares").fill("100");
-    await page.getByLabel("Price per share (₱)").fill("120");
-    await page.getByRole("button", { name: "Add buy" }).click();
+    async function trade(side: "Buy" | "Sell", date: string, shares: string, price: string) {
+      await page.getByRole("button", { name: side, exact: true }).click();
+      await page.locator("#portfolio-ticker").click();
+      await page.getByPlaceholder("Filter by ticker or company...").fill("BDO Unibank");
+      await page.getByRole("option", { name: /BDO\.PS/ }).first().click();
+      await page.getByLabel(side === "Buy" ? "Bought on" : "Sold on").fill(date);
+      await page.getByLabel("Shares").fill(shares);
+      await page.getByLabel("Price per share (₱)").fill(price);
+      await page.getByRole("button", { name: `Add ${side.toLowerCase()}` }).click();
+    }
 
+    await trade("Buy", "2026-01-05", "100", "120");
     // ₱12,000 + 0.25% commission (₱30) + VAT + PSE/SCCP fees = ₱12,035.40.
     await expect(page.getByText("₱12,035", { exact: true })).toBeVisible();
-    await expect(page.getByRole("link", { name: "BDO" }).first()).toBeVisible();
 
+    // Selling more than is held is refused.
+    await trade("Sell", "2026-02-02", "500", "130");
+    await expect(page.getByText(/only hold 100/)).toBeVisible();
+
+    await trade("Sell", "2026-02-02", "40", "130");
+    await expect(page.getByText("Sold", { exact: true })).toBeVisible();
+
+    // The buy can't go while the sell depends on it.
+    await page.getByRole("button", { name: /Remove BDO buy/ }).click();
+    await expect(page.getByText(/Remove the later sell first/)).toBeVisible();
+
+    // Export, clear, import back.
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByRole("button", { name: "Export backup" }).click(),
+    ]);
+    const backupPath = await download.path();
+    await page.getByRole("button", { name: /Remove BDO sell/ }).click();
     await page.getByRole("button", { name: /Remove BDO buy/ }).click();
     await expect(page.getByText(/No holdings yet/)).toBeVisible();
+
+    await page.getByLabel("Backup file to import").setInputFiles(backupPath);
+    await expect(page.getByText("Loaded 2 trades.")).toBeVisible();
+    await expect(page.getByText("Sold", { exact: true })).toBeVisible();
   });
 
   test("mobile More menu reaches pages outside the bottom bar", async ({ page }) => {

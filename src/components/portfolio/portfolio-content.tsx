@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
-import { Trash2 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Download, Trash2, Upload } from "lucide-react";
 
 import { TickerCombobox } from "@/components/shared/ticker-combobox";
 import { Button } from "@/components/ui/button";
@@ -31,12 +31,16 @@ import { formatPhp, formatSignedPct } from "@/lib/planner/format";
 import {
   buyCost,
   computePortfolio,
+  sellProceeds,
   type Holding,
   type PortfolioMarket,
   type PortfolioResult,
+  type RealizedSale,
+  type Side,
 } from "@/lib/portfolio/compute";
 import type { PortfolioMarketResponse } from "@/lib/portfolio/types";
-import { usePortfolioStore, validateBuy } from "@/lib/stores/portfolio-store";
+import { parseBackup, toBackupJson, validateFields } from "@/lib/portfolio/validate";
+import { usePortfolioStore } from "@/lib/stores/portfolio-store";
 import { cn } from "@/lib/utils";
 
 function peso(value: number, digits = 2): string {
@@ -82,8 +86,9 @@ function Stat({ label, value, sub, tone }: { label: string; value: string; sub?:
   );
 }
 
-function AddBuyForm({ today }: { today: string }) {
-  const addBuy = usePortfolioStore((s) => s.addBuy);
+function TradeForm({ today }: { today: string }) {
+  const addTransaction = usePortfolioStore((s) => s.addTransaction);
+  const [side, setSide] = useState<Side>("buy");
   const [ticker, setTicker] = useState("");
   const [date, setDate] = useState(today);
   const [shares, setShares] = useState("");
@@ -92,13 +97,14 @@ function AddBuyForm({ today }: { today: string }) {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const result = validateBuy({ ticker, date, shares, price }, today);
-    if (!result.ok) {
-      setError(result.error);
+    const fields = validateFields({ side, ticker, date, shares, price }, today);
+    if (!fields.ok) {
+      setError(fields.error);
       return;
     }
-    if (!addBuy(result.buy)) {
-      setError("That's the most buys this page can hold.");
+    const added = addTransaction(fields.value);
+    if (!added.ok) {
+      setError(added.error);
       return;
     }
     setError(null);
@@ -107,49 +113,68 @@ function AddBuyForm({ today }: { today: string }) {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:items-end">
-      <div className="space-y-2">
-        <Label htmlFor="portfolio-ticker">Stock or ETF</Label>
-        <TickerCombobox value={ticker} onSelect={setTicker} triggerId="portfolio-ticker" className="h-10" />
+    <form onSubmit={submit} className="space-y-4">
+      <div role="group" aria-label="Trade type" className="flex gap-2">
+        {(["buy", "sell"] as const).map((s) => (
+          <Button
+            key={s}
+            type="button"
+            size="sm"
+            variant={side === s ? "default" : "outline"}
+            aria-pressed={side === s}
+            onClick={() => {
+              setSide(s);
+              setError(null);
+            }}
+          >
+            {s === "buy" ? "Buy" : "Sell"}
+          </Button>
+        ))}
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="portfolio-date">Bought on</Label>
-        <Input
-          id="portfolio-date"
-          type="date"
-          value={date}
-          max={today}
-          onChange={(e) => setDate(e.target.value)}
-          className="h-10"
-        />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:items-end">
+        <div className="space-y-2">
+          <Label htmlFor="portfolio-ticker">Stock or ETF</Label>
+          <TickerCombobox value={ticker} onSelect={setTicker} triggerId="portfolio-ticker" className="h-10" />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="portfolio-date">{side === "buy" ? "Bought on" : "Sold on"}</Label>
+          <Input
+            id="portfolio-date"
+            type="date"
+            value={date}
+            max={today}
+            onChange={(e) => setDate(e.target.value)}
+            className="h-10"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="portfolio-shares">Shares</Label>
+          <Input
+            id="portfolio-shares"
+            placeholder="e.g. 100"
+            inputMode="numeric"
+            value={shares}
+            onChange={(e) => setShares(e.target.value.replace(/[^\d]/g, ""))}
+            className="h-10"
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="portfolio-price">Price per share (₱)</Label>
+          <Input
+            id="portfolio-price"
+            placeholder="e.g. 124.50"
+            inputMode="decimal"
+            value={price}
+            onChange={(e) => setPrice(e.target.value.replace(/[^\d.]/g, ""))}
+            className="h-10"
+          />
+        </div>
+        <Button type="submit" className="h-10">
+          {side === "buy" ? "Add buy" : "Add sell"}
+        </Button>
       </div>
-      <div className="space-y-2">
-        <Label htmlFor="portfolio-shares">Shares</Label>
-        <Input
-          id="portfolio-shares"
-          placeholder="e.g. 100"
-          inputMode="numeric"
-          value={shares}
-          onChange={(e) => setShares(e.target.value.replace(/[^\d]/g, ""))}
-          className="h-10"
-        />
-      </div>
-      <div className="space-y-2">
-        <Label htmlFor="portfolio-price">Price per share (₱)</Label>
-        <Input
-          id="portfolio-price"
-          placeholder="e.g. 124.50"
-          inputMode="decimal"
-          value={price}
-          onChange={(e) => setPrice(e.target.value.replace(/[^\d.]/g, ""))}
-          className="h-10"
-        />
-      </div>
-      <Button type="submit" className="h-10">
-        Add buy
-      </Button>
       {error ? (
-        <p role="alert" className="text-sm text-destructive sm:col-span-2 lg:col-span-5">
+        <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       ) : null}
@@ -162,32 +187,61 @@ function Summary({ result, market }: { result: PortfolioResult; market: "live" |
   if (market === "none") {
     return (
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Stat label="Money put in" value={formatPhp(t.cost)} sub="estimated fees included" />
+        <Stat label="Money put in" value={formatPhp(t.invested)} sub="estimated fees included" />
       </div>
     );
   }
   const vsBenchmark = result.benchmark ? t.totalReturnPct - result.benchmark.totalReturnPct : null;
+  const parts = [
+    t.realizedPhp !== 0 ? `${signedPhp(t.realizedPhp)} from sales` : null,
+    `${formatPhp(t.dividendsEarned)} dividends`,
+  ].filter(Boolean);
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      <Stat label="Money put in" value={formatPhp(t.cost)} sub="estimated fees included" />
-      <Stat label="If sold today" value={formatPhp(t.valueAfterSale)} sub="after selling fees and tax" />
+      <Stat label="Money put in" value={formatPhp(t.invested)} sub="all buys, estimated fees included" />
+      <Stat
+        label="Holdings if sold today"
+        value={formatPhp(t.valueAfterSale)}
+        sub="after selling fees and tax"
+      />
       <Stat
         label="Total return"
         value={signedPhp(t.totalReturnPhp)}
-        sub={`${formatSignedPct(t.totalReturnPct)} · incl. ${formatPhp(t.dividendsEarned)} dividends`}
+        sub={`${formatSignedPct(t.totalReturnPct)} · incl. ${parts.join(" and ")}`}
         tone={t.totalReturnPhp}
       />
       <Stat
-        label={result.benchmark ? `Same pesos in ${result.benchmark.ticker}` : "vs the index fund"}
+        label={result.benchmark ? `Same money in ${result.benchmark.ticker}` : "vs the index fund"}
         value={result.benchmark ? formatSignedPct(result.benchmark.totalReturnPct) : "—"}
         sub={
           vsBenchmark != null
             ? `You're ${vsBenchmark >= 0 ? "ahead" : "behind"} by ${Math.abs(vsBenchmark).toFixed(1)} points`
-            : "Needs fund prices back to your first buy"
+            : "Needs fund prices back to your first trade"
         }
         tone={vsBenchmark ?? undefined}
       />
     </div>
+  );
+}
+
+function SalesList({ sales }: { sales: RealizedSale[] }) {
+  return (
+    <ul className="divide-y text-sm">
+      {sales.map((s) => (
+        <li key={s.id} className="flex flex-wrap items-baseline justify-between gap-2 py-2">
+          <span>
+            <span className="font-medium">{tickerToSymbol(s.ticker)}</span>{" "}
+            <span className="text-muted-foreground">
+              {shortDate(s.date)} · {s.shares.toLocaleString()} shares · got {formatPhp(s.proceeds)}, cost{" "}
+              {formatPhp(s.costBasis)}
+            </span>
+          </span>
+          <Tone value={s.gainPhp}>
+            {signedPhp(s.gainPhp)} ({formatSignedPct(s.gainPct)})
+          </Tone>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -273,43 +327,146 @@ function HoldingsTable({ holdings }: { holdings: Holding[] }) {
   );
 }
 
-function BuysList() {
-  const buys = usePortfolioStore((s) => s.buys);
-  const removeBuy = usePortfolioStore((s) => s.removeBuy);
-  const sorted = [...buys].sort((a, b) => b.date.localeCompare(a.date));
+function TradesList() {
+  const transactions = usePortfolioStore((s) => s.transactions);
+  const removeTransaction = usePortfolioStore((s) => s.removeTransaction);
+  const [error, setError] = useState<string | null>(null);
+  const sorted = [...transactions].sort((a, b) => b.date.localeCompare(a.date));
   return (
-    <ul className="divide-y text-sm">
-      {sorted.map((b) => (
-        <li key={b.id} className="flex items-center justify-between gap-3 py-2">
-          <span className="min-w-0">
-            <span className="font-medium">{tickerToSymbol(b.ticker)}</span>{" "}
-            <span className="text-muted-foreground">
-              {shortDate(b.date)} · {b.shares.toLocaleString()} at {peso(b.price, b.price < 1 ? 4 : 2)} ·{" "}
-              {formatPhp(buyCost(b))} with fees
+    <>
+      {error ? (
+        <p role="alert" className="mb-2 text-sm text-destructive">
+          {error}
+        </p>
+      ) : null}
+      <ul className="divide-y text-sm">
+        {sorted.map((t) => (
+          <li key={t.id} className="flex items-center justify-between gap-3 py-2">
+            <span className="min-w-0">
+              <span
+                className={cn(
+                  "mr-2 inline-block w-9 text-xs font-medium uppercase",
+                  t.side === "buy" ? "text-muted-foreground" : "text-primary",
+                )}
+              >
+                {t.side}
+              </span>
+              <span className="font-medium">{tickerToSymbol(t.ticker)}</span>{" "}
+              <span className="text-muted-foreground">
+                {shortDate(t.date)} · {t.shares.toLocaleString()} at {peso(t.price, t.price < 1 ? 4 : 2)} ·{" "}
+                {t.side === "buy"
+                  ? `${formatPhp(buyCost(t))} with fees`
+                  : `${formatPhp(sellProceeds(t))} after fees and tax`}
+              </span>
             </span>
-          </span>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label={`Remove ${tickerToSymbol(b.ticker)} buy on ${shortDate(b.date)}`}
-            onClick={() => removeBuy(b.id)}
-          >
-            <Trash2 className="h-4 w-4" aria-hidden />
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={`Remove ${tickerToSymbol(t.ticker)} ${t.side} on ${shortDate(t.date)}`}
+              onClick={() => {
+                const result = removeTransaction(t.id);
+                setError(result.ok ? null : result.error);
+              }}
+            >
+              <Trash2 className="h-4 w-4" aria-hidden />
+            </Button>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
+
+function BackupCard({ today }: { today: string }) {
+  const transactions = usePortfolioStore((s) => s.transactions);
+  const replaceAll = usePortfolioStore((s) => s.replaceAll);
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  function exportFile() {
+    const blob = new Blob([toBackupJson(transactions, new Date().toISOString())], {
+      type: "application/json",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `stocklens-portfolio-${today}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setMessage({ ok: true, text: `Saved ${transactions.length} trades.` });
+  }
+
+  async function importFile(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    const parsed = parseBackup(await file.text(), today);
+    if (!parsed.ok) {
+      setMessage({ ok: false, text: parsed.error });
+      return;
+    }
+    if (
+      transactions.length > 0 &&
+      !window.confirm(
+        `Replace your ${transactions.length} trades here with the ${parsed.value.length} in this backup?`,
+      )
+    ) {
+      return;
+    }
+    replaceAll(parsed.value);
+    setMessage({ ok: true, text: `Loaded ${parsed.value.length} trades.` });
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Backup</CardTitle>
+        <CardDescription className="mt-1">
+          Your trades are only in this browser. Save a backup file to keep them safe, or to open
+          them on another device.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" variant="outline" onClick={exportFile} disabled={transactions.length === 0}>
+            <Download className="h-4 w-4" aria-hidden />
+            Export backup
           </Button>
-        </li>
-      ))}
-    </ul>
+          <Button type="button" variant="outline" onClick={() => fileInput.current?.click()}>
+            <Upload className="h-4 w-4" aria-hidden />
+            Import backup
+          </Button>
+          <input
+            ref={fileInput}
+            type="file"
+            aria-label="Backup file to import"
+            tabIndex={-1}
+            accept="application/json,.json"
+            className="sr-only"
+            onChange={importFile}
+          />
+        </div>
+        {message ? (
+          <p
+            role={message.ok ? "status" : "alert"}
+            className={cn("text-sm", message.ok ? "text-muted-foreground" : "text-destructive")}
+          >
+            {message.text}
+          </p>
+        ) : null}
+      </CardContent>
+    </Card>
   );
 }
 
 export function PortfolioContent() {
   const isClient = useIsClient();
-  const buys = usePortfolioStore((s) => s.buys);
+  const transactions = usePortfolioStore((s) => s.transactions);
   const today = manilaToday();
   const [response, setResponse] = useState<{ key: string; data?: PortfolioMarketResponse; error?: string } | null>(null);
 
-  const tickersKey = [...new Set(buys.map((b) => b.ticker))].sort().join(",");
+  const tickersKey = [...new Set(transactions.map((t) => t.ticker))].sort().join(",");
 
   useEffect(() => {
     if (!tickersKey) return;
@@ -333,7 +490,7 @@ export function PortfolioContent() {
     () => live ?? { asOf: today, prices: {}, dividends: {}, benchmark: null },
     [live, today],
   );
-  const result = useMemo(() => computePortfolio(buys, market), [buys, market]);
+  const result = useMemo(() => computePortfolio(transactions, market), [transactions, market]);
   const loading = tickersKey !== "" && response?.key !== tickersKey;
 
   if (!isClient) {
@@ -344,18 +501,18 @@ export function PortfolioContent() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Add a buy</CardTitle>
+          <CardTitle>Add a trade</CardTitle>
           <CardDescription className="mt-1">
-            Enter each purchase from your broker. Saved in this browser only — nothing about
+            Enter each buy and sell from your broker. Saved in this browser only — nothing about
             your holdings is sent anywhere, just the list of tickers to price them.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <AddBuyForm today={today} />
+          <TradeForm today={today} />
         </CardContent>
       </Card>
 
-      {buys.length === 0 ? (
+      {transactions.length === 0 ? (
         <div className="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
           No holdings yet. Add your first buy above to see its value after costs, the
           dividends it has earned, and how it compares with simply buying the index.
@@ -375,14 +532,30 @@ export function PortfolioContent() {
           <div className={cn("space-y-6", loading && "opacity-60 transition-opacity")} aria-busy={loading}>
             <Summary result={result} market={live ? "live" : "none"} />
 
-            <Card>
-              <CardHeader>
-                <CardTitle>Holdings</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <HoldingsTable holdings={result.holdings} />
-              </CardContent>
-            </Card>
+            {result.holdings.length > 0 ? (
+              <Card>
+                <CardHeader>
+                  <CardTitle>Holdings</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <HoldingsTable holdings={result.holdings} />
+                </CardContent>
+              </Card>
+            ) : null}
+
+            {result.sales.length > 0 ? (
+              <Card>
+                <CardHeader>
+                  <CardTitle>Sold</CardTitle>
+                  <CardDescription className="mt-1">
+                    Each sale against your average cost at the time, after fees and tax.
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <SalesList sales={result.sales} />
+                </CardContent>
+              </Card>
+            ) : null}
 
             {result.upcoming.length > 0 ? (
               <Card>
@@ -419,12 +592,13 @@ export function PortfolioContent() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Your buys</CardTitle>
+                <CardTitle>Your trades</CardTitle>
               </CardHeader>
               <CardContent>
-                <BuysList />
+                <TradesList />
               </CardContent>
             </Card>
+
           </div>
 
           <div className="space-y-1 text-xs text-muted-foreground">
@@ -435,23 +609,27 @@ export function PortfolioContent() {
                 returns.
               </p>
             ) : null}
-            {live?.dividendDataFrom && buys.some((b) => b.date < live.dividendDataFrom!) ? (
+            {live?.dividendDataFrom && transactions.some((t) => t.date < live.dividendDataFrom!) ? (
               <p className="font-medium text-foreground">
                 Dividends before {live.dividendDataFrom}{" "}aren&apos;t in our data, so returns on older
-                buys are understated.
+                holdings are understated.
               </p>
             ) : null}
             <p>
               Fees are estimated from PSE rates (0.25% commission, ₱20 minimum, + VAT, plus PSE
-              and clearing fees; 0.1% tax when selling) — your broker&apos;s may differ. Dividends
-              are cash dividends after 10% withholding tax, counted for shares bought before each
-              ex-date. The comparison puts each buy&apos;s full cost into{" "}
-              {result.benchmark?.ticker ?? "FMETF"}{" "}on the same day. Sales aren&apos;t tracked yet:
-              remove a buy once you&apos;ve sold it. Educational only, not financial advice.
+              and clearing fees; 0.1% tax when selling) — your broker&apos;s may differ. Gains use
+              average cost, as PSE brokers do. Dividends are cash dividends after 10% withholding
+              tax, for shares held before each ex-date. The comparison runs the same money in and
+              out of {result.benchmark?.ticker ?? "FMETF"}
+              {" "}on the same days. Educational only, not financial advice.
             </p>
           </div>
         </>
       )}
+
+      {/* Outside the branches so importing into an empty portfolio keeps
+          its "Loaded N trades" message. */}
+      <BackupCard today={today} />
     </div>
   );
 }
