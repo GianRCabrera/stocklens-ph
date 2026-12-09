@@ -94,9 +94,11 @@ Rates written in words ("Thirty Centavos") are parsed. A few listings
 declare in another currency (Manulife and Sun Life in CAD, OceanaGold
 Philippines in USD): those are converted at Yahoo's close on or before the
 ex-date (USDPHP=X; CAD via USDPHP=X ÷ USDCAD=X, since Yahoo's CADPHP=X has
-no history). The broker converts on payment day and foreign issuers may
-withhold a different tax than the 10% the app assumes, so treat those
-peso figures as estimates.
+no history). The broker converts on payment day, so treat those peso figures as
+estimates. Canada withholds 25% from Philippine holders of Manulife and
+Sun Life (15% with an NR301 treaty form); the app nets those two at 25%
+and everything else at the 10% Philippine rate (`dividendWithholdingRate`
+in `src/lib/market/pse-fees.ts`).
 
 ### Data API lockdown (migration 008)
 

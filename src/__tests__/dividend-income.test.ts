@@ -106,13 +106,18 @@ describe("upcomingDividends", () => {
 describe("annualIncomeFor", () => {
   it("buys whole board lots after fees and pays out net of tax", () => {
     // ₱100 stock → lots of 10. ₱10,000 buys 90 shares once fees are in.
-    const { shares, netIncomePhp } = annualIncomeFor(10_000, { price: 100, ttmPerShare: 5 });
+    const { shares, netIncomePhp } = annualIncomeFor(10_000, { symbol: "BDO", price: 100, ttmPerShare: 5 });
     expect(shares).toBe(90);
     expect(90 * 100 + buyFeePhp(9_000)).toBeLessThanOrEqual(10_000);
     expect(netIncomePhp).toBeCloseTo(90 * 5 * 0.9);
   });
 
+  it("takes Canada's 25% from Sun Life and Manulife instead of 10%", () => {
+    const { shares, netIncomePhp } = annualIncomeFor(10_000, { symbol: "SLF", price: 100, ttmPerShare: 5 });
+    expect(netIncomePhp).toBeCloseTo(shares * 5 * 0.75);
+  });
+
   it("returns nothing when the amount can't buy one board lot", () => {
-    expect(annualIncomeFor(5_000, { price: 1_200, ttmPerShare: 100 }).shares).toBe(0);
+    expect(annualIncomeFor(5_000, { symbol: "BDO", price: 1_200, ttmPerShare: 100 }).shares).toBe(0);
   });
 });

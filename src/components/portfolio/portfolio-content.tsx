@@ -599,8 +599,9 @@ export function PortfolioContent() {
             <p>
               Fees are estimated from PSE rates (0.25% commission, ₱20 minimum, + VAT, plus PSE
               and clearing fees; 0.1% tax when selling) — your broker&apos;s may differ. Gains use
-              average cost, as PSE brokers do. Dividends are cash dividends after 10% withholding
-              tax, for shares held before each ex-date. The comparison runs the same money in and
+              average cost, as PSE brokers do. Dividends are cash dividends after withholding
+              tax, for shares held before each ex-date: 10%, or Canada&apos;s 25% for Sun Life and
+              Manulife (15% if your broker has filed an NR301 treaty form for you). The comparison runs the same money in and
               out of {result.benchmark?.ticker ?? "FMETF"}
               {" "}on the same days. Educational only, not financial advice.
             </p>

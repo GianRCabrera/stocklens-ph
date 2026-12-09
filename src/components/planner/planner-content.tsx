@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 
 import { PlannerChart } from "@/components/planner/planner-chart-lazy";
 import { TickerCombobox } from "@/components/shared/ticker-combobox";
+import { dividendWithholdingRate } from "@/lib/market/pse-fees";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -291,7 +292,7 @@ function PlannerResults({
             <Stat
               label={reinvest ? "Dividends reinvested" : "Dividends received"}
               value={formatPhp(plan.dividendsReceived)}
-              sub="after 10% withholding tax"
+              sub={`after ${Math.round(dividendWithholdingRate(data.ticker) * 100)}% withholding tax`}
             />
           </div>
 

@@ -71,8 +71,8 @@ export function DividendCalendarCard({
       <CardHeader>
         <CardTitle>Dividend calendar</CardTitle>
         <CardDescription className="mt-1">
-          Cash your stocks should pay over the next 12 months, after 10% tax, in the month it
-          lands. Estimates assume each stock pays what it did a year earlier.
+          Cash your stocks should pay over the next 12 months, after withholding tax, in the
+          month it lands. Estimates assume each stock pays what it did a year earlier.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">

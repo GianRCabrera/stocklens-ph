@@ -1,5 +1,5 @@
 import {
-  DIVIDEND_WITHHOLDING_RATE,
+  dividendWithholdingRate,
   buyFeePhp,
   sellFeePhp,
 } from "@/lib/market/pse-fees";
@@ -164,7 +164,7 @@ export function simulateMix(input: MixInput, mode: MixMode): MixResult | null {
       if (close && close > 0) b.last = close;
       // Dividends before buys: buying on the ex-date doesn't earn it.
       while (b.divIdx < b.dividends.length && b.dividends[b.divIdx]!.exDate <= day) {
-        const net = b.shares * b.dividends[b.divIdx]!.amountPerShare * (1 - DIVIDEND_WITHHOLDING_RATE);
+        const net = b.shares * b.dividends[b.divIdx]!.amountPerShare * (1 - dividendWithholdingRate(b.ticker));
         b.dividendsReceived += net;
         if (!input.reinvestDividends) kept += net;
         else if (mode === "split") b.cash += net;

@@ -1,5 +1,5 @@
 import {
-  DIVIDEND_WITHHOLDING_RATE,
+  dividendWithholdingRate,
   buyFeePhp,
   sellFeePhp,
 } from "@/lib/market/pse-fees";
@@ -105,7 +105,7 @@ export type PortfolioResult = {
   upcoming: UpcomingPayout[];
 };
 
-const net = (gross: number) => gross * (1 - DIVIDEND_WITHHOLDING_RATE);
+const net = (gross: number, ticker: string) => gross * (1 - dividendWithholdingRate(ticker));
 
 /** What a buy costs, estimated buying fees included. */
 export function buyCost(t: Pick<Transaction, "shares" | "price">): number {
@@ -226,10 +226,10 @@ export function computePortfolio(txns: Transaction[], market: PortfolioMarket): 
           paymentDate: d.paymentDate,
           shares: held,
           amountPerShare: d.amountPerShare,
-          expectedNet: net(held * d.amountPerShare),
+          expectedNet: net(held * d.amountPerShare, ticker),
         });
       } else {
-        tickerDividends += net(held * d.amountPerShare);
+        tickerDividends += net(held * d.amountPerShare, ticker);
       }
     }
 

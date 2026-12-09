@@ -30,7 +30,7 @@ export type PlanResult = {
   /** Value if you sold everything on endDate, after sell-side fees and tax. */
   valueAfterSale: number;
   feesPaid: number;
-  /** Net of the 10% withholding tax. */
+  /** Net of withholding tax (10%; more for foreign issuers). */
   dividendsReceived: number;
   /** valueAfterSale vs invested. */
   gainPct: number;
@@ -66,7 +66,7 @@ export function affordableShares(cash: number, price: number): number {
  *    to cash and buy as many whole board lots as cash covers after fees;
  *    the remainder carries over;
  *  - on each ex-date, shares held before that day earn the dividend, net of
- *    10% withholding — reinvested at the next buy date, or kept as cash;
+ *    withholding tax — reinvested at the next buy date, or kept as cash;
  *  - dividends are processed before buys, since buying on the ex-date
  *    doesn't earn that dividend.
  */
@@ -76,6 +76,7 @@ function run(
   buyDates: Set<string>,
   contributions: Map<string, number>,
   reinvestDividends: boolean,
+  withholdingRate: number,
 ): Omit<PlanResult, "startDate" | "endDate" | "months" | "gainPct"> {
   const divs = [...dividends].sort((a, b) => a.exDate.localeCompare(b.exDate));
   let divIdx = 0;
@@ -92,7 +93,7 @@ function run(
 
   for (const bar of bars) {
     while (divIdx < divs.length && divs[divIdx]!.exDate <= bar.tradeDate) {
-      const net = shares * divs[divIdx]!.amountPerShare * (1 - DIVIDEND_WITHHOLDING_RATE);
+      const net = shares * divs[divIdx]!.amountPerShare * (1 - withholdingRate);
       dividendsReceived += net;
       if (reinvestDividends) cash += net;
       else keptDividends += net;
@@ -159,6 +160,8 @@ export type PlanInput = {
   monthlyPhp: number;
   startDate: string;
   reinvestDividends: boolean;
+  /** Tax taken from each dividend; defaults to the 10% Philippine rate. */
+  withholdingRate?: number;
 };
 
 function finish(
@@ -188,7 +191,7 @@ export function simulateCostAveraging(input: PlanInput): PlanResult | null {
   const start = bars[0]!.tradeDate;
   const buyDates = monthlyBuyDates(bars, start);
   const contributions = new Map(buyDates.map((d) => [d, input.monthlyPhp]));
-  const core = run(bars, input.dividends, new Set(buyDates), contributions, input.reinvestDividends);
+  const core = run(bars, input.dividends, new Set(buyDates), contributions, input.reinvestDividends, input.withholdingRate ?? DIVIDEND_WITHHOLDING_RATE);
   return finish(core, start, bars.at(-1)!.tradeDate, buyDates.length);
 }
 
@@ -205,6 +208,6 @@ export function simulateLumpSum(input: PlanInput, totalPhp: number): PlanResult 
   // get deployed on the same schedule as the cost-averaging plan.
   const buyDates = monthlyBuyDates(bars, start);
   const contributions = new Map([[start, totalPhp]]);
-  const core = run(bars, input.dividends, new Set(buyDates), contributions, input.reinvestDividends);
+  const core = run(bars, input.dividends, new Set(buyDates), contributions, input.reinvestDividends, input.withholdingRate ?? DIVIDEND_WITHHOLDING_RATE);
   return finish(core, start, bars.at(-1)!.tradeDate, buyDates.length);
 }

@@ -24,7 +24,7 @@ export default async function DividendsPage() {
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Dividend Income</h1>
         <p className="mt-1 text-muted-foreground">
-          What PSE stocks actually paid shareholders over the past year — after the 10% tax,
+          What PSE stocks actually paid shareholders over the past year — after tax,
           next to what their prices did.
         </p>
       </div>

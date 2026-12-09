@@ -90,6 +90,15 @@ describe("dividendCalendar", () => {
     expect(all.map((i) => [i.ticker, i.status, i.shares])).toEqual([["SM.PS", "paying", 10]]);
   });
 
+  it("nets Canadian issuers' dividends at 25%", () => {
+    const cal = dividendCalendar(
+      [buy("SLF.PS", "2026-01-05", 10)],
+      { "SLF.PS": [{ exDate: "2027-02-24", paymentDate: "2027-03-31", amountPerShare: 44 }] },
+      ASOF,
+    );
+    expect(cal.total).toBeCloseTo(330, 6); // 10 × 44 × 0.75
+  });
+
   it("files a declared dividend without a payment date under its ex-date", () => {
     const cal = dividendCalendar(
       [buy("AC.PS", "2026-01-05", 10)],
@@ -99,5 +108,14 @@ describe("dividendCalendar", () => {
     const april = cal.months.find((m) => m.month === "2027-04")!;
     expect(april.items).toHaveLength(1);
     expect(april.total).toBeCloseTo(27, 6);
+  });
+});
+
+describe("dividendWithholdingRate", () => {
+  it("is 10% for Philippine stocks and 25% for the Canadian insurers", async () => {
+    const { dividendWithholdingRate } = await import("@/lib/market/pse-fees");
+    expect(dividendWithholdingRate("BDO.PS")).toBe(0.1);
+    expect(dividendWithholdingRate("SLF")).toBe(0.25);
+    expect(dividendWithholdingRate("mfc.ps")).toBe(0.25);
   });
 });

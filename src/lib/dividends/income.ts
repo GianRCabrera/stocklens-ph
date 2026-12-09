@@ -1,4 +1,4 @@
-import { DIVIDEND_WITHHOLDING_RATE } from "@/lib/market/pse-fees";
+import { dividendWithholdingRate } from "@/lib/market/pse-fees";
 import { addMonths, affordableShares } from "@/lib/planner/simulate";
 
 /** One common-share cash dividend, by stock symbol (e.g. "BDO"). */
@@ -45,7 +45,7 @@ export type UpcomingDividend = CompanyInfo & {
  * the dividend to be cut — the classic yield trap. */
 export const YIELD_TRAP_DROP_PCT = -30;
 
-const net = (gross: number) => gross * (1 - DIVIDEND_WITHHOLDING_RATE);
+const net = (gross: number, symbol: string) => gross * (1 - dividendWithholdingRate(symbol));
 
 export type IncomeInputs = {
   asOf: string;
@@ -89,9 +89,9 @@ export function buildIncomeRows(input: IncomeInputs): IncomeRow[] {
       ttmPerShare,
       payments: past.length,
       grossYieldPct: (ttmPerShare / price) * 100,
-      netYieldPct: (net(ttmPerShare) / price) * 100,
+      netYieldPct: (net(ttmPerShare, symbol) / price) * 100,
       priceChange1yPct: yearAgo ? (price / yearAgo - 1) * 100 : null,
-      totalReturn1yPct: yearAgo ? ((price + net(ttmPerShare)) / yearAgo - 1) * 100 : null,
+      totalReturn1yPct: yearAgo ? ((price + net(ttmPerShare, symbol)) / yearAgo - 1) * 100 : null,
       medianValuePhp: input.medianValues.get(symbol) ?? null,
       lastExDate: past.map((e) => e.exDate).sort().at(-1)!,
       nextExDate: future[0]?.exDate ?? null,
@@ -122,8 +122,8 @@ export function upcomingDividends(
       exDate: d.exDate,
       paymentDate: d.paymentDate,
       amountPerShare: d.amountPerShare,
-      netPerShare: net(d.amountPerShare),
-      netYieldPct: price && price > 0 ? (net(d.amountPerShare) / price) * 100 : null,
+      netPerShare: net(d.amountPerShare, d.symbol),
+      netYieldPct: price && price > 0 ? (net(d.amountPerShare, d.symbol) / price) * 100 : null,
     });
   }
   return out.sort((a, b) => a.exDate.localeCompare(b.exDate) || a.symbol.localeCompare(b.symbol));
@@ -133,7 +133,10 @@ export function upcomingDividends(
  * today's price, if it pays what it paid in the past 12 months. Whole
  * board lots only, buying fees included — so small amounts in pricey
  * stocks can buy nothing. */
-export function annualIncomeFor(amountPhp: number, row: Pick<IncomeRow, "price" | "ttmPerShare">) {
+export function annualIncomeFor(
+  amountPhp: number,
+  row: Pick<IncomeRow, "symbol" | "price" | "ttmPerShare">,
+) {
   const shares = affordableShares(amountPhp, row.price);
-  return { shares, netIncomePhp: shares * net(row.ttmPerShare) };
+  return { shares, netIncomePhp: shares * net(row.ttmPerShare, row.symbol) };
 }

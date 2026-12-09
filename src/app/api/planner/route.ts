@@ -3,6 +3,7 @@ import { z } from "zod";
 
 import { checkRateLimit, rateLimitHeaders } from "@/lib/api/rate-limit";
 import { isDbMarketEnabled } from "@/lib/db/config";
+import { dividendWithholdingRate } from "@/lib/market/pse-fees";
 import { getDailyBars } from "@/lib/market/bars-repository";
 import {
   getCashDividends,
@@ -43,6 +44,7 @@ async function planFor(ticker: string, monthlyPhp: number, start: string, reinve
     monthlyPhp,
     startDate: start,
     reinvestDividends: reinvest,
+    withholdingRate: dividendWithholdingRate(ticker),
   };
   const plan = simulateCostAveraging(input);
   const lumpSum = plan ? simulateLumpSum(input, plan.invested) : null;

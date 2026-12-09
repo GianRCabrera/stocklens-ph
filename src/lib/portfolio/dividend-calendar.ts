@@ -1,4 +1,4 @@
-import { DIVIDEND_WITHHOLDING_RATE } from "@/lib/market/pse-fees";
+import { dividendWithholdingRate } from "@/lib/market/pse-fees";
 import type { PortfolioDividend, Transaction } from "@/lib/portfolio/compute";
 
 /**
@@ -22,7 +22,7 @@ export type CalendarItem = {
   month: string;
   shares: number;
   amountPerShare: number;
-  /** After 10% withholding. */
+  /** After withholding tax (10%; 25% for Canadian issuers). */
   net: number;
 };
 
@@ -71,7 +71,7 @@ function sharesBefore(txns: Transaction[], ticker: string, date: string): number
   );
 }
 
-const net = (gross: number) => gross * (1 - DIVIDEND_WITHHOLDING_RATE);
+const net = (gross: number, ticker: string) => gross * (1 - dividendWithholdingRate(ticker));
 
 export function dividendCalendar(
   txns: Transaction[],
@@ -94,12 +94,12 @@ export function dividendCalendar(
         // Shares held going into the ex-date: every trade so far counts.
         const shares = sharesBefore(txns, ticker, d.exDate);
         if (shares > 0) {
-          known.push({ ticker, status: "declared", exDate: d.exDate, paymentDate: d.paymentDate, month, shares, amountPerShare: d.amountPerShare, net: net(shares * d.amountPerShare) });
+          known.push({ ticker, status: "declared", exDate: d.exDate, paymentDate: d.paymentDate, month, shares, amountPerShare: d.amountPerShare, net: net(shares * d.amountPerShare, ticker) });
         }
       } else if (d.paymentDate && d.paymentDate > asOf) {
         const shares = sharesBefore(txns, ticker, d.exDate);
         if (shares > 0) {
-          known.push({ ticker, status: "paying", exDate: d.exDate, paymentDate: d.paymentDate, month, shares, amountPerShare: d.amountPerShare, net: net(shares * d.amountPerShare) });
+          known.push({ ticker, status: "paying", exDate: d.exDate, paymentDate: d.paymentDate, month, shares, amountPerShare: d.amountPerShare, net: net(shares * d.amountPerShare, ticker) });
         }
       }
     }
@@ -120,7 +120,7 @@ export function dividendCalendar(
         month: (paymentDate ?? exDate).slice(0, 7),
         shares: heldNow,
         amountPerShare: d.amountPerShare,
-        net: net(heldNow * d.amountPerShare),
+        net: net(heldNow * d.amountPerShare, ticker),
       });
     }
   }

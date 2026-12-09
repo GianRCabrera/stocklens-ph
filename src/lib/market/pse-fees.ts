@@ -34,3 +34,23 @@ export function sellFeePhp(tradeValue: number): number {
 
 /** Final withholding tax on cash dividends for resident individuals. */
 export const DIVIDEND_WITHHOLDING_RATE = 0.1;
+
+/** PSE-listed Canadian insurers: Canada withholds 25% from non-resident
+ * holders, or 15% once an NR301 treaty form is on file with the transfer
+ * agent. The default 25% is used. */
+const CANADIAN_WITHHOLDING_RATE = 0.25;
+const FOREIGN_DIVIDEND_WITHHOLDING: Record<string, number> = {
+  MFC: CANADIAN_WITHHOLDING_RATE,
+  SLF: CANADIAN_WITHHOLDING_RATE,
+};
+
+/** Tax taken from a stock's cash dividends before they reach you: 10%
+ * for Philippine companies, more for foreign issuers. Takes "BDO" or
+ * "BDO.PS". */
+export function dividendWithholdingRate(tickerOrSymbol: string): number {
+  const symbol = tickerOrSymbol.trim().toUpperCase().replace(/\.PS$/, "");
+  return FOREIGN_DIVIDEND_WITHHOLDING[symbol] ?? DIVIDEND_WITHHOLDING_RATE;
+}
+
+/** Symbols whose dividends are taxed at a foreign rate, for notes. */
+export const FOREIGN_TAXED_DIVIDEND_SYMBOLS = Object.keys(FOREIGN_DIVIDEND_WITHHOLDING);

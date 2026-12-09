@@ -179,8 +179,9 @@ export function DividendsContent({
         <CardHeader>
           <CardTitle>Who paid in the past 12 months</CardTitle>
           <CardDescription className="mt-1">
-            Yield is what each stock paid per share over the past year, after the 10%
-            withholding tax, divided by today&apos;s price. It assumes the next year pays the
+            Yield is what each stock paid per share over the past year, after withholding
+            tax (10%; Canada takes 25% from Sun Life and Manulife), divided by today&apos;s
+            price. It assumes the next year pays the
             same, which isn&apos;t guaranteed.
           </CardDescription>
         </CardHeader>
