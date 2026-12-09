@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Trash2, Upload } from "lucide-react";
 
 import { CsvImportCard } from "@/components/portfolio/csv-import-card";
+import { DividendCalendarCard } from "@/components/portfolio/dividend-calendar-card";
 import { TickerCombobox } from "@/components/shared/ticker-combobox";
 import { Button } from "@/components/ui/button";
 import {
@@ -39,6 +40,7 @@ import {
   type RealizedSale,
   type Side,
 } from "@/lib/portfolio/compute";
+import { dividendCalendar } from "@/lib/portfolio/dividend-calendar";
 import type { PortfolioMarketResponse } from "@/lib/portfolio/types";
 import { parseBackup, toBackupJson, validateFields } from "@/lib/portfolio/validate";
 import { usePortfolioStore } from "@/lib/stores/portfolio-store";
@@ -492,6 +494,12 @@ export function PortfolioContent() {
     [live, today],
   );
   const result = useMemo(() => computePortfolio(transactions, market), [transactions, market]);
+  // Only with live dividend data: without it an empty calendar would
+  // wrongly say nothing is coming.
+  const calendar = useMemo(
+    () => (live ? dividendCalendar(transactions, live.dividends, live.asOf) : null),
+    [transactions, live],
+  );
   const loading = tickersKey !== "" && response?.key !== tickersKey;
 
   if (!isClient) {
@@ -559,37 +567,8 @@ export function PortfolioContent() {
               </Card>
             ) : null}
 
-            {result.upcoming.length > 0 ? (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Dividends coming to you</CardTitle>
-                  <CardDescription className="mt-1">
-                    Declared, with ex-dates still ahead, for shares you held before them.
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="divide-y text-sm">
-                    {result.upcoming.map((u) => (
-                      <li key={`${u.ticker}-${u.exDate}`} className="flex flex-wrap justify-between gap-2 py-2">
-                        <span>
-                          <span className="font-medium">{tickerToSymbol(u.ticker)}</span>{" "}
-                          <span className="text-muted-foreground">
-                            {u.shares.toLocaleString()} shares × {peso(u.amountPerShare, u.amountPerShare < 1 ? 4 : 2)}
-                          </span>
-                        </span>
-                        <span className="tabular-nums">
-                          {peso(u.expectedNet)} after tax
-                          <span className="text-muted-foreground">
-                            {" "}
-                            · ex {shortDate(u.exDate)}
-                            {u.paymentDate ? ` · paid ${shortDate(u.paymentDate)}` : ""}
-                          </span>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
+            {calendar && result.holdings.length > 0 ? (
+              <DividendCalendarCard calendar={calendar} openCost={result.totals.openCost} />
             ) : null}
 
             <Card>
