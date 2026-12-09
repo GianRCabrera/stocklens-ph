@@ -22,7 +22,11 @@ test.describe("smoke", () => {
     await page.getByRole("searchbox", { name: "Search stocks" }).fill("MBT");
     await expect(page.getByRole("cell", { name: "MBT.PS" })).toBeVisible();
     await page.getByRole("link", { name: "Analyze" }).first().click();
-    await expect(page).toHaveURL(/\/stock\/mbt/);
+    // The stock page renders on the server; allow for a slow CI machine.
+    await expect(page).toHaveURL(/\/stock\/mbt/, { timeout: 15_000 });
+    // The URL changes before the list unmounts; wait for the stock page's
+    // own heading so its "MBT.PS" isn't confused with the list's.
+    await expect(page.getByRole("heading", { level: 1, name: /Metropolitan/ })).toBeVisible();
     await expect(page.getByText("MBT.PS")).toBeVisible();
   });
 

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Search } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
@@ -304,13 +304,28 @@ export function StockDirectory({
     setPage(1);
   }
 
+  // Cancels a URL update still waiting on the debounce.
+  const cancelPendingSync = useRef<(() => void) | null>(null);
+
   useEffect(() => {
     // Debounced — without this, every keystroke fired a router.replace().
     const id = setTimeout(() => {
+      cancelPendingSync.current = null;
       syncUrl({ query, sector, subsector });
     }, 300);
-    return () => clearTimeout(id);
+    cancelPendingSync.current = () => clearTimeout(id);
+    return () => {
+      clearTimeout(id);
+      cancelPendingSync.current = null;
+    };
   }, [query, sector, subsector, syncUrl]);
+
+  // Following a link (e.g. "Analyze") within the debounce of typing: drop
+  // the pending URL update. Fired mid-navigation, its router.replace
+  // cancelled the link's navigation and left the user on this list.
+  const cancelSyncOnLinkClick = (e: React.MouseEvent) => {
+    if ((e.target as Element).closest("a[href]")) cancelPendingSync.current?.();
+  };
 
   const equityCount = getEquityDirectoryCount();
 
@@ -341,7 +356,7 @@ export function StockDirectory({
   ];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" onClickCapture={cancelSyncOnLinkClick}>
       {/* Only the search box stays pinned on mobile — the full filter panel
           (selects + tier/kind chips + count) used to stick together and ate
           ~36% of a phone viewport once scrolled, leaving barely any room
