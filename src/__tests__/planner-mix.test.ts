@@ -99,3 +99,47 @@ describe("simulateMix", () => {
     expect(split.gainPct).toBeCloseTo(((split.valueAfterSale - 120_000) / 120_000) * 100, 6);
   });
 });
+
+describe("simulateMix rebalance", () => {
+  /** A doubles over the first year, then stays flat; B stays flat. */
+  function drifting(months: number): MixInput {
+    const aBars = Array.from({ length: months }, (_, k) => ({
+      tradeDate: addMonths("2026-01-05", k),
+      close: k < 12 ? 10 * Math.pow(2, k / 11) : 20,
+    }));
+    return base([
+      { ticker: "A.PS", weight: 50, bars: aBars, dividends: [] },
+      holding("B.PS", 50, 10, months),
+    ]);
+  }
+
+  it("buys like split until a year has passed", () => {
+    const input = drifting(12);
+    const split = simulateMix(input, "split")!;
+    const reb = simulateMix(input, "rebalance")!;
+    expect(reb.sells).toBe(0);
+    expect(reb.rebalances).toBe(0);
+    expect(reb.valueAfterSale).toBeCloseTo(split.valueAfterSale, 6);
+  });
+
+  it("sells the overweight stock after a year and pays selling costs", () => {
+    const input = drifting(24);
+    const split = simulateMix(input, "split")!;
+    const reb = simulateMix(input, "rebalance")!;
+    expect(reb.rebalances).toBe(1);
+    const a = reb.holdings.find((h) => h.ticker === "A.PS")!;
+    expect(a.sells).toBe(1);
+    expect(reb.sellCosts).toBeGreaterThan(0);
+    // Closer to 50/50 than never selling.
+    const drift = (r: typeof reb) => Math.abs(r.holdings[0]!.finalWeight - 50);
+    expect(drift(reb)).toBeLessThan(drift(split));
+    // Money is conserved: nothing invested is lost except the costs.
+    expect(reb.invested).toBe(split.invested);
+  });
+
+  it("leaves a mix within the band alone", () => {
+    const reb = simulateMix(base([holding("A.PS", 50, 10, 30), holding("B.PS", 50, 20, 30)]), "rebalance")!;
+    expect(reb.sells).toBe(0);
+    expect(reb.sellCosts).toBe(0);
+  });
+});

@@ -1,3 +1,4 @@
+import { pseBoardLot } from "@/lib/market/board-lot";
 import {
   dividendWithholdingRate,
   buyFeePhp,
@@ -14,8 +15,15 @@ import {
  *  - split: every stock gets its target share of every month's money —
  *    one buy (and at least one ₱20 minimum commission) per stock.
  *  - laggard: the whole month goes to the stock furthest below its target
- *    weight — one buy a month, and it rebalances without ever selling. */
-export type MixMode = "split" | "laggard";
+ *    weight — one buy a month, and it rebalances without ever selling.
+ *  - rebalance: buys like split, and once a year sells whatever has drifted
+ *    more than REBALANCE_BAND_POINTS above its target, moving the money to
+ *    the stocks below theirs. Selling pays fees and the 0.1% tax. */
+export type MixMode = "split" | "laggard" | "rebalance";
+
+/** Only a stock this many percentage points over its target is trimmed:
+ * small drifts aren't worth a sale's ₱20+ minimum commission and tax. */
+export const REBALANCE_BAND_POINTS = 5;
 
 export type MixHoldingInput = {
   ticker: string;
@@ -42,6 +50,8 @@ export type MixHoldingResult = {
   /** Share of the invested value at the end, in percent. */
   finalWeight: number;
   buys: number;
+  /** Rebalancing sales (rebalance mode only). */
+  sells: number;
   feesPaid: number;
   dividendsReceived: number;
 };
@@ -63,6 +73,11 @@ export type MixResult = {
   /** Fees as a share of the money put in — the cost of buying small. */
   feesPct: number;
   buys: number;
+  /** Rebalancing sales, and their fees and tax (0 outside rebalance mode). */
+  sells: number;
+  sellCosts: number;
+  /** Years in which a rebalance actually sold something. */
+  rebalances: number;
   dividendsReceived: number;
   gainPct: number;
   holdings: MixHoldingResult[];
@@ -77,9 +92,11 @@ type Book = {
   divIdx: number;
   last: number;
   shares: number;
-  /** split mode: this stock's own cash; laggard mode: unused. */
+  /** split/rebalance: this stock's own cash; laggard mode: unused. */
   cash: number;
   buys: number;
+  sells: number;
+  sellCosts: number;
   feesPaid: number;
   dividendsReceived: number;
 };
@@ -114,6 +131,35 @@ function monthlyDates(days: string[]): string[] {
   return out;
 }
 
+/** Trims every stock more than the band above its target, in whole board
+ * lots, and shares the proceeds (after fees and tax) among the stocks below
+ * target by how far below they are. Returns whether anything was sold. */
+function rebalance(books: Book[]): boolean {
+  const total = books.reduce((s, b) => s + b.shares * b.last + b.cash, 0);
+  if (total <= 0) return false;
+  let freed = 0;
+  for (const b of books) {
+    const value = b.shares * b.last;
+    if ((value / total) * 100 - b.weight <= REBALANCE_BAND_POINTS) continue;
+    const lot = pseBoardLot(b.last);
+    const qty = Math.floor((value - (b.weight / 100) * total) / b.last / lot) * lot;
+    if (qty <= 0) continue;
+    const amount = qty * b.last;
+    const cost = sellFeePhp(amount);
+    b.shares -= qty;
+    b.sells += 1;
+    b.sellCosts += cost;
+    freed += amount - cost;
+  }
+  if (freed <= 0) return false;
+  const shortfall = books.map((b) => Math.max(0, (b.weight / 100) * total - b.shares * b.last - b.cash));
+  const totalShortfall = shortfall.reduce((s, x) => s + x, 0);
+  books.forEach((b, i) => {
+    b.cash += totalShortfall > 0 ? (freed * shortfall[i]!) / totalShortfall : (freed * b.weight) / 100;
+  });
+  return true;
+}
+
 function buy(book: Book, available: number): number {
   const qty = affordableShares(available, book.last);
   if (qty === 0) return 0;
@@ -146,6 +192,8 @@ export function simulateMix(input: MixInput, mode: MixMode): MixResult | null {
       shares: 0,
       cash: 0,
       buys: 0,
+      sells: 0,
+      sellCosts: 0,
       feesPaid: 0,
       dividendsReceived: 0,
     };
@@ -154,6 +202,8 @@ export function simulateMix(input: MixInput, mode: MixMode): MixResult | null {
   let pool = 0; // laggard mode's shared cash
   let kept = 0; // dividends kept as cash
   let invested = 0;
+  let buyDayIndex = 0;
+  let rebalances = 0;
   const series: MixPoint[] = [];
   const marketValue = () => books.reduce((s, b) => s + b.shares * b.last, 0);
   const cashTotal = () => pool + kept + books.reduce((s, b) => s + b.cash, 0);
@@ -167,7 +217,7 @@ export function simulateMix(input: MixInput, mode: MixMode): MixResult | null {
         const net = b.shares * b.dividends[b.divIdx]!.amountPerShare * (1 - dividendWithholdingRate(b.ticker));
         b.dividendsReceived += net;
         if (!input.reinvestDividends) kept += net;
-        else if (mode === "split") b.cash += net;
+        else if (mode !== "laggard") b.cash += net;
         else pool += net;
         b.divIdx++;
       }
@@ -175,8 +225,13 @@ export function simulateMix(input: MixInput, mode: MixMode): MixResult | null {
 
     if (!buyDays.has(day)) continue;
     invested += input.monthlyPhp;
+    // Every 12th monthly buy date: a year since the start, then each year.
+    if (mode === "rebalance" && buyDayIndex > 0 && buyDayIndex % 12 === 0 && rebalance(books)) {
+      rebalances++;
+    }
+    buyDayIndex++;
 
-    if (mode === "split") {
+    if (mode !== "laggard") {
       for (const b of books) {
         b.cash += (input.monthlyPhp * b.weight) / 100;
         b.cash -= buy(b, b.cash);
@@ -220,6 +275,9 @@ export function simulateMix(input: MixInput, mode: MixMode): MixResult | null {
     feesPaid,
     feesPct: invested > 0 ? (feesPaid / invested) * 100 : 0,
     buys: books.reduce((s, b) => s + b.buys, 0),
+    sells: books.reduce((s, b) => s + b.sells, 0),
+    sellCosts: books.reduce((s, b) => s + b.sellCosts, 0),
+    rebalances,
     dividendsReceived: books.reduce((s, b) => s + b.dividendsReceived, 0),
     gainPct: invested > 0 ? ((valueAfterSale - invested) / invested) * 100 : 0,
     holdings: books.map((b) => ({
@@ -229,6 +287,7 @@ export function simulateMix(input: MixInput, mode: MixMode): MixResult | null {
       value: b.shares * b.last,
       finalWeight: market > 0 ? ((b.shares * b.last) / market) * 100 : 0,
       buys: b.buys,
+      sells: b.sells,
       feesPaid: b.feesPaid,
       dividendsReceived: b.dividendsReceived,
     })),

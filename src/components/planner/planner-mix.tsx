@@ -37,7 +37,7 @@ import {
   PLANNER_MIX_MIN,
 } from "@/lib/planner/constants";
 import { formatPhp, formatSignedPct, yearsBefore } from "@/lib/planner/format";
-import type { MixResult } from "@/lib/planner/mix-simulate";
+import { REBALANCE_BAND_POINTS, type MixResult } from "@/lib/planner/mix-simulate";
 import type { PlannerMixResponse } from "@/lib/planner/types";
 import { cn } from "@/lib/utils";
 
@@ -71,15 +71,16 @@ function StrategyCard({
   title,
   description,
   result,
-  other,
+  best,
 }: {
   title: string;
   description: string;
   result: MixResult;
-  other: MixResult;
+  /** The highest after-sale value of the strategies shown. */
+  best: number;
 }) {
   const gain = result.valueAfterSale - result.invested;
-  const better = result.valueAfterSale >= other.valueAfterSale;
+  const better = result.valueAfterSale >= best;
   return (
     <div className={cn("space-y-3 rounded-lg border p-4", better && "border-primary")}>
       <div>
@@ -104,9 +105,26 @@ function StrategyCard({
         </dd>
         <dt className="text-muted-foreground">Buys made</dt>
         <dd className="text-right tabular-nums">{result.buys}</dd>
+        {result.mode === "rebalance" ? (
+          <>
+            <dt className="text-muted-foreground">Rebalancing sales</dt>
+            <dd className="text-right tabular-nums">
+              {result.sells}
+              {result.sells > 0 ? (
+                <span className="text-muted-foreground"> ({formatPhp(result.sellCosts)} fees and tax)</span>
+              ) : null}
+            </dd>
+          </>
+        ) : null}
         <dt className="text-muted-foreground">Dividends (after tax)</dt>
         <dd className="text-right tabular-nums">{formatPhp(result.dividendsReceived)}</dd>
       </dl>
+      {result.mode === "rebalance" && result.sells === 0 ? (
+        <p className="text-xs text-muted-foreground">
+          Nothing drifted more than {REBALANCE_BAND_POINTS} points over its target, so it never
+          sold — the same as splitting every month.
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -155,6 +173,10 @@ export function PlannerMix() {
   }
 
   const data = result?.data;
+  const best =
+    data?.available && data.split
+      ? Math.max(data.split.valueAfterSale, data.laggard.valueAfterSale, data.rebalance.valueAfterSale)
+      : 0;
 
   return (
     <div className="space-y-6">
@@ -288,7 +310,7 @@ export function PlannerMix() {
         <div className={cn("space-y-6", loading && "opacity-60 transition-opacity")} aria-busy={loading}>
           <Card>
             <CardHeader>
-              <CardTitle>Two ways to buy the same mix</CardTitle>
+              <CardTitle>Three ways to buy the same mix</CardTitle>
               <CardDescription className="mt-1">
                 {formatPhp(monthly)} a month, {data.split.months} months from {data.split.startDate} to{" "}
                 {data.split.endDate}
@@ -296,18 +318,24 @@ export function PlannerMix() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="grid gap-3 md:grid-cols-2">
+              <div className="grid gap-3 lg:grid-cols-3">
                 <StrategyCard
                   title="Split every month"
                   description="Each stock gets its share of every month's money: one buy per stock, each paying at least the ₱20 minimum commission."
                   result={data.split}
-                  other={data.laggard}
+                  best={best}
                 />
                 <StrategyCard
                   title="Top up the laggard"
                   description="The whole month goes to the stock furthest below its target share: one buy a month, and the mix rebalances without selling."
                   result={data.laggard}
-                  other={data.split}
+                  best={best}
+                />
+                <StrategyCard
+                  title="Split + yearly rebalance"
+                  description={`Split every month, and once a year sell whatever is more than ${REBALANCE_BAND_POINTS} points over its target, moving the money to the stocks below theirs.`}
+                  result={data.rebalance}
+                  best={best}
                 />
               </div>
               {data.benchmark ? (
@@ -323,6 +351,7 @@ export function PlannerMix() {
               <PlannerMixChart
                 split={data.split.series}
                 laggard={data.laggard.series}
+                rebalance={data.rebalance.series}
                 benchmark={data.benchmark?.plan.series ?? null}
                 benchmarkLabel={data.benchmark?.ticker ?? null}
               />
@@ -337,11 +366,13 @@ export function PlannerMix() {
                     <TableHead className="text-right">Target</TableHead>
                     <TableHead className="text-right">Split every month</TableHead>
                     <TableHead className="text-right">Top up the laggard</TableHead>
+                    <TableHead className="text-right">Split + yearly rebalance</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
                   {data.split.holdings.map((h) => {
                     const l = data.laggard.holdings.find((x) => x.ticker === h.ticker)!;
+                    const rb = data.rebalance.holdings.find((x) => x.ticker === h.ticker)!;
                     return (
                       <TableRow key={h.ticker}>
                         <TableCell className="font-medium">{tickerToSymbol(h.ticker)}</TableCell>
@@ -353,6 +384,12 @@ export function PlannerMix() {
                         <TableCell className="text-right tabular-nums">
                           {l.finalWeight.toFixed(0)}%
                           <span className="block text-xs text-muted-foreground">{l.buys} buys</span>
+                        </TableCell>
+                        <TableCell className="text-right tabular-nums">
+                          {rb.finalWeight.toFixed(0)}%
+                          <span className="block text-xs text-muted-foreground">
+                            {rb.buys} buys{rb.sells > 0 ? ` · ${rb.sells} sold` : ""}
+                          </span>
                         </TableCell>
                       </TableRow>
                     );
@@ -373,8 +410,10 @@ export function PlannerMix() {
               Whole board lots only; cash that can&apos;t buy a lot waits for next month. Fees:
               0.25% commission (₱20 minimum) + 12% VAT, plus PSE and clearing fees; selling adds
               0.1% tax. With a small monthly amount split many ways, the ₱20 minimum can cost more
-              than 0.25% of each buy — that&apos;s the gap between the two. Past results don&apos;t
-              predict future ones. Educational only, not financial advice.
+              than 0.25% of each buy — that&apos;s the gap between splitting and topping up.
+              Rebalancing sells in whole board lots and pays selling fees and the 0.1% tax each
+              time; whether that pays depends on whether the stock that ran ahead keeps running.
+              Past results don&apos;t predict future ones. Educational only, not financial advice.
             </p>
           </div>
         </div>

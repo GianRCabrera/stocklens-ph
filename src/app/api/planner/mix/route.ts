@@ -96,8 +96,9 @@ export async function GET(request: Request) {
   const input = { holdings: mix, monthlyPhp: monthly, startDate: start, reinvestDividends: reinvest };
   const split = simulateMix(input, "split");
   const laggard = simulateMix(input, "laggard");
+  const rebalance = simulateMix(input, "rebalance");
 
-  if (!split || !laggard) {
+  if (!split || !laggard || !rebalance) {
     return NextResponse.json<PlannerMixResponse>(
       { available: true, split: null, reason: "One of the stocks has no price history from that start date." },
       { headers: rateLimitHeaders(limit) },
@@ -119,6 +120,7 @@ export async function GET(request: Request) {
       available: true,
       split,
       laggard,
+      rebalance,
       benchmark: benchmarkPlan ? { ticker: PLANNER_BENCHMARK_TICKER, plan: benchmarkPlan } : null,
       dividendDataFrom,
     },

@@ -30,6 +30,8 @@ export type PlannerMixResponse =
       available: true;
       split: MixResult;
       laggard: MixResult;
+      /** Split, plus a yearly sale of whatever drifted over target. */
+      rebalance: MixResult;
       /** The same monthly amount, all in FMETF, over the same dates. */
       benchmark: { ticker: string; plan: PlanResult } | null;
       dividendDataFrom: string | null;

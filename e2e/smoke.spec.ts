@@ -290,7 +290,7 @@ test.describe("smoke", () => {
     await expect(
       page
         .getByText(/needs years of live price history/)
-        .or(page.getByText("Two ways to buy the same mix")),
+        .or(page.getByText("Three ways to buy the same mix")),
     ).toBeVisible({ timeout: 15_000 });
 
     await page.getByLabel("Share of stock 1, percent").fill("40");

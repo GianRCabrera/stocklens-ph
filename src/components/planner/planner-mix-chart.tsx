@@ -24,17 +24,34 @@ const axisPhp = new Intl.NumberFormat("en-PH", {
   maximumFractionDigits: 1,
 });
 
-type Row = { date: string; invested: number; split?: number; laggard?: number; benchmark?: number };
+type Row = {
+  date: string;
+  invested: number;
+  split?: number;
+  laggard?: number;
+  rebalance?: number;
+  benchmark?: number;
+};
 
-/** The two ways of buying the mix and the FMETF-only plan, matched by
+/** The three ways of buying the mix and the FMETF-only plan, matched by
  * date. The mix modes share one calendar; FMETF's buy days can differ by
  * a day, so its line is drawn through gaps. */
-function merge(split: MixPoint[], laggard: MixPoint[], benchmark: PlanPoint[] | null): Row[] {
+function merge(
+  split: MixPoint[],
+  laggard: MixPoint[],
+  rebalance: MixPoint[],
+  benchmark: PlanPoint[] | null,
+): Row[] {
   const rows = new Map<string, Row>();
   for (const p of split) rows.set(p.date, { date: p.date, invested: Math.round(p.invested), split: Math.round(p.value) });
   for (const p of laggard) {
     const row = rows.get(p.date) ?? { date: p.date, invested: Math.round(p.invested) };
     row.laggard = Math.round(p.value);
+    rows.set(p.date, row);
+  }
+  for (const p of rebalance) {
+    const row = rows.get(p.date) ?? { date: p.date, invested: Math.round(p.invested) };
+    row.rebalance = Math.round(p.value);
     rows.set(p.date, row);
   }
   for (const p of benchmark ?? []) {
@@ -47,22 +64,24 @@ function merge(split: MixPoint[], laggard: MixPoint[], benchmark: PlanPoint[] | 
 export function PlannerMixChart({
   split,
   laggard,
+  rebalance,
   benchmark,
   benchmarkLabel,
 }: {
   split: MixPoint[];
   laggard: MixPoint[];
+  rebalance: MixPoint[];
   benchmark: PlanPoint[] | null;
   benchmarkLabel: string | null;
 }) {
   const mounted = useIsClient();
-  const data = merge(split, laggard, benchmark);
+  const data = merge(split, laggard, rebalance, benchmark);
 
   return (
     <div
       className="h-80 min-h-[240px] w-full min-w-0"
       role="img"
-      aria-label={`Value of the mix over time, bought by splitting every month and by topping up the laggard, versus money invested${benchmarkLabel ? ` and the same plan in ${benchmarkLabel}` : ""}`}
+      aria-label={`Value of the mix over time, bought by splitting every month, by topping up the laggard and by splitting with a yearly rebalance, versus money invested${benchmarkLabel ? ` and the same plan in ${benchmarkLabel}` : ""}`}
     >
       {mounted ? (
         <ResponsiveContainer width="100%" height={320} minWidth={0} minHeight={240} initialDimension={{ width: 400, height: 320 }}>
@@ -75,6 +94,7 @@ export function PlannerMixChart({
             <Line type="stepAfter" dataKey="invested" name="Money put in" stroke="var(--muted-foreground)" strokeDasharray="5 4" strokeWidth={1.5} dot={false} />
             <Line type="linear" dataKey="split" name="Split every month" stroke="var(--primary)" strokeWidth={2.5} dot={false} />
             <Line type="linear" dataKey="laggard" name="Top up the laggard" stroke="var(--chart-2)" strokeWidth={2.5} dot={false} />
+            <Line type="linear" dataKey="rebalance" name="Split + yearly rebalance" stroke="var(--chart-4)" strokeWidth={2} strokeDasharray="6 3" dot={false} />
             {benchmarkLabel ? (
               <Line type="linear" dataKey="benchmark" name={`All in ${benchmarkLabel}`} stroke="var(--chart-1)" strokeWidth={2} dot={false} connectNulls />
             ) : null}
