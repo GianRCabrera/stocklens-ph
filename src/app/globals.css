@@ -81,7 +81,9 @@
   --destructive: #d4183d;
   --destructive-foreground: #ffffff;
   --border: rgba(0, 0, 0, 0.1);
-  --input: transparent;
+  /* Form-field edges: ~3.2:1 on white, the WCAG 1.4.11 minimum for a
+     control's boundary (decorative --border stays fainter). */
+  --input: oklch(0.66 0 0);
   --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -133,7 +135,8 @@
      broken pairing. */
   --destructive-foreground: oklch(0.98 0.02 25);
   --border: oklch(0.269 0 0);
-  --input: oklch(0.269 0 0);
+  /* ~3:1 against --card; also tints dark outline buttons and active tabs. */
+  --input: oklch(0.5 0 0);
   --ring: oklch(0.439 0 0);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
