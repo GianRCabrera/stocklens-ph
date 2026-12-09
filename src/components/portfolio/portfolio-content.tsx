@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Download, Trash2, Upload } from "lucide-react";
 
+import { CostsCard } from "@/components/portfolio/costs-card";
 import { CsvImportCard } from "@/components/portfolio/csv-import-card";
 import { DividendCalendarCard } from "@/components/portfolio/dividend-calendar-card";
 import { TickerCombobox } from "@/components/shared/ticker-combobox";
@@ -40,6 +41,7 @@ import {
   type RealizedSale,
   type Side,
 } from "@/lib/portfolio/compute";
+import { costBreakdown } from "@/lib/portfolio/costs";
 import { dividendCalendar } from "@/lib/portfolio/dividend-calendar";
 import type { PortfolioMarketResponse } from "@/lib/portfolio/types";
 import { parseBackup, toBackupJson, validateFields } from "@/lib/portfolio/validate";
@@ -494,6 +496,7 @@ export function PortfolioContent() {
     [live, today],
   );
   const result = useMemo(() => computePortfolio(transactions, market), [transactions, market]);
+  const costs = useMemo(() => costBreakdown(transactions, result), [transactions, result]);
   // Only with live dividend data: without it an empty calendar would
   // wrongly say nothing is coming.
   const calendar = useMemo(
@@ -566,6 +569,8 @@ export function PortfolioContent() {
                 </CardContent>
               </Card>
             ) : null}
+
+            {costs.trades > 0 ? <CostsCard costs={costs} priced={live != null} /> : null}
 
             {calendar && result.holdings.length > 0 ? (
               <DividendCalendarCard calendar={calendar} openCost={result.totals.openCost} />

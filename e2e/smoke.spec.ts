@@ -198,6 +198,10 @@ test.describe("smoke", () => {
 
     await trade("Sell", "2026-02-02", "40", "130");
     await expect(page.getByText("Sold", { exact: true })).toBeVisible();
+    // ₱35.40 + ₱23.18 fees + ₱5.20 sales tax; the ₱5,200 sale paid the ₱20 minimum.
+    await expect(page.getByText("What trading has cost you")).toBeVisible();
+    await expect(page.getByText("₱64", { exact: true })).toBeVisible();
+    await expect(page.getByText(/1 of your trades was under ₱8,000/)).toBeVisible();
 
     // The buy can't go while the sell depends on it.
     await page.getByRole("button", { name: /Remove BDO buy/ }).click();
