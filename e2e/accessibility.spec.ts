@@ -15,6 +15,7 @@ const pages = [
   { path: "/portfolio", name: "portfolio" },
   { path: "/forecasts", name: "forecasts" },
   { path: "/planner", name: "planner" },
+  { path: "/planner?mode=goal", name: "planner goal" },
   { path: "/dividends", name: "dividends" },
   { path: "/settings", name: "settings" },
   { path: "/terms", name: "terms" },

@@ -1,3 +1,4 @@
+import type { GoalResult } from "@/lib/planner/goal";
 import type { MixResult } from "@/lib/planner/mix-simulate";
 import type { PlanResult } from "@/lib/planner/simulate";
 
@@ -33,3 +34,8 @@ export type PlannerMixResponse =
       benchmark: { ticker: string; plan: PlanResult } | null;
       dividendDataFrom: string | null;
     };
+
+export type PlannerGoalResponse =
+  | { available: false; reason: "static" }
+  | { available: true; ticker: string; result: null; reason: string }
+  | { available: true; ticker: string; result: GoalResult };

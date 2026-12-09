@@ -18,3 +18,9 @@ export const PLANNER_DEFAULT_MIX = [
   { ticker: "BDO.PS", weight: 25 },
   { ticker: "AREIT.PS", weight: 25 },
 ];
+
+/** Goal planner bounds. */
+export const PLANNER_GOAL_MIN_TARGET_PHP = 10_000;
+export const PLANNER_GOAL_MAX_PHP = 1_000_000_000;
+export const PLANNER_GOAL_MAX_YEARS = 40;
+export const PLANNER_GOAL_DEFAULT = { targetPhp: 1_000_000, years: 10, initialPhp: 0 };

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PlannerContent } from "@/components/planner/planner-content";
+import { PlannerGoal } from "@/components/planner/planner-goal";
 import { PlannerMix } from "@/components/planner/planner-mix";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SUPPORTED_TICKERS } from "@/lib/constants/tickers";
@@ -30,16 +31,21 @@ export default async function PlannerPage({ searchParams }: PlannerPageProps) {
         <h1 className="text-3xl font-semibold tracking-tight">Cost-Averaging Planner</h1>
         <p className="mt-1 text-muted-foreground">
           See what putting the same pesos into a stock — or a mix of them — every month would
-          have done, after real fees, board lots and dividends.{" "}
+          have done, after real fees, board lots and dividends — or what a savings goal needs
+          each month.{" "}
           <Link href="/dividends" className="text-primary hover:underline">
             Looking for income? See dividend payers.
           </Link>
         </p>
       </div>
-      <Tabs defaultValue={mode === "mix" ? "mix" : "single"} className="space-y-4">
+      <Tabs
+        defaultValue={mode === "mix" || mode === "goal" ? mode : "single"}
+        className="space-y-4"
+      >
         <TabsList>
           <TabsTrigger value="single">One stock</TabsTrigger>
           <TabsTrigger value="mix">A mix</TabsTrigger>
+          <TabsTrigger value="goal">A goal</TabsTrigger>
         </TabsList>
         <TabsContent value="single">
           {/* Keyed so following a ?ticker= link while on the page resets it. */}
@@ -47,6 +53,9 @@ export default async function PlannerPage({ searchParams }: PlannerPageProps) {
         </TabsContent>
         <TabsContent value="mix">
           <PlannerMix />
+        </TabsContent>
+        <TabsContent value="goal">
+          <PlannerGoal />
         </TabsContent>
       </Tabs>
     </div>

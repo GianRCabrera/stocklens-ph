@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 
 import { PlannerChart } from "@/components/planner/planner-chart-lazy";
 import { TickerCombobox } from "@/components/shared/ticker-combobox";
-import { dividendWithholdingRate } from "@/lib/market/pse-fees";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -17,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { manilaToday } from "@/lib/dates/manila";
+import { dividendWithholdingRate } from "@/lib/market/pse-fees";
 import {
   PLANNER_BENCHMARK_TICKER,
   PLANNER_DEFAULT_MONTHLY_PHP,

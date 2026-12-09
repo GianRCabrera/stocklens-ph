@@ -262,6 +262,23 @@ test.describe("smoke", () => {
     await expect(page.getByRole("heading", { name: "Dividend Income" })).toBeVisible();
   });
 
+  test("planner goal tab checks its inputs and renders its data state", async ({ page }) => {
+    await page.goto("/planner?mode=goal");
+    await expect(page.getByRole("tab", { name: "A goal" })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByLabel("Goal (₱)")).toHaveValue("1,000,000");
+    await expect(
+      page
+        .getByText(/goal planner needs years of live price history/)
+        .or(page.getByText("If returns are typical")),
+    ).toBeVisible({ timeout: 15_000 });
+
+    await page.getByLabel("In how many years").fill("0");
+    await expect(page.getByText("Years must be between 1 and 40.")).toBeVisible();
+    await page.getByLabel("In how many years").fill("5");
+    await page.getByLabel("Already invested (₱)").fill("2000000");
+    await expect(page.getByText("You already have the goal amount.")).toBeVisible();
+  });
+
   test("planner mix tab checks weights and renders its data state", async ({ page }) => {
     await page.goto("/planner?mode=mix");
     await expect(page.getByRole("tab", { name: "A mix" })).toHaveAttribute("aria-selected", "true");
