@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T03:59:00.000Z",
+  "asOf": "2026-12-16T06:50:00.000Z",
   "source": "pse_edge_eod",
   "quotes": [
     {
@@ -8,25 +8,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "AB",
-      "lastClose": 1.98,
-      "changePct": 10.61453,
-      "changeAbs": 0.19,
-      "volume": 1000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1.8,
+      "changePct": 0.55866,
+      "changeAbs": 0.01,
+      "volume": 2000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ABA",
-      "lastClose": 0.265,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 320000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.26,
+      "changePct": -1.88679,
+      "changeAbs": -0.005,
+      "volume": 1190000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -34,35 +34,35 @@
       "lastClose": 21.85,
       "changePct": -4.58515,
       "changeAbs": -1.05,
-      "volume": 287000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 510000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ABS",
-      "lastClose": 2.45,
-      "changePct": 0.40984,
-      "changeAbs": 0.01,
-      "volume": 23000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.44,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 43000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ABSP",
-      "lastClose": 1.6,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.14,
+      "changePct": 33.75,
+      "changeAbs": 0.54,
+      "volume": 11000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "AC",
-      "lastClose": 497,
-      "changePct": -0.2008,
-      "changeAbs": -1,
-      "volume": 11810,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 491,
+      "changePct": -1.40562,
+      "changeAbs": -7,
+      "volume": 107280,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -71,16 +71,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ACEN",
-      "lastClose": 2.06,
-      "changePct": 0.98039,
-      "changeAbs": 0.02,
-      "volume": 697000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.2,
+      "changePct": 7.84314,
+      "changeAbs": 0.16,
+      "volume": 18512000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -88,26 +88,26 @@
       "lastClose": 0.77,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 156000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 234000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "AEV",
-      "lastClose": 35.4,
-      "changePct": 0.14144,
-      "changeAbs": 0.05,
-      "volume": 183900,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 35.05,
+      "changePct": -0.84866,
+      "changeAbs": -0.3,
+      "volume": 728300,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "AGI",
-      "lastClose": 8.37,
-      "changePct": -0.35714,
-      "changeAbs": -0.03,
-      "volume": 32700,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 8.4,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 412900,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -116,7 +116,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -125,16 +125,16 @@
       "changePct": -0.30211,
       "changeAbs": -0.01,
       "volume": 1000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ALI",
-      "lastClose": 13.38,
-      "changePct": 0.6015,
-      "changeAbs": 0.08,
-      "volume": 844400,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 13.36,
+      "changePct": 0.45113,
+      "changeAbs": 0.06,
+      "volume": 2257300,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -143,16 +143,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ALLHC",
-      "lastClose": 0.96,
-      "changePct": -2.04082,
-      "changeAbs": -0.02,
-      "volume": 202000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.98,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 225000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -160,8 +160,8 @@
       "lastClose": 0.64,
       "changePct": 1.5873,
       "changeAbs": 0.01,
-      "volume": 5000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 68000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -170,52 +170,52 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ANS",
-      "lastClose": 12.68,
-      "changePct": 0.15798,
-      "changeAbs": 0.02,
-      "volume": 63500,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 12.8,
+      "changePct": 1.10585,
+      "changeAbs": 0.14,
+      "volume": 63800,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "AP",
-      "lastClose": 43,
-      "changePct": 1.17647,
-      "changeAbs": 0.5,
-      "volume": 1083200,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 43.3,
+      "changePct": 1.88235,
+      "changeAbs": 0.8,
+      "volume": 3167300,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "APC",
-      "lastClose": 0.094,
-      "changePct": 4.44444,
-      "changeAbs": 0.004,
-      "volume": 230000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.092,
+      "changePct": 2.22222,
+      "changeAbs": 0.002,
+      "volume": 340000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "APL",
-      "lastClose": 0.0051,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 8000000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.005,
+      "changePct": -1.96078,
+      "changeAbs": -0.0001,
+      "volume": 52000000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "APO",
-      "lastClose": 0.73,
-      "changePct": 1.38889,
-      "changeAbs": 0.01,
-      "volume": 133000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.74,
+      "changePct": 2.77778,
+      "changeAbs": 0.02,
+      "volume": 216000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -224,16 +224,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 3100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "APX",
-      "lastClose": 16.48,
-      "changePct": -0.96154,
-      "changeAbs": -0.16,
-      "volume": 421100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 16.34,
+      "changePct": -1.80288,
+      "changeAbs": -0.3,
+      "volume": 918600,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -242,7 +242,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -251,16 +251,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "AREIT",
-      "lastClose": 31.7,
-      "changePct": -1.5528,
-      "changeAbs": -0.5,
-      "volume": 1630100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 31.55,
+      "changePct": -2.01863,
+      "changeAbs": -0.65,
+      "volume": 6102900,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -269,25 +269,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "AT",
-      "lastClose": 12.44,
-      "changePct": -1.26984,
-      "changeAbs": -0.16,
-      "volume": 759600,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 12.2,
+      "changePct": -3.1746,
+      "changeAbs": -0.4,
+      "volume": 3441100,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "AUB",
-      "lastClose": 41.8,
-      "changePct": -0.35757,
-      "changeAbs": -0.15,
-      "volume": 7500,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 41.9,
+      "changePct": -0.11919,
+      "changeAbs": -0.05,
+      "volume": 8900,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -296,7 +296,7 @@
       "changePct": 1.11111,
       "changeAbs": 0.03,
       "volume": 1000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -305,7 +305,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -314,16 +314,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 1500,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "BDO",
-      "lastClose": 119.7,
-      "changePct": -1.07438,
-      "changeAbs": -1.3,
-      "volume": 426430,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 120,
+      "changePct": -0.82645,
+      "changeAbs": -1,
+      "volume": 2177640,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -331,8 +331,8 @@
       "lastClose": 1.08,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 44000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 45000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -341,7 +341,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -349,8 +349,8 @@
       "lastClose": 0.023,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 20100000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 28100000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -359,16 +359,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "BLOOM",
-      "lastClose": 1.64,
-      "changePct": 1.86335,
-      "changeAbs": 0.03,
-      "volume": 199000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1.61,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 608000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -377,25 +377,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "BNCOM",
-      "lastClose": 9.62,
-      "changePct": 0.20833,
-      "changeAbs": 0.02,
-      "volume": 600,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 9.56,
+      "changePct": -0.41667,
+      "changeAbs": -0.04,
+      "volume": 9600,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "BPI",
-      "lastClose": 97.25,
-      "changePct": -1.76768,
-      "changeAbs": -1.75,
-      "volume": 210230,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 97.5,
+      "changePct": -1.51515,
+      "changeAbs": -1.5,
+      "volume": 1025960,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -403,26 +403,26 @@
       "lastClose": 0.82,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 1000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 8000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "BSC",
-      "lastClose": 0.1,
-      "changePct": -3.84615,
-      "changeAbs": -0.004,
-      "volume": 2830000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.099,
+      "changePct": -4.80769,
+      "changeAbs": -0.005,
+      "volume": 5420000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "C",
-      "lastClose": 0.87,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 76000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.85,
+      "changePct": -2.29885,
+      "changeAbs": -0.02,
+      "volume": 126000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -431,7 +431,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -440,16 +440,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "CBC",
-      "lastClose": 52.55,
-      "changePct": -3.57798,
-      "changeAbs": -1.95,
-      "volume": 90030,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 53.25,
+      "changePct": -2.29358,
+      "changeAbs": -1.25,
+      "volume": 278220,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -457,17 +457,17 @@
       "lastClose": 0.52,
       "changePct": 1.96078,
       "changeAbs": 0.01,
-      "volume": 20000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 25000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "CEB",
-      "lastClose": 20.15,
-      "changePct": 1.76768,
-      "changeAbs": 0.35,
-      "volume": 6600,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 19.74,
+      "changePct": -0.30303,
+      "changeAbs": -0.06,
+      "volume": 276200,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -475,17 +475,17 @@
       "lastClose": 0.08,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 750000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 1960000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "CEU",
-      "lastClose": 9.88,
-      "changePct": 0.20284,
-      "changeAbs": 0.02,
-      "volume": 2100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 9.85,
+      "changePct": -0.10142,
+      "changeAbs": -0.01,
+      "volume": 9000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -493,17 +493,17 @@
       "lastClose": 0.9,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 65000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 153000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "CIC",
-      "lastClose": 10,
-      "changePct": 0.60362,
-      "changeAbs": 0.06,
-      "volume": 100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 9.95,
+      "changePct": 0.1006,
+      "changeAbs": 0.01,
+      "volume": 900,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -512,25 +512,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 10000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "CNPF",
-      "lastClose": 29.9,
-      "changePct": 2.92599,
-      "changeAbs": 0.85,
-      "volume": 419200,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 29.55,
+      "changePct": 1.72117,
+      "changeAbs": 0.5,
+      "volume": 657100,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "CNVRG",
-      "lastClose": 7.88,
-      "changePct": -1.37672,
-      "changeAbs": -0.11,
-      "volume": 496300,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 7.86,
+      "changePct": -1.62703,
+      "changeAbs": -0.13,
+      "volume": 1520300,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -539,52 +539,52 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "COL",
-      "lastClose": 0.95,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 177000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.97,
+      "changePct": 2.10526,
+      "changeAbs": 0.02,
+      "volume": 185000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "COSCO",
-      "lastClose": 7.68,
-      "changePct": -0.13004,
-      "changeAbs": -0.01,
-      "volume": 1200,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 7.7,
+      "changePct": 0.13004,
+      "changeAbs": 0.01,
+      "volume": 212100,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "CPG",
-      "lastClose": 0.66,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 1090000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.68,
+      "changePct": 3.0303,
+      "changeAbs": 0.02,
+      "volume": 4124000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "CPM",
-      "lastClose": 1.98,
-      "changePct": -4.34783,
-      "changeAbs": -0.09,
-      "volume": 52000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.05,
+      "changePct": -0.96618,
+      "changeAbs": -0.02,
+      "volume": 72000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "CREC",
-      "lastClose": 4.2,
-      "changePct": -6.25,
-      "changeAbs": -0.28,
-      "volume": 49000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 4.47,
+      "changePct": -0.22321,
+      "changeAbs": -0.01,
+      "volume": 212000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -592,8 +592,8 @@
       "lastClose": 2.77,
       "changePct": -0.35971,
       "changeAbs": -0.01,
-      "volume": 269000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 522000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -601,8 +601,8 @@
       "lastClose": 1.83,
       "changePct": -0.54348,
       "changeAbs": -0.01,
-      "volume": 8000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 14000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -611,7 +611,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -620,7 +620,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -629,7 +629,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -637,8 +637,8 @@
       "lastClose": 11.88,
       "changePct": -0.6689,
       "changeAbs": -0.08,
-      "volume": 142100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 233900,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -646,17 +646,17 @@
       "lastClose": 1,
       "changePct": -0.9901,
       "changeAbs": -0.01,
-      "volume": 2499000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 3186000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "DELM",
-      "lastClose": 2.83,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 22000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.95,
+      "changePct": 4.24028,
+      "changeAbs": 0.12,
+      "volume": 45000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -665,25 +665,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 1000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "DHI",
-      "lastClose": 7.97,
-      "changePct": -0.375,
-      "changeAbs": -0.03,
-      "volume": 159400,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 7.75,
+      "changePct": -3.125,
+      "changeAbs": -0.25,
+      "volume": 731500,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "DITO",
-      "lastClose": 0.41,
-      "changePct": -2.38095,
-      "changeAbs": -0.01,
-      "volume": 10950000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.38,
+      "changePct": -9.52381,
+      "changeAbs": -0.04,
+      "volume": 24890000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -692,34 +692,34 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 3000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "DMC",
-      "lastClose": 6.08,
-      "changePct": -1.77706,
-      "changeAbs": -0.11,
-      "volume": 1105200,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 6.04,
+      "changePct": -2.42326,
+      "changeAbs": -0.15,
+      "volume": 3137600,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "DMW",
-      "lastClose": 4.83,
-      "changePct": 3.87097,
-      "changeAbs": 0.18,
-      "volume": 1000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 4.8,
+      "changePct": 3.22581,
+      "changeAbs": 0.15,
+      "volume": 9000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "DNL",
-      "lastClose": 3.3,
-      "changePct": -0.60241,
-      "changeAbs": -0.02,
-      "volume": 700000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 3.25,
+      "changePct": -2.10843,
+      "changeAbs": -0.07,
+      "volume": 1949000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -728,7 +728,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -737,7 +737,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -745,8 +745,8 @@
       "lastClose": 0.255,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 60000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -755,7 +755,7 @@
       "changePct": -1.13636,
       "changeAbs": -0.02,
       "volume": 16000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -764,7 +764,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -773,7 +773,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -782,7 +782,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -790,8 +790,8 @@
       "lastClose": 15.06,
       "changePct": -0.13263,
       "changeAbs": -0.02,
-      "volume": 1009700,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 2083800,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -800,25 +800,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "EURO",
-      "lastClose": 1.15,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 2000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1.14,
+      "changePct": -0.86957,
+      "changeAbs": -0.01,
+      "volume": 23000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "EW",
-      "lastClose": 9.6,
-      "changePct": -1.23457,
-      "changeAbs": -0.12,
-      "volume": 17000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 9.57,
+      "changePct": -1.54321,
+      "changeAbs": -0.15,
+      "volume": 50900,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -827,7 +827,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -835,8 +835,8 @@
       "lastClose": 44.8,
       "changePct": 0.22371,
       "changeAbs": 0.1,
-      "volume": 4200,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 6500,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -844,8 +844,8 @@
       "lastClose": 0.8,
       "changePct": -1.23457,
       "changeAbs": -0.01,
-      "volume": 389000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 778000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -853,8 +853,8 @@
       "lastClose": 3.9,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 1000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -863,7 +863,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -872,34 +872,34 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "FFI",
-      "lastClose": 9.93,
-      "changePct": -17.25,
-      "changeAbs": -2.07,
-      "volume": 19000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 8.83,
+      "changePct": -26.41667,
+      "changeAbs": -3.17,
+      "volume": 19600,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "FGEN",
-      "lastClose": 18.7,
-      "changePct": -1.0582,
-      "changeAbs": -0.2,
-      "volume": 52400,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 18.98,
+      "changePct": 0.42328,
+      "changeAbs": 0.08,
+      "volume": 130900,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "FILRT",
-      "lastClose": 2.69,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 239000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.68,
+      "changePct": -0.37175,
+      "changeAbs": -0.01,
+      "volume": 752000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -908,7 +908,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -916,17 +916,17 @@
       "lastClose": 0.68,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 10000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 34000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "AETF",
-      "lastClose": 94.5,
-      "changePct": -0.31646,
-      "changeAbs": -0.3,
-      "volume": 220,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 94.3,
+      "changePct": -0.52743,
+      "changeAbs": -0.5,
+      "volume": 9680,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -934,8 +934,8 @@
       "lastClose": 1.41,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 737000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 762000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -944,16 +944,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 20000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "FPH",
-      "lastClose": 76.75,
-      "changePct": -0.32468,
-      "changeAbs": -0.25,
-      "volume": 55710,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 76,
+      "changePct": -1.2987,
+      "changeAbs": -1,
+      "volume": 92720,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -962,7 +962,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -970,8 +970,8 @@
       "lastClose": 0.65,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 310000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -980,7 +980,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -989,7 +989,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 50000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -997,26 +997,26 @@
       "lastClose": 0.62,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 300000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "GLO",
-      "lastClose": 1229,
-      "changePct": -0.48583,
-      "changeAbs": -6,
-      "volume": 10165,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1236,
+      "changePct": 0.08097,
+      "changeAbs": 1,
+      "volume": 21185,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "GMA7",
-      "lastClose": 2.61,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 129000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.63,
+      "changePct": 0.76628,
+      "changeAbs": 0.02,
+      "volume": 149000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1025,7 +1025,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1034,7 +1034,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1043,34 +1043,34 @@
       "changePct": -0.95238,
       "changeAbs": -0.001,
       "volume": 330000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "GSMI",
-      "lastClose": 207.8,
-      "changePct": -0.09615,
-      "changeAbs": -0.2,
-      "volume": 380,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 206.8,
+      "changePct": -0.57692,
+      "changeAbs": -1.2,
+      "volume": 770,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "GTCAP",
-      "lastClose": 430,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 360,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 429.6,
+      "changePct": -0.09302,
+      "changeAbs": -0.4,
+      "volume": 48220,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "HI",
-      "lastClose": 4.75,
-      "changePct": -0.83507,
-      "changeAbs": -0.04,
-      "volume": 1000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 4.78,
+      "changePct": -0.20877,
+      "changeAbs": -0.01,
+      "volume": 11000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1079,16 +1079,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "HTI",
-      "lastClose": 1.24,
-      "changePct": -2.3622,
-      "changeAbs": -0.03,
-      "volume": 50000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1.26,
+      "changePct": -0.7874,
+      "changeAbs": -0.01,
+      "volume": 80000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1097,16 +1097,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ICT",
-      "lastClose": 779,
-      "changePct": -3.10945,
-      "changeAbs": -25,
-      "volume": 986220,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 771,
+      "changePct": -4.10448,
+      "changeAbs": -33,
+      "volume": 2333640,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1114,17 +1114,17 @@
       "lastClose": 0.57,
       "changePct": 1.78571,
       "changeAbs": 0.01,
-      "volume": 91000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 111000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "IMI",
-      "lastClose": 7.34,
-      "changePct": 0.82418,
-      "changeAbs": 0.06,
-      "volume": 1385500,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 7.55,
+      "changePct": 3.70879,
+      "changeAbs": 0.27,
+      "volume": 10117700,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1132,8 +1132,8 @@
       "lastClose": 1.09,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 1000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1142,16 +1142,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ION",
-      "lastClose": 2.48,
-      "changePct": 1.22449,
-      "changeAbs": 0.03,
-      "volume": 1087000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.53,
+      "changePct": 3.26531,
+      "changeAbs": 0.08,
+      "volume": 3506000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1160,7 +1160,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1169,16 +1169,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "IS",
-      "lastClose": 0.123,
-      "changePct": -1.6,
-      "changeAbs": -0.002,
-      "volume": 50000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.121,
+      "changePct": -3.2,
+      "changeAbs": -0.004,
+      "volume": 2630000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1187,7 +1187,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1195,17 +1195,17 @@
       "lastClose": 143,
       "changePct": -1.03806,
       "changeAbs": -1.5,
-      "volume": 84220,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 288860,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "JGS",
-      "lastClose": 16.86,
-      "changePct": 0.35714,
-      "changeAbs": 0.06,
-      "volume": 126500,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 16.8,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 458200,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1214,16 +1214,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "KEEPR",
-      "lastClose": 1.53,
-      "changePct": 2,
-      "changeAbs": 0.03,
-      "volume": 40000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1.5,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 800000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1232,16 +1232,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 20000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "KPPI",
-      "lastClose": 1.35,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1.28,
+      "changePct": -5.18519,
+      "changeAbs": -0.07,
+      "volume": 8000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1249,17 +1249,17 @@
       "lastClose": 8.8,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 400,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 600,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "LC",
-      "lastClose": 0.218,
-      "changePct": -0.90909,
-      "changeAbs": -0.002,
-      "volume": 550000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.22,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 720000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1267,17 +1267,17 @@
       "lastClose": 20.9,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 700,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 2900,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "LMG",
-      "lastClose": 0.3,
-      "changePct": 13.20755,
-      "changeAbs": 0.035,
-      "volume": 30000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.27,
+      "changePct": 1.88679,
+      "changeAbs": 0.005,
+      "volume": 180000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1286,16 +1286,16 @@
       "changePct": -2.27273,
       "changeAbs": -0.01,
       "volume": 80000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "LOTO",
-      "lastClose": 2.6,
-      "changePct": -6.47482,
-      "changeAbs": -0.18,
-      "volume": 10000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.55,
+      "changePct": -8.27338,
+      "changeAbs": -0.23,
+      "volume": 92000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1304,7 +1304,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1313,7 +1313,7 @@
       "changePct": -0.98765,
       "changeAbs": -0.04,
       "volume": 85000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1321,17 +1321,17 @@
       "lastClose": 0.6,
       "changePct": -7.69231,
       "changeAbs": -0.05,
-      "volume": 3000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 4000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "LTG",
-      "lastClose": 15.46,
-      "changePct": -0.5148,
-      "changeAbs": -0.08,
-      "volume": 360500,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 15.3,
+      "changePct": -1.5444,
+      "changeAbs": -0.24,
+      "volume": 1493900,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1339,8 +1339,8 @@
       "lastClose": 0.0079,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 2000000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1349,7 +1349,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 7000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1358,16 +1358,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "MARC",
-      "lastClose": 0.68,
-      "changePct": -1.44928,
-      "changeAbs": -0.01,
-      "volume": 1577000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.7,
+      "changePct": 1.44928,
+      "changeAbs": 0.01,
+      "volume": 1578000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1376,7 +1376,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1385,7 +1385,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1394,7 +1394,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1402,8 +1402,8 @@
       "lastClose": 61.8,
       "changePct": -0.64309,
       "changeAbs": -0.4,
-      "volume": 325900,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 1585920,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1412,7 +1412,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1420,26 +1420,26 @@
       "lastClose": 0.24,
       "changePct": 2.12766,
       "changeAbs": 0.005,
-      "volume": 220000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 1020000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "MEG",
-      "lastClose": 2,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 900000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1.98,
+      "changePct": -1,
+      "changeAbs": -0.02,
+      "volume": 4023000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "MER",
-      "lastClose": 439.8,
-      "changePct": -3.12775,
-      "changeAbs": -14.2,
-      "volume": 287080,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 433,
+      "changePct": -4.62555,
+      "changeAbs": -21,
+      "volume": 774840,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1448,7 +1448,7 @@
       "changePct": -1.15385,
       "changeAbs": -30,
       "volume": 15,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1457,7 +1457,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1466,7 +1466,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1475,7 +1475,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1484,7 +1484,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1493,7 +1493,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1502,7 +1502,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1511,61 +1511,61 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "MONDE",
-      "lastClose": 6.8,
-      "changePct": 1.34128,
-      "changeAbs": 0.09,
-      "volume": 3149100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 6.6,
+      "changePct": -1.63934,
+      "changeAbs": -0.11,
+      "volume": 9282000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "MRC",
-      "lastClose": 0.55,
-      "changePct": -1.78571,
-      "changeAbs": -0.01,
-      "volume": 1892000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.57,
+      "changePct": 1.78571,
+      "changeAbs": 0.01,
+      "volume": 7742000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "MREIT",
-      "lastClose": 13.26,
-      "changePct": 0.45455,
-      "changeAbs": 0.06,
-      "volume": 108900,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 13.18,
+      "changePct": -0.15152,
+      "changeAbs": -0.02,
+      "volume": 593600,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "MRSGI",
-      "lastClose": 1.04,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1.03,
+      "changePct": -0.96154,
+      "changeAbs": -0.01,
+      "volume": 33000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "MVC",
-      "lastClose": 5.2,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 5.01,
+      "changePct": -3.65385,
+      "changeAbs": -0.19,
+      "volume": 200,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "MWC",
-      "lastClose": 29.75,
-      "changePct": -1.65289,
-      "changeAbs": -0.5,
-      "volume": 197200,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 28.8,
+      "changePct": -4.79339,
+      "changeAbs": -1.45,
+      "volume": 980400,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1573,17 +1573,17 @@
       "lastClose": 6.04,
       "changePct": -0.98361,
       "changeAbs": -0.06,
-      "volume": 419600,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 733700,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "MYNLD",
-      "lastClose": 15.5,
-      "changePct": 0.91146,
-      "changeAbs": 0.14,
-      "volume": 3275800,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 15.46,
+      "changePct": 0.65104,
+      "changeAbs": 0.1,
+      "volume": 8499200,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1592,7 +1592,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 50000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1600,26 +1600,26 @@
       "lastClose": 3.38,
       "changePct": 1.1976,
       "changeAbs": 0.04,
-      "volume": 120000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 407000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "NOW",
-      "lastClose": 0.32,
-      "changePct": -3.0303,
-      "changeAbs": -0.01,
-      "volume": 210000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.315,
+      "changePct": -4.54545,
+      "changeAbs": -0.015,
+      "volume": 250000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "NRCP",
-      "lastClose": 1.13,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 353000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1.14,
+      "changePct": 0.88496,
+      "changeAbs": 0.01,
+      "volume": 381000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1628,16 +1628,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "OGP",
-      "lastClose": 28.7,
-      "changePct": 1.05634,
-      "changeAbs": 0.3,
-      "volume": 70100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 28.5,
+      "changePct": 0.35211,
+      "changeAbs": 0.1,
+      "volume": 272400,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1646,7 +1646,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 10000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1654,17 +1654,17 @@
       "lastClose": 0.014,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 10900000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 21100000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ORE",
-      "lastClose": 0.475,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.44,
+      "changePct": -7.36842,
+      "changeAbs": -0.035,
+      "volume": 10000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1673,7 +1673,7 @@
       "changePct": -1.03093,
       "changeAbs": -0.0001,
       "volume": 25000000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1682,16 +1682,16 @@
       "changePct": -3.4965,
       "changeAbs": -0.1,
       "volume": 13000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PAL",
-      "lastClose": 3.4,
-      "changePct": -5.29248,
-      "changeAbs": -0.19,
-      "volume": 165000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 3.54,
+      "changePct": -1.39276,
+      "changeAbs": -0.05,
+      "volume": 242000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1699,8 +1699,8 @@
       "lastClose": 2.4,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 15000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1708,8 +1708,8 @@
       "lastClose": 6.41,
       "changePct": -0.15576,
       "changeAbs": -0.01,
-      "volume": 1300,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 4100,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1718,16 +1718,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PCOR",
-      "lastClose": 2.13,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 30000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.12,
+      "changePct": -0.46948,
+      "changeAbs": -0.01,
+      "volume": 66000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1736,7 +1736,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1744,8 +1744,8 @@
       "lastClose": 41.7,
       "changePct": -0.71429,
       "changeAbs": -0.3,
-      "volume": 662300,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 1794700,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1753,8 +1753,8 @@
       "lastClose": 0.165,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 90000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 120000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1763,16 +1763,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PHES",
-      "lastClose": 0.42,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.35,
+      "changePct": -16.66667,
+      "changeAbs": -0.07,
+      "volume": 100000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1780,17 +1780,17 @@
       "lastClose": 14.02,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 8000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PHR",
-      "lastClose": 0.3,
-      "changePct": -3.22581,
-      "changeAbs": -0.01,
-      "volume": 2260000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.285,
+      "changePct": -8.06452,
+      "changeAbs": -0.025,
+      "volume": 2880000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1798,17 +1798,17 @@
       "lastClose": 5.18,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 500,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 700,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PLUS",
-      "lastClose": 5.13,
-      "changePct": -0.5814,
-      "changeAbs": -0.03,
-      "volume": 1024400,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 5.17,
+      "changePct": 0.1938,
+      "changeAbs": 0.01,
+      "volume": 1907800,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1817,16 +1817,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PNB",
-      "lastClose": 85.9,
-      "changePct": 1.05882,
-      "changeAbs": 0.9,
-      "volume": 246280,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 86.2,
+      "changePct": 1.41176,
+      "changeAbs": 1.2,
+      "volume": 743000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1835,7 +1835,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1844,7 +1844,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1853,7 +1853,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1862,7 +1862,7 @@
       "changePct": -1.73565,
       "changeAbs": -0.26,
       "volume": 100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1871,25 +1871,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PREIT",
-      "lastClose": 0.75,
-      "changePct": -1.31579,
-      "changeAbs": -0.01,
-      "volume": 76000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.71,
+      "changePct": -6.57895,
+      "changeAbs": -0.05,
+      "volume": 127000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PRIM",
-      "lastClose": 0.62,
-      "changePct": 3.33333,
-      "changeAbs": 0.02,
-      "volume": 6763000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.57,
+      "changePct": -5,
+      "changeAbs": -0.03,
+      "volume": 8646000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1898,7 +1898,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1906,17 +1906,17 @@
       "lastClose": 47.9,
       "changePct": 1.48305,
       "changeAbs": 0.7,
-      "volume": 100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 200,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PSE",
-      "lastClose": 197.9,
-      "changePct": 1.48718,
-      "changeAbs": 2.9,
-      "volume": 41800,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 199.7,
+      "changePct": 2.41026,
+      "changeAbs": 4.7,
+      "volume": 43500,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1925,7 +1925,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1934,25 +1934,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PX",
-      "lastClose": 9,
-      "changePct": -1.63934,
-      "changeAbs": -0.15,
-      "volume": 408000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 8.91,
+      "changePct": -2.62295,
+      "changeAbs": -0.24,
+      "volume": 795200,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PXP",
-      "lastClose": 2.26,
-      "changePct": 0.89286,
-      "changeAbs": 0.02,
-      "volume": 60000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.3,
+      "changePct": 2.67857,
+      "changeAbs": 0.06,
+      "volume": 329000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1961,7 +1961,7 @@
       "changePct": 0.10695,
       "changeAbs": 0.02,
       "volume": 1000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1970,16 +1970,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "RCR",
-      "lastClose": 5.81,
-      "changePct": 0.69324,
-      "changeAbs": 0.04,
-      "volume": 1400000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 5.8,
+      "changePct": 0.51993,
+      "changeAbs": 0.03,
+      "volume": 4187000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1988,7 +1988,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 1500,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -1997,25 +1997,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "RFM",
-      "lastClose": 5.18,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 25500,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 5.17,
+      "changePct": -0.19305,
+      "changeAbs": -0.01,
+      "volume": 52600,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "RLC",
-      "lastClose": 15.32,
-      "changePct": -0.26042,
-      "changeAbs": -0.04,
-      "volume": 25700,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 15.36,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 162100,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2024,16 +2024,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "ROCK",
-      "lastClose": 2.69,
-      "changePct": -0.37037,
-      "changeAbs": -0.01,
-      "volume": 1919000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.7,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 1933000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2042,7 +2042,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2051,7 +2051,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2060,25 +2060,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "SCC",
-      "lastClose": 8.33,
-      "changePct": 0.72551,
-      "changeAbs": 0.06,
-      "volume": 2833000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 8.3,
+      "changePct": 0.36276,
+      "changeAbs": 0.03,
+      "volume": 3595100,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "SECB",
-      "lastClose": 59.6,
-      "changePct": 0.16807,
-      "changeAbs": 0.1,
-      "volume": 4080,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 59.7,
+      "changePct": 0.33613,
+      "changeAbs": 0.2,
+      "volume": 19640,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2086,8 +2086,8 @@
       "lastClose": 33.95,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 2700,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 2800,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2096,7 +2096,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2104,17 +2104,17 @@
       "lastClose": 1.17,
       "changePct": 0.86207,
       "changeAbs": 0.01,
-      "volume": 20000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 21000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "SGP",
-      "lastClose": 20.75,
-      "changePct": 1.71569,
-      "changeAbs": 0.35,
-      "volume": 47300,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 20.1,
+      "changePct": -1.47059,
+      "changeAbs": -0.3,
+      "volume": 291100,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2122,17 +2122,17 @@
       "lastClose": 6.65,
       "changePct": -2.20588,
       "changeAbs": -0.15,
-      "volume": 211500,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 280500,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "SHNG",
-      "lastClose": 2.75,
-      "changePct": -2.48227,
-      "changeAbs": -0.07,
-      "volume": 1000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.76,
+      "changePct": -2.12766,
+      "changeAbs": -0.06,
+      "volume": 10000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2141,7 +2141,7 @@
       "changePct": -3.80263,
       "changeAbs": -168,
       "volume": 5,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2150,34 +2150,34 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "SM",
-      "lastClose": 605,
-      "changePct": 2.1097,
-      "changeAbs": 12.5,
-      "volume": 101720,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 603,
+      "changePct": 1.77215,
+      "changeAbs": 10.5,
+      "volume": 442980,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "SMC",
-      "lastClose": 65.65,
-      "changePct": -0.5303,
-      "changeAbs": -0.35,
-      "volume": 10180,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 66,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 231170,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "SMPH",
-      "lastClose": 16.04,
-      "changePct": 0.50125,
-      "changeAbs": 0.08,
-      "volume": 561400,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 16,
+      "changePct": 0.25063,
+      "changeAbs": 0.04,
+      "volume": 3868600,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2186,7 +2186,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2194,8 +2194,8 @@
       "lastClose": 8.65,
       "changePct": 2.85375,
       "changeAbs": 0.24,
-      "volume": 5100,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 14700,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2204,7 +2204,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2212,8 +2212,8 @@
       "lastClose": 1.18,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 1291000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 3278000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2222,7 +2222,7 @@
       "changePct": -1.39535,
       "changeAbs": -0.45,
       "volume": 400,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2230,8 +2230,8 @@
       "lastClose": 1.75,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 31318000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 31529000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2240,16 +2240,16 @@
       "changePct": -2.6087,
       "changeAbs": -0.03,
       "volume": 962000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "STN",
-      "lastClose": 2.05,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 1000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.06,
+      "changePct": 0.4878,
+      "changeAbs": 0.01,
+      "volume": 26000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2258,7 +2258,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2267,7 +2267,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2276,7 +2276,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2284,8 +2284,8 @@
       "lastClose": 0.125,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 10000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2293,17 +2293,17 @@
       "lastClose": 1.01,
       "changePct": 4.12371,
       "changeAbs": 0.04,
-      "volume": 1324000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 2097000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "TEL",
-      "lastClose": 921.5,
-      "changePct": -2.17622,
-      "changeAbs": -20.5,
-      "volume": 77060,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 920.5,
+      "changePct": -2.28238,
+      "changeAbs": -21.5,
+      "volume": 256710,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2312,43 +2312,43 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 760,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "TFHI",
-      "lastClose": 51.95,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 51.9,
+      "changePct": -0.09625,
+      "changeAbs": -0.05,
+      "volume": 300,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "TOP",
-      "lastClose": 2.22,
-      "changePct": 0.45249,
-      "changeAbs": 0.01,
-      "volume": 333000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 2.21,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 757000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "TUGS",
-      "lastClose": 1.61,
-      "changePct": -3.01205,
-      "changeAbs": -0.05,
-      "volume": 548000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 1.6,
+      "changePct": -3.61446,
+      "changeAbs": -0.06,
+      "volume": 1239000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "UBP",
-      "lastClose": 20.5,
-      "changePct": 2.5,
-      "changeAbs": 0.5,
-      "volume": 2900,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 20.1,
+      "changePct": 0.5,
+      "changeAbs": 0.1,
+      "volume": 15900,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2357,7 +2357,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2366,25 +2366,25 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 1000000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "UPSON",
-      "lastClose": 0.81,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": 62000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.79,
+      "changePct": -2.46914,
+      "changeAbs": -0.02,
+      "volume": 81000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "URC",
-      "lastClose": 61.8,
-      "changePct": -0.32258,
-      "changeAbs": -0.2,
-      "volume": 102230,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 62,
+      "changePct": 0,
+      "changeAbs": 0,
+      "volume": 291240,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2393,7 +2393,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2401,8 +2401,8 @@
       "lastClose": 0.43,
       "changePct": 0,
       "changeAbs": 0,
-      "volume": 10000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "volume": 30000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2411,16 +2411,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "VLL",
-      "lastClose": 0.77,
-      "changePct": 1.31579,
-      "changeAbs": 0.01,
-      "volume": 3478000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.74,
+      "changePct": -2.63158,
+      "changeAbs": -0.02,
+      "volume": 5689000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2429,34 +2429,34 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "VREIT",
-      "lastClose": 0.56,
-      "changePct": -6.66667,
-      "changeAbs": -0.04,
-      "volume": 4556000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.55,
+      "changePct": -8.33333,
+      "changeAbs": -0.05,
+      "volume": 6447000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "VVT",
-      "lastClose": 20.9,
-      "changePct": 0,
-      "changeAbs": 0,
-      "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 21,
+      "changePct": 0.47847,
+      "changeAbs": 0.1,
+      "volume": 1600,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "WEB",
-      "lastClose": 12,
-      "changePct": 1.52284,
-      "changeAbs": 0.18,
-      "volume": 1383300,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 12.06,
+      "changePct": 2.03046,
+      "changeAbs": 0.24,
+      "volume": 1602700,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2465,16 +2465,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "WLCON",
-      "lastClose": 4.63,
-      "changePct": -2.93501,
-      "changeAbs": -0.14,
-      "volume": 139000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 4.7,
+      "changePct": -1.46751,
+      "changeAbs": -0.07,
+      "volume": 301000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2483,16 +2483,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 20000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "X",
-      "lastClose": 0.241,
-      "changePct": 5.70175,
-      "changeAbs": 0.013,
-      "volume": 180000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "lastClose": 0.23,
+      "changePct": 0.87719,
+      "changeAbs": 0.002,
+      "volume": 670000,
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2501,7 +2501,7 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": null,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
@@ -2510,16 +2510,16 @@
       "changePct": 0,
       "changeAbs": 0,
       "volume": 10000,
-      "asOf": "2026-12-16T03:59:00.000Z",
+      "asOf": "2026-12-16T06:50:00.000Z",
       "source": "pse_edge_eod"
     },
     {
       "symbol": "PSEI",
-      "lastClose": 5545.06,
-      "changePct": 1.06,
-      "changeAbs": 59.53,
+      "lastClose": 5522.55,
+      "changePct": 1.46,
+      "changeAbs": 82.04,
       "volume": null,
-      "asOf": "2026-12-16T04:59:37.653Z",
+      "asOf": "2026-12-16T20:12:31.585Z",
       "source": "pse_edge_index_summary"
     }
   ]
